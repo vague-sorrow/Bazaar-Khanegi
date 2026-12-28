@@ -1,0 +1,51 @@
+/* Workbench — scoped styles for my listings. */
+.work.mine-page { width:100%; max-width:1220px; margin:0 auto 24px; padding:clamp(14px,3vw,28px); background:var(--paper); border:1px solid var(--line); border-radius:24px; }
+.mine-page .mine-back { display:flex; align-items:center; margin-bottom:12px; }
+.mine-page .mine-heading { display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap; margin-bottom:18px; }
+.mine-page .mine-heading h1 { margin:0 0 4px; line-height:1.45; }
+.mine-page .mine-heading p { color:var(--muted); margin:0; font-size:.92rem; line-height:1.8; }
+.mine-page .mine-new { display:inline-flex; align-items:center; gap:8px; min-height:48px; padding-inline:18px; flex:none; }
+.mine-page .mine-new svg { flex:none; width:20px; height:20px; }
+.mine-page .mine-overview { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; margin-bottom:26px; }
+.mine-page .mine-overview > div { display:grid; justify-items:center; gap:5px; padding:14px 10px; text-align:center; border:1px solid var(--line); border-radius:15px; background:var(--sand); min-width:0; }
+.mine-page .mine-overview span { color:var(--muted); font-size:.86rem; }
+.mine-page .mine-overview strong { color:var(--ink); font-size:1.45rem; font-weight:750; line-height:1.2; }
+.mine-page .mine-section { margin-block:20px 0; padding-block-start:16px; border-top:1px solid var(--line); min-width:0; }
+.mine-page .mine-section-head { display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-bottom:12px; }
+.mine-page .mine-section-head h2 { display:flex; align-items:center; gap:8px; margin:0; line-height:1.6; }
+.mine-page .mine-section-head h2 > svg { width:21px; height:21px; flex:none; color:var(--brick); }
+.mine-page .mine-count { background:var(--sand); color:var(--brick); min-width:28px; padding:2px 8px; border-radius:999px; text-align:center; font-size:.82rem; }
+.mine-page .mine-section-note { color:var(--muted); font-size:.82rem; }
+.mine-page .mine-empty { display:flex; align-items:center; gap:10px; border:1px dashed var(--line); background:var(--sand); color:var(--muted); padding:14px; border-radius:14px; margin:0; font-size:.9rem; }
+.mine-page .mine-empty > svg { width:21px; height:21px; color:var(--brick); flex:none; }
+.mine-page .mine-empty-products { flex-wrap:wrap; }
+.mine-page .mine-empty-products > div { display:grid; flex:1; gap:4px; min-width:0; }
+.mine-page .mine-empty-products strong { color:var(--ink); }
+.mine-page .mine-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+.mine-page .mine-entry { display:grid; gap:12px; align-content:start; min-width:0; padding:14px; border:1px solid var(--line); background:var(--paper); border-radius:16px; margin:0; box-shadow:0 2px 10px #462b1610; }
+.mine-page .mine-entry-main { display:grid; grid-template-columns:92px minmax(0,1fr); align-items:center; gap:12px; min-width:0; }
+.mine-page .mine-entry-main > img,.mine-page .mine-placeholder { width:92px; height:92px; object-fit:cover; border:1px solid var(--line); border-radius:13px; background:var(--sand); display:block; }
+.mine-page .mine-placeholder { display:grid; place-items:center; color:var(--brick); }
+.mine-page .mine-placeholder svg { width:28px; height:28px; }
+.mine-page .mine-entry-copy { display:grid; gap:5px; min-width:0; }
+.mine-page .mine-entry-copy h3 { margin:0; font-size:1rem; line-height:1.6; overflow-wrap:anywhere; }
+.mine-page .mine-entry-copy h3 a { color:var(--ink); text-decoration:none; }
+.mine-page .mine-entry-copy h3 a:hover { color:var(--brick); }
+.mine-page .mine-meta { display:flex; align-items:center; flex-wrap:wrap; gap:7px; color:var(--muted); font-size:.82rem; }
+.mine-page .mine-status { display:inline-flex; align-items:center; min-height:26px; padding:3px 9px; border-radius:999px; font-weight:650; font-size:.76rem; line-height:1.4; }
+.mine-page .mine-status-active { color:var(--green); background:var(--selected); }
+.mine-page .mine-status-paused,.mine-page .mine-status-draft { color:var(--brick); background:var(--sand); }
+.mine-page .mine-entry-copy .price { color:var(--brick); font-size:.96rem; line-height:1.65; overflow-wrap:anywhere; }
+.mine-page .mine-date { color:var(--muted); font-size:.78rem; line-height:1.6; }
+.mine-page .mine-actions { display:flex; gap:8px; flex-wrap:wrap; align-items:stretch; border-top:1px solid var(--line); padding-top:12px; margin:0; }
+.mine-page .mine-actions :is(button,a) { display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:8px 11px; border-radius:11px; font-size:.84rem; font-weight:650; line-height:1.65; gap:6px; text-decoration:none; }
+.mine-page .mine-action { border:1px solid var(--line); color:var(--ink); background:var(--sand); }
+.mine-page .mine-action:hover:not(:disabled) { border-color:var(--brick); color:var(--brick); }
+.mine-page .mine-actions svg { width:16px; height:16px; flex:none; }
+.mine-page .mine-danger { margin-inline-start:auto; color:#9b3029; background:transparent; border:1px solid transparent; }
+.mine-page .mine-danger:hover:not(:disabled) { border-color:#9b3029; background:#fbede9; }
+.mine-page .mine-actions :disabled { opacity:.5; cursor:not-allowed; }
+.mine-page .mine-blocked { margin:4px 0 0; padding:10px; color:var(--muted); background:var(--sand); border-radius:11px; flex-basis:100%; font-size:.82rem; line-height:1.7; }
+.mine-page .mine-blocked a { display:inline-flex; color:var(--brick); padding:0; min-height:44px; margin-inline-start:6px; }
+@media(max-width:900px){.mine-page .mine-grid{grid-template-columns:1fr}}
+@media(max-width:600px){.work.mine-page{padding:14px;border-radius:18px}.mine-page .mine-overview{grid-template-columns:repeat(2,minmax(0,1fr))}.mine-page .mine-heading h1{font-size:1.45rem}.mine-page .mine-new{width:100%;justify-content:center}.mine-page .mine-entry{padding:12px}.mine-page .mine-entry-main{grid-template-columns:76px minmax(0,1fr);gap:10px}.mine-page .mine-entry-main > img,.mine-page .mine-placeholder{width:76px;height:76px}.mine-page .mine-actions .mine-action{flex:1 1 auto}.mine-page .mine-danger{flex:1 1 100%;justify-content:start;margin:0;padding-inline:6px}.mine-page .mine-empty-products .btn{width:100%}}

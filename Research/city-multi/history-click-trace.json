@@ -1,0 +1,1366 @@
+[
+  {
+    "i": 0,
+    "ok": false,
+    "pre": {
+      "currentIndex": 3,
+      "entries": [
+        {
+          "id": 4,
+          "url": "about:blank",
+          "userTypedURL": "about:blank",
+          "title": "",
+          "transitionType": "auto_toplevel"
+        },
+        {
+          "id": 7,
+          "url": "http://127.0.0.1:5570/browse/?category=art&leaf=art.stationery&gift=1",
+          "userTypedURL": "http://127.0.0.1:5570/browse/?category=art&leaf=art.stationery&gift=1",
+          "title": "بازار خانگی | نسخهٔ نمایشی",
+          "transitionType": "typed"
+        },
+        {
+          "id": 9,
+          "url": "http://127.0.0.1:5570/browse/?category=art&leaf=art.stationery&gift=1&supply=custom",
+          "userTypedURL": "http://127.0.0.1:5570/browse/?category=art&leaf=art.stationery&gift=1",
+          "title": "بازار خانگی | نسخهٔ نمایشی",
+          "transitionType": "link"
+        },
+        {
+          "id": 10,
+          "url": "http://127.0.0.1:5570/browse/?category=art&leaf=art.stationery&gift=1&supply=custom&personal=1",
+          "userTypedURL": "http://127.0.0.1:5570/browse/?category=art&leaf=art.stationery&gift=1",
+          "title": "بازار خانگی | نسخهٔ نمایشی",
+          "transitionType": "link"
+        }
+      ]
+    },
+    "detail": {
+      "currentIndex": 3,
+      "entries": [
+        {
+          "id": 4,
+          "url": "about:blank",
+          "userTypedURL": "about:blank",
+          "title": "",
+          "transitionType": "auto_toplevel"
+        },
+        {
+          "id": 7,
+          "url": "http://127.0.0.1:5570/browse/?category=art&leaf=art.stationery&gift=1",
+          "userTypedURL": "http://127.0.0.1:5570/browse/?category=art&leaf=art.stationery&gift=1",
+          "title": "بازار خانگی | نسخهٔ نمایشی",
+          "transitionType": "typed"
+        },
+        {
+          "id": 9,
+          "url": "http://127.0.0.1:5570/browse/?category=art&leaf=art.stationery&gift=1&supply=custom",
+          "userTypedURL": "http://127.0.0.1:5570/browse/?category=art&leaf=art.stationery&gift=1",
+          "title": "بازار خانگی | نسخهٔ نمایشی",
+          "transitionType": "link"
+        },
+        {
+          "id": 10,
+          "url": "http://127.0.0.1:5570/browse/?category=art&leaf=art.stationery&gift=1&supply=custom&personal=1",
+          "userTypedURL": "http://127.0.0.1:5570/browse/?category=art&leaf=art.stationery&gift=1",
+          "title": "بازار خانگی | نسخهٔ نمایشی",
+          "transitionType": "link"
+        }
+      ]
+    },
+    "back": {
+      "currentIndex": 4,
+      "entries": [
+        {
+          "id": 4,
+          "url": "about:blank",
+          "userTypedURL": "about:blank",
+          "title": "",
+          "transitionType": "auto_toplevel"
+        },
+        {
+          "id": 7,
+          "url": "http://127.0.0.1:5570/browse/?category=art&leaf=art.stationery&gift=1",
+          "userTypedURL": "http://127.0.0.1:5570/browse/?category=art&leaf=art.stationery&gift=1",
+          "title": "بازار خانگی | نسخهٔ نمایشی",
+          "transitionType": "typed"
+        },
+        {
+          "id": 9,
+          "url": "http://127.0.0.1:5570/browse/?category=art&leaf=art.stationery&gift=1&supply=custom",
+          "userTypedURL": "http://127.0.0.1:5570/browse/?category=art&leaf=art.stationery&gift=1",
+          "title": "بازار خانگی | نسخهٔ نمایشی",
+          "transitionType": "link"
+        },
+        {
+          "id": 10,
+          "url": "http://127.0.0.1:5570/browse/?category=art&leaf=art.stationery&gift=1&supply=custom&personal=1",
+          "userTypedURL": "http://127.0.0.1:5570/browse/?category=art&leaf=art.stationery&gift=1",
+          "title": "بازار خانگی | نسخهٔ نمایشی",
+          "transitionType": "link"
+        },
+        {
+          "id": 11,
+          "url": "http://127.0.0.1:5570/listing/?id=L21",
+          "userTypedURL": "http://127.0.0.1:5570/browse/?category=art&leaf=art.stationery&gift=1",
+          "title": "بازار خانگی | نسخهٔ نمایشی",
+          "transitionType": "link"
+        }
+      ]
+    },
+    "url": "http://127.0.0.1:5570/listing/?id=L21",
+    "error": "expect(received).toBe(expected) // Object.is equality\n\nExpected: \"1\"\nReceived: null\n\nCall Log:\n- Timeout 1700ms exceeded while waiting on the predicate",
+    "trace": [
+      {
+        "event": "replaceState:before",
+        "t": 104,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1",
+        "entries": [
+          {
+            "key": "07775de4-11a2-42d4-8783-e79ac8b0035e",
+            "index": 0,
+            "url": "/browse/?category=art&leaf=art.stationery&gift=1"
+          }
+        ],
+        "current": 0,
+        "active": false,
+        "focus": "",
+        "to": "/browse/?category=art&leaf=art.stationery&gift=1",
+        "sNative": true
+      },
+      {
+        "event": "navigate",
+        "t": 104,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1",
+        "entries": [
+          {
+            "key": "07775de4-11a2-42d4-8783-e79ac8b0035e",
+            "index": 0,
+            "url": "/browse/?category=art&leaf=art.stationery&gift=1"
+          }
+        ],
+        "current": 0,
+        "active": false,
+        "focus": "",
+        "destination": "http://127.0.0.1:5570/browse/?category=art&leaf=art.stationery&gift=1",
+        "navigationType": "replace",
+        "userInitiated": false
+      },
+      {
+        "event": "change",
+        "t": 104,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1",
+        "native": true,
+        "entries": [
+          {
+            "key": "07775de4-11a2-42d4-8783-e79ac8b0035e",
+            "index": 0,
+            "url": "/browse/?category=art&leaf=art.stationery&gift=1"
+          }
+        ],
+        "current": 0,
+        "active": false,
+        "focus": "",
+        "navigationType": "replace",
+        "fromIndex": -1
+      },
+      {
+        "event": "replaceState:after",
+        "t": 104,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1",
+        "native": true,
+        "entries": [
+          {
+            "key": "07775de4-11a2-42d4-8783-e79ac8b0035e",
+            "index": 0,
+            "url": "/browse/?category=art&leaf=art.stationery&gift=1"
+          }
+        ],
+        "current": 0,
+        "active": false,
+        "focus": ""
+      },
+      {
+        "event": "pointerdown",
+        "t": 354,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1",
+        "native": true,
+        "entries": [
+          {
+            "key": "07775de4-11a2-42d4-8783-e79ac8b0035e",
+            "index": 0,
+            "url": "/browse/?category=art&leaf=art.stationery&gift=1"
+          }
+        ],
+        "current": 0,
+        "active": true,
+        "focus": "",
+        "target": "فیلترها",
+        "isTrusted": true
+      },
+      {
+        "event": "click",
+        "t": 355,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1",
+        "native": true,
+        "entries": [
+          {
+            "key": "07775de4-11a2-42d4-8783-e79ac8b0035e",
+            "index": 0,
+            "url": "/browse/?category=art&leaf=art.stationery&gift=1"
+          }
+        ],
+        "current": 0,
+        "active": true,
+        "focus": "",
+        "target": "فیلترها",
+        "isTrusted": true
+      },
+      {
+        "event": "pointerdown",
+        "t": 414,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1",
+        "native": true,
+        "entries": [
+          {
+            "key": "07775de4-11a2-42d4-8783-e79ac8b0035e",
+            "index": 0,
+            "url": "/browse/?category=art&leaf=art.stationery&gift=1"
+          }
+        ],
+        "current": 0,
+        "active": true,
+        "focus": "",
+        "target": "INPUT",
+        "isTrusted": true
+      },
+      {
+        "event": "click",
+        "t": 415,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1",
+        "native": true,
+        "entries": [
+          {
+            "key": "07775de4-11a2-42d4-8783-e79ac8b0035e",
+            "index": 0,
+            "url": "/browse/?category=art&leaf=art.stationery&gift=1"
+          }
+        ],
+        "current": 0,
+        "active": true,
+        "focus": "",
+        "target": "INPUT",
+        "isTrusted": true
+      },
+      {
+        "event": "keydown",
+        "t": 420,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1",
+        "native": true,
+        "entries": [
+          {
+            "key": "07775de4-11a2-42d4-8783-e79ac8b0035e",
+            "index": 0,
+            "url": "/browse/?category=art&leaf=art.stationery&gift=1"
+          }
+        ],
+        "current": 0,
+        "active": true,
+        "focus": "",
+        "target": "INPUT",
+        "key": "Escape",
+        "isTrusted": true
+      },
+      {
+        "event": "pointerdown",
+        "t": 446,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1",
+        "native": true,
+        "entries": [
+          {
+            "key": "07775de4-11a2-42d4-8783-e79ac8b0035e",
+            "index": 0,
+            "url": "/browse/?category=art&leaf=art.stationery&gift=1"
+          }
+        ],
+        "current": 0,
+        "active": true,
+        "focus": "",
+        "target": "فیلترها",
+        "isTrusted": true
+      },
+      {
+        "event": "click",
+        "t": 447,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1",
+        "native": true,
+        "entries": [
+          {
+            "key": "07775de4-11a2-42d4-8783-e79ac8b0035e",
+            "index": 0,
+            "url": "/browse/?category=art&leaf=art.stationery&gift=1"
+          }
+        ],
+        "current": 0,
+        "active": true,
+        "focus": "",
+        "target": "فیلترها",
+        "isTrusted": true
+      },
+      {
+        "event": "pointerdown",
+        "t": 480,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1",
+        "native": true,
+        "entries": [
+          {
+            "key": "07775de4-11a2-42d4-8783-e79ac8b0035e",
+            "index": 0,
+            "url": "/browse/?category=art&leaf=art.stationery&gift=1"
+          }
+        ],
+        "current": 0,
+        "active": true,
+        "focus": "",
+        "target": "INPUT",
+        "isTrusted": true
+      },
+      {
+        "event": "click",
+        "t": 481,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1",
+        "native": true,
+        "entries": [
+          {
+            "key": "07775de4-11a2-42d4-8783-e79ac8b0035e",
+            "index": 0,
+            "url": "/browse/?category=art&leaf=art.stationery&gift=1"
+          }
+        ],
+        "current": 0,
+        "active": true,
+        "focus": "",
+        "target": "INPUT",
+        "isTrusted": true
+      },
+      {
+        "event": "pointerdown",
+        "t": 505,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1",
+        "native": true,
+        "entries": [
+          {
+            "key": "07775de4-11a2-42d4-8783-e79ac8b0035e",
+            "index": 0,
+            "url": "/browse/?category=art&leaf=art.stationery&gift=1"
+          }
+        ],
+        "current": 0,
+        "active": true,
+        "focus": "",
+        "target": "نمایش نتایج",
+        "isTrusted": true
+      },
+      {
+        "event": "click",
+        "t": 506,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1",
+        "native": true,
+        "entries": [
+          {
+            "key": "07775de4-11a2-42d4-8783-e79ac8b0035e",
+            "index": 0,
+            "url": "/browse/?category=art&leaf=art.stationery&gift=1"
+          }
+        ],
+        "current": 0,
+        "active": true,
+        "focus": "",
+        "target": "نمایش نتایج",
+        "isTrusted": true
+      },
+      {
+        "event": "pushState:before",
+        "t": 520,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1",
+        "native": true,
+        "entries": [
+          {
+            "key": "07775de4-11a2-42d4-8783-e79ac8b0035e",
+            "index": 0,
+            "url": "/browse/?category=art&leaf=art.stationery&gift=1"
+          }
+        ],
+        "current": 0,
+        "active": true,
+        "focus": "",
+        "to": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom",
+        "sNative": true
+      },
+      {
+        "event": "navigate",
+        "t": 520,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1",
+        "native": true,
+        "entries": [
+          {
+            "key": "07775de4-11a2-42d4-8783-e79ac8b0035e",
+            "index": 0,
+            "url": "/browse/?category=art&leaf=art.stationery&gift=1"
+          }
+        ],
+        "current": 0,
+        "active": true,
+        "focus": "",
+        "destination": "http://127.0.0.1:5570/browse/?category=art&leaf=art.stationery&gift=1&supply=custom",
+        "navigationType": "push",
+        "userInitiated": false
+      },
+      {
+        "event": "change",
+        "t": 520,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom",
+        "native": true,
+        "entries": [
+          {
+            "key": "07775de4-11a2-42d4-8783-e79ac8b0035e",
+            "index": 0,
+            "url": "/browse/?category=art&leaf=art.stationery&gift=1"
+          },
+          {
+            "key": "5a8f3daf-84bb-4405-ab97-8138f73e7610",
+            "index": 1,
+            "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom"
+          }
+        ],
+        "current": 1,
+        "active": true,
+        "focus": "",
+        "navigationType": "push",
+        "fromIndex": 0
+      },
+      {
+        "event": "pushState:after",
+        "t": 520,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom",
+        "native": true,
+        "entries": [
+          {
+            "key": "07775de4-11a2-42d4-8783-e79ac8b0035e",
+            "index": 0,
+            "url": "/browse/?category=art&leaf=art.stationery&gift=1"
+          },
+          {
+            "key": "5a8f3daf-84bb-4405-ab97-8138f73e7610",
+            "index": 1,
+            "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom"
+          }
+        ],
+        "current": 1,
+        "active": true,
+        "focus": ""
+      },
+      {
+        "event": "pointerdown",
+        "t": 546,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom",
+        "native": true,
+        "entries": [
+          {
+            "key": "07775de4-11a2-42d4-8783-e79ac8b0035e",
+            "index": 0,
+            "url": "/browse/?category=art&leaf=art.stationery&gift=1"
+          },
+          {
+            "key": "5a8f3daf-84bb-4405-ab97-8138f73e7610",
+            "index": 1,
+            "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom"
+          }
+        ],
+        "current": 1,
+        "active": true,
+        "focus": "",
+        "target": "فیلترها",
+        "isTrusted": true
+      },
+      {
+        "event": "click",
+        "t": 546,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom",
+        "native": true,
+        "entries": [
+          {
+            "key": "07775de4-11a2-42d4-8783-e79ac8b0035e",
+            "index": 0,
+            "url": "/browse/?category=art&leaf=art.stationery&gift=1"
+          },
+          {
+            "key": "5a8f3daf-84bb-4405-ab97-8138f73e7610",
+            "index": 1,
+            "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom"
+          }
+        ],
+        "current": 1,
+        "active": true,
+        "focus": "",
+        "target": "فیلترها",
+        "isTrusted": true
+      },
+      {
+        "event": "pointerdown",
+        "t": 580,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom",
+        "native": true,
+        "entries": [
+          {
+            "key": "07775de4-11a2-42d4-8783-e79ac8b0035e",
+            "index": 0,
+            "url": "/browse/?category=art&leaf=art.stationery&gift=1"
+          },
+          {
+            "key": "5a8f3daf-84bb-4405-ab97-8138f73e7610",
+            "index": 1,
+            "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom"
+          }
+        ],
+        "current": 1,
+        "active": true,
+        "focus": "",
+        "target": "INPUT",
+        "isTrusted": true
+      },
+      {
+        "event": "click",
+        "t": 581,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom",
+        "native": true,
+        "entries": [
+          {
+            "key": "07775de4-11a2-42d4-8783-e79ac8b0035e",
+            "index": 0,
+            "url": "/browse/?category=art&leaf=art.stationery&gift=1"
+          },
+          {
+            "key": "5a8f3daf-84bb-4405-ab97-8138f73e7610",
+            "index": 1,
+            "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom"
+          }
+        ],
+        "current": 1,
+        "active": true,
+        "focus": "",
+        "target": "INPUT",
+        "isTrusted": true
+      },
+      {
+        "event": "pointerdown",
+        "t": 605,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom",
+        "native": true,
+        "entries": [
+          {
+            "key": "07775de4-11a2-42d4-8783-e79ac8b0035e",
+            "index": 0,
+            "url": "/browse/?category=art&leaf=art.stationery&gift=1"
+          },
+          {
+            "key": "5a8f3daf-84bb-4405-ab97-8138f73e7610",
+            "index": 1,
+            "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom"
+          }
+        ],
+        "current": 1,
+        "active": true,
+        "focus": "",
+        "target": "نمایش نتایج",
+        "isTrusted": true
+      },
+      {
+        "event": "click",
+        "t": 606,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom",
+        "native": true,
+        "entries": [
+          {
+            "key": "07775de4-11a2-42d4-8783-e79ac8b0035e",
+            "index": 0,
+            "url": "/browse/?category=art&leaf=art.stationery&gift=1"
+          },
+          {
+            "key": "5a8f3daf-84bb-4405-ab97-8138f73e7610",
+            "index": 1,
+            "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom"
+          }
+        ],
+        "current": 1,
+        "active": true,
+        "focus": "",
+        "target": "نمایش نتایج",
+        "isTrusted": true
+      },
+      {
+        "event": "pushState:before",
+        "t": 617,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom",
+        "native": true,
+        "entries": [
+          {
+            "key": "07775de4-11a2-42d4-8783-e79ac8b0035e",
+            "index": 0,
+            "url": "/browse/?category=art&leaf=art.stationery&gift=1"
+          },
+          {
+            "key": "5a8f3daf-84bb-4405-ab97-8138f73e7610",
+            "index": 1,
+            "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom"
+          }
+        ],
+        "current": 1,
+        "active": true,
+        "focus": "",
+        "to": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom&personal=1",
+        "sNative": true
+      },
+      {
+        "event": "navigate",
+        "t": 617,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom",
+        "native": true,
+        "entries": [
+          {
+            "key": "07775de4-11a2-42d4-8783-e79ac8b0035e",
+            "index": 0,
+            "url": "/browse/?category=art&leaf=art.stationery&gift=1"
+          },
+          {
+            "key": "5a8f3daf-84bb-4405-ab97-8138f73e7610",
+            "index": 1,
+            "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom"
+          }
+        ],
+        "current": 1,
+        "active": true,
+        "focus": "",
+        "destination": "http://127.0.0.1:5570/browse/?category=art&leaf=art.stationery&gift=1&supply=custom&personal=1",
+        "navigationType": "push",
+        "userInitiated": false
+      },
+      {
+        "event": "change",
+        "t": 617,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom&personal=1",
+        "native": true,
+        "entries": [
+          {
+            "key": "07775de4-11a2-42d4-8783-e79ac8b0035e",
+            "index": 0,
+            "url": "/browse/?category=art&leaf=art.stationery&gift=1"
+          },
+          {
+            "key": "5a8f3daf-84bb-4405-ab97-8138f73e7610",
+            "index": 1,
+            "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom"
+          },
+          {
+            "key": "8c8c4891-0019-48a4-aefd-f99de87a1daf",
+            "index": 2,
+            "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom&personal=1"
+          }
+        ],
+        "current": 2,
+        "active": true,
+        "focus": "",
+        "navigationType": "push",
+        "fromIndex": 1
+      },
+      {
+        "event": "pushState:after",
+        "t": 617,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom&personal=1",
+        "native": true,
+        "entries": [
+          {
+            "key": "07775de4-11a2-42d4-8783-e79ac8b0035e",
+            "index": 0,
+            "url": "/browse/?category=art&leaf=art.stationery&gift=1"
+          },
+          {
+            "key": "5a8f3daf-84bb-4405-ab97-8138f73e7610",
+            "index": 1,
+            "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom"
+          },
+          {
+            "key": "8c8c4891-0019-48a4-aefd-f99de87a1daf",
+            "index": 2,
+            "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom&personal=1"
+          }
+        ],
+        "current": 2,
+        "active": true,
+        "focus": ""
+      },
+      {
+        "event": "pointerdown",
+        "t": 647,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom&personal=1",
+        "native": true,
+        "entries": [
+          {
+            "key": "07775de4-11a2-42d4-8783-e79ac8b0035e",
+            "index": 0,
+            "url": "/browse/?category=art&leaf=art.stationery&gift=1"
+          },
+          {
+            "key": "5a8f3daf-84bb-4405-ab97-8138f73e7610",
+            "index": 1,
+            "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom"
+          },
+          {
+            "key": "8c8c4891-0019-48a4-aefd-f99de87a1daf",
+            "index": 2,
+            "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom&personal=1"
+          }
+        ],
+        "current": 2,
+        "active": true,
+        "focus": "",
+        "target": "card-L21",
+        "isTrusted": true
+      },
+      {
+        "event": "click",
+        "t": 647,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom&personal=1",
+        "native": true,
+        "entries": [
+          {
+            "key": "07775de4-11a2-42d4-8783-e79ac8b0035e",
+            "index": 0,
+            "url": "/browse/?category=art&leaf=art.stationery&gift=1"
+          },
+          {
+            "key": "5a8f3daf-84bb-4405-ab97-8138f73e7610",
+            "index": 1,
+            "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom"
+          },
+          {
+            "key": "8c8c4891-0019-48a4-aefd-f99de87a1daf",
+            "index": 2,
+            "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom&personal=1"
+          }
+        ],
+        "current": 2,
+        "active": true,
+        "focus": "card-L21",
+        "target": "card-L21",
+        "isTrusted": true
+      },
+      {
+        "event": "replaceState:before",
+        "t": 647,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom&personal=1",
+        "native": true,
+        "entries": [
+          {
+            "key": "07775de4-11a2-42d4-8783-e79ac8b0035e",
+            "index": 0,
+            "url": "/browse/?category=art&leaf=art.stationery&gift=1"
+          },
+          {
+            "key": "5a8f3daf-84bb-4405-ab97-8138f73e7610",
+            "index": 1,
+            "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom"
+          },
+          {
+            "key": "8c8c4891-0019-48a4-aefd-f99de87a1daf",
+            "index": 2,
+            "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom&personal=1"
+          }
+        ],
+        "current": 2,
+        "active": true,
+        "focus": "card-L21",
+        "to": "undefined",
+        "sNative": true,
+        "sCard": "card-L21"
+      },
+      {
+        "event": "navigate",
+        "t": 648,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom&personal=1",
+        "native": true,
+        "entries": [
+          {
+            "key": "07775de4-11a2-42d4-8783-e79ac8b0035e",
+            "index": 0,
+            "url": "/browse/?category=art&leaf=art.stationery&gift=1"
+          },
+          {
+            "key": "5a8f3daf-84bb-4405-ab97-8138f73e7610",
+            "index": 1,
+            "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom"
+          },
+          {
+            "key": "8c8c4891-0019-48a4-aefd-f99de87a1daf",
+            "index": 2,
+            "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom&personal=1"
+          }
+        ],
+        "current": 2,
+        "active": true,
+        "focus": "card-L21",
+        "destination": "http://127.0.0.1:5570/browse/?category=art&leaf=art.stationery&gift=1&supply=custom&personal=1",
+        "navigationType": "replace",
+        "userInitiated": false
+      },
+      {
+        "event": "change",
+        "t": 648,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom&personal=1",
+        "native": true,
+        "card": "card-L21",
+        "entries": [
+          {
+            "key": "07775de4-11a2-42d4-8783-e79ac8b0035e",
+            "index": 0,
+            "url": "/browse/?category=art&leaf=art.stationery&gift=1"
+          },
+          {
+            "key": "5a8f3daf-84bb-4405-ab97-8138f73e7610",
+            "index": 1,
+            "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom"
+          },
+          {
+            "key": "8c8c4891-0019-48a4-aefd-f99de87a1daf",
+            "index": 2,
+            "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom&personal=1"
+          }
+        ],
+        "current": 2,
+        "active": true,
+        "focus": "card-L21",
+        "navigationType": "replace",
+        "fromIndex": -1
+      },
+      {
+        "event": "replaceState:after",
+        "t": 648,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom&personal=1",
+        "native": true,
+        "card": "card-L21",
+        "entries": [
+          {
+            "key": "07775de4-11a2-42d4-8783-e79ac8b0035e",
+            "index": 0,
+            "url": "/browse/?category=art&leaf=art.stationery&gift=1"
+          },
+          {
+            "key": "5a8f3daf-84bb-4405-ab97-8138f73e7610",
+            "index": 1,
+            "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom"
+          },
+          {
+            "key": "8c8c4891-0019-48a4-aefd-f99de87a1daf",
+            "index": 2,
+            "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom&personal=1"
+          }
+        ],
+        "current": 2,
+        "active": true,
+        "focus": "card-L21"
+      },
+      {
+        "event": "pushState:before",
+        "t": 661,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom&personal=1",
+        "native": true,
+        "card": "card-L21",
+        "entries": [
+          {
+            "key": "07775de4-11a2-42d4-8783-e79ac8b0035e",
+            "index": 0,
+            "url": "/browse/?category=art&leaf=art.stationery&gift=1"
+          },
+          {
+            "key": "5a8f3daf-84bb-4405-ab97-8138f73e7610",
+            "index": 1,
+            "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom"
+          },
+          {
+            "key": "8c8c4891-0019-48a4-aefd-f99de87a1daf",
+            "index": 2,
+            "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom&personal=1"
+          }
+        ],
+        "current": 2,
+        "active": true,
+        "focus": "card-L21",
+        "to": "/listing/?id=L21",
+        "sNative": true
+      },
+      {
+        "event": "navigate",
+        "t": 661,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom&personal=1",
+        "native": true,
+        "card": "card-L21",
+        "entries": [
+          {
+            "key": "07775de4-11a2-42d4-8783-e79ac8b0035e",
+            "index": 0,
+            "url": "/browse/?category=art&leaf=art.stationery&gift=1"
+          },
+          {
+            "key": "5a8f3daf-84bb-4405-ab97-8138f73e7610",
+            "index": 1,
+            "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom"
+          },
+          {
+            "key": "8c8c4891-0019-48a4-aefd-f99de87a1daf",
+            "index": 2,
+            "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom&personal=1"
+          }
+        ],
+        "current": 2,
+        "active": true,
+        "focus": "card-L21",
+        "destination": "http://127.0.0.1:5570/listing/?id=L21",
+        "navigationType": "push",
+        "userInitiated": false
+      },
+      {
+        "event": "change",
+        "t": 662,
+        "url": "/listing/?id=L21",
+        "native": true,
+        "entries": [
+          {
+            "key": "07775de4-11a2-42d4-8783-e79ac8b0035e",
+            "index": 0,
+            "url": "/browse/?category=art&leaf=art.stationery&gift=1"
+          },
+          {
+            "key": "5a8f3daf-84bb-4405-ab97-8138f73e7610",
+            "index": 1,
+            "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom"
+          },
+          {
+            "key": "8c8c4891-0019-48a4-aefd-f99de87a1daf",
+            "index": 2,
+            "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom&personal=1"
+          },
+          {
+            "key": "05620944-4ec9-4bdb-924f-6a631a682547",
+            "index": 3,
+            "url": "/listing/?id=L21"
+          }
+        ],
+        "current": 3,
+        "active": true,
+        "focus": "card-L21",
+        "navigationType": "push",
+        "fromIndex": 2
+      },
+      {
+        "event": "pushState:after",
+        "t": 662,
+        "url": "/listing/?id=L21",
+        "native": true,
+        "entries": [
+          {
+            "key": "07775de4-11a2-42d4-8783-e79ac8b0035e",
+            "index": 0,
+            "url": "/browse/?category=art&leaf=art.stationery&gift=1"
+          },
+          {
+            "key": "5a8f3daf-84bb-4405-ab97-8138f73e7610",
+            "index": 1,
+            "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom"
+          },
+          {
+            "key": "8c8c4891-0019-48a4-aefd-f99de87a1daf",
+            "index": 2,
+            "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom&personal=1"
+          },
+          {
+            "key": "05620944-4ec9-4bdb-924f-6a631a682547",
+            "index": 3,
+            "url": "/listing/?id=L21"
+          }
+        ],
+        "current": 3,
+        "active": true,
+        "focus": "card-L21"
+      },
+      {
+        "event": "navigate",
+        "t": 671,
+        "url": "/listing/?id=L21",
+        "native": true,
+        "entries": [
+          {
+            "key": "07775de4-11a2-42d4-8783-e79ac8b0035e",
+            "index": 0,
+            "url": "/browse/?category=art&leaf=art.stationery&gift=1"
+          },
+          {
+            "key": "5a8f3daf-84bb-4405-ab97-8138f73e7610",
+            "index": 1,
+            "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom"
+          },
+          {
+            "key": "8c8c4891-0019-48a4-aefd-f99de87a1daf",
+            "index": 2,
+            "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom&personal=1"
+          },
+          {
+            "key": "05620944-4ec9-4bdb-924f-6a631a682547",
+            "index": 3,
+            "url": "/listing/?id=L21"
+          }
+        ],
+        "current": 3,
+        "active": true,
+        "focus": "",
+        "destination": "http://127.0.0.1:5570/browse/?category=art&leaf=art.stationery&gift=1&supply=custom",
+        "navigationType": "traverse",
+        "userInitiated": true
+      },
+      {
+        "event": "change",
+        "t": 671,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom",
+        "native": true,
+        "entries": [
+          {
+            "key": "07775de4-11a2-42d4-8783-e79ac8b0035e",
+            "index": 0,
+            "url": "/browse/?category=art&leaf=art.stationery&gift=1"
+          },
+          {
+            "key": "5a8f3daf-84bb-4405-ab97-8138f73e7610",
+            "index": 1,
+            "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom"
+          },
+          {
+            "key": "8c8c4891-0019-48a4-aefd-f99de87a1daf",
+            "index": 2,
+            "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom&personal=1"
+          },
+          {
+            "key": "05620944-4ec9-4bdb-924f-6a631a682547",
+            "index": 3,
+            "url": "/listing/?id=L21"
+          }
+        ],
+        "current": 1,
+        "active": true,
+        "focus": "",
+        "navigationType": "traverse",
+        "fromIndex": 3
+      },
+      {
+        "event": "popstate",
+        "t": 671,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom",
+        "native": true,
+        "entries": [
+          {
+            "key": "07775de4-11a2-42d4-8783-e79ac8b0035e",
+            "index": 0,
+            "url": "/browse/?category=art&leaf=art.stationery&gift=1"
+          },
+          {
+            "key": "5a8f3daf-84bb-4405-ab97-8138f73e7610",
+            "index": 1,
+            "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom"
+          },
+          {
+            "key": "8c8c4891-0019-48a4-aefd-f99de87a1daf",
+            "index": 2,
+            "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom&personal=1"
+          },
+          {
+            "key": "05620944-4ec9-4bdb-924f-6a631a682547",
+            "index": 3,
+            "url": "/listing/?id=L21"
+          }
+        ],
+        "current": 1,
+        "active": true,
+        "focus": "",
+        "isTrusted": true
+      },
+      {
+        "event": "replaceState:before",
+        "t": 672,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom",
+        "native": true,
+        "entries": [
+          {
+            "key": "07775de4-11a2-42d4-8783-e79ac8b0035e",
+            "index": 0,
+            "url": "/browse/?category=art&leaf=art.stationery&gift=1"
+          },
+          {
+            "key": "5a8f3daf-84bb-4405-ab97-8138f73e7610",
+            "index": 1,
+            "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom"
+          },
+          {
+            "key": "8c8c4891-0019-48a4-aefd-f99de87a1daf",
+            "index": 2,
+            "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom&personal=1"
+          },
+          {
+            "key": "05620944-4ec9-4bdb-924f-6a631a682547",
+            "index": 3,
+            "url": "/listing/?id=L21"
+          }
+        ],
+        "current": 1,
+        "active": true,
+        "focus": "",
+        "to": "undefined",
+        "sNative": true,
+        "sFrom": true
+      },
+      {
+        "event": "navigate",
+        "t": 672,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom",
+        "native": true,
+        "entries": [
+          {
+            "key": "07775de4-11a2-42d4-8783-e79ac8b0035e",
+            "index": 0,
+            "url": "/browse/?category=art&leaf=art.stationery&gift=1"
+          },
+          {
+            "key": "5a8f3daf-84bb-4405-ab97-8138f73e7610",
+            "index": 1,
+            "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom"
+          },
+          {
+            "key": "8c8c4891-0019-48a4-aefd-f99de87a1daf",
+            "index": 2,
+            "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom&personal=1"
+          },
+          {
+            "key": "05620944-4ec9-4bdb-924f-6a631a682547",
+            "index": 3,
+            "url": "/listing/?id=L21"
+          }
+        ],
+        "current": 1,
+        "active": true,
+        "focus": "",
+        "destination": "http://127.0.0.1:5570/browse/?category=art&leaf=art.stationery&gift=1&supply=custom",
+        "navigationType": "replace",
+        "userInitiated": false
+      },
+      {
+        "event": "change",
+        "t": 672,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom",
+        "native": true,
+        "from": true,
+        "entries": [
+          {
+            "key": "07775de4-11a2-42d4-8783-e79ac8b0035e",
+            "index": 0,
+            "url": "/browse/?category=art&leaf=art.stationery&gift=1"
+          },
+          {
+            "key": "5a8f3daf-84bb-4405-ab97-8138f73e7610",
+            "index": 1,
+            "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom"
+          },
+          {
+            "key": "8c8c4891-0019-48a4-aefd-f99de87a1daf",
+            "index": 2,
+            "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom&personal=1"
+          },
+          {
+            "key": "05620944-4ec9-4bdb-924f-6a631a682547",
+            "index": 3,
+            "url": "/listing/?id=L21"
+          }
+        ],
+        "current": 1,
+        "active": true,
+        "focus": "",
+        "navigationType": "replace",
+        "fromIndex": -1
+      },
+      {
+        "event": "replaceState:after",
+        "t": 672,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom",
+        "native": true,
+        "from": true,
+        "entries": [
+          {
+            "key": "07775de4-11a2-42d4-8783-e79ac8b0035e",
+            "index": 0,
+            "url": "/browse/?category=art&leaf=art.stationery&gift=1"
+          },
+          {
+            "key": "5a8f3daf-84bb-4405-ab97-8138f73e7610",
+            "index": 1,
+            "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom"
+          },
+          {
+            "key": "8c8c4891-0019-48a4-aefd-f99de87a1daf",
+            "index": 2,
+            "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom&personal=1"
+          },
+          {
+            "key": "05620944-4ec9-4bdb-924f-6a631a682547",
+            "index": 3,
+            "url": "/listing/?id=L21"
+          }
+        ],
+        "current": 1,
+        "active": true,
+        "focus": ""
+      },
+      {
+        "event": "replaceState:before",
+        "t": 676,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom",
+        "native": true,
+        "from": true,
+        "entries": [
+          {
+            "key": "07775de4-11a2-42d4-8783-e79ac8b0035e",
+            "index": 0,
+            "url": "/browse/?category=art&leaf=art.stationery&gift=1"
+          },
+          {
+            "key": "5a8f3daf-84bb-4405-ab97-8138f73e7610",
+            "index": 1,
+            "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom"
+          },
+          {
+            "key": "8c8c4891-0019-48a4-aefd-f99de87a1daf",
+            "index": 2,
+            "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom&personal=1"
+          },
+          {
+            "key": "05620944-4ec9-4bdb-924f-6a631a682547",
+            "index": 3,
+            "url": "/listing/?id=L21"
+          }
+        ],
+        "current": 1,
+        "active": true,
+        "focus": "",
+        "to": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom",
+        "sNative": true,
+        "sFrom": true
+      },
+      {
+        "event": "navigate",
+        "t": 678,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom",
+        "native": true,
+        "from": true,
+        "entries": [
+          {
+            "key": "07775de4-11a2-42d4-8783-e79ac8b0035e",
+            "index": 0,
+            "url": "/browse/?category=art&leaf=art.stationery&gift=1"
+          },
+          {
+            "key": "5a8f3daf-84bb-4405-ab97-8138f73e7610",
+            "index": 1,
+            "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom"
+          },
+          {
+            "key": "8c8c4891-0019-48a4-aefd-f99de87a1daf",
+            "index": 2,
+            "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom&personal=1"
+          },
+          {
+            "key": "05620944-4ec9-4bdb-924f-6a631a682547",
+            "index": 3,
+            "url": "/listing/?id=L21"
+          }
+        ],
+        "current": 1,
+        "active": true,
+        "focus": "",
+        "destination": "http://127.0.0.1:5570/browse/?category=art&leaf=art.stationery&gift=1&supply=custom",
+        "navigationType": "replace",
+        "userInitiated": false
+      },
+      {
+        "event": "change",
+        "t": 678,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom",
+        "native": true,
+        "from": true,
+        "entries": [
+          {
+            "key": "07775de4-11a2-42d4-8783-e79ac8b0035e",
+            "index": 0,
+            "url": "/browse/?category=art&leaf=art.stationery&gift=1"
+          },
+          {
+            "key": "5a8f3daf-84bb-4405-ab97-8138f73e7610",
+            "index": 1,
+            "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom"
+          },
+          {
+            "key": "8c8c4891-0019-48a4-aefd-f99de87a1daf",
+            "index": 2,
+            "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom&personal=1"
+          },
+          {
+            "key": "05620944-4ec9-4bdb-924f-6a631a682547",
+            "index": 3,
+            "url": "/listing/?id=L21"
+          }
+        ],
+        "current": 1,
+        "active": true,
+        "focus": "",
+        "navigationType": "replace",
+        "fromIndex": -1
+      },
+      {
+        "event": "replaceState:after",
+        "t": 678,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom",
+        "native": true,
+        "from": true,
+        "entries": [
+          {
+            "key": "07775de4-11a2-42d4-8783-e79ac8b0035e",
+            "index": 0,
+            "url": "/browse/?category=art&leaf=art.stationery&gift=1"
+          },
+          {
+            "key": "5a8f3daf-84bb-4405-ab97-8138f73e7610",
+            "index": 1,
+            "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom"
+          },
+          {
+            "key": "8c8c4891-0019-48a4-aefd-f99de87a1daf",
+            "index": 2,
+            "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom&personal=1"
+          },
+          {
+            "key": "05620944-4ec9-4bdb-924f-6a631a682547",
+            "index": 3,
+            "url": "/listing/?id=L21"
+          }
+        ],
+        "current": 1,
+        "active": true,
+        "focus": ""
+      }
+    ]
+  }
+]

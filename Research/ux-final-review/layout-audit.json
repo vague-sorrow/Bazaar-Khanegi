@@ -1,0 +1,418 @@
+[
+  {
+    "width": 320,
+    "name": "home",
+    "w": 320,
+    "scrollWidth": 310,
+    "head": "از خانه‌های خلاق،برای سلیقهٔ تو.",
+    "buttons": 0
+  },
+  {
+    "width": 320,
+    "name": "browse",
+    "w": 320,
+    "scrollWidth": 310,
+    "head": "همه محصولات ",
+    "buttons": 0
+  },
+  {
+    "width": 320,
+    "name": "listing",
+    "w": 320,
+    "scrollWidth": 310,
+    "head": "شیرینی گردویی",
+    "buttons": 0
+  },
+  {
+    "width": 320,
+    "name": "maker",
+    "w": 320,
+    "scrollWidth": 310,
+    "head": "دفتر و نقش",
+    "buttons": 0
+  },
+  {
+    "width": 320,
+    "name": "account",
+    "w": 320,
+    "scrollWidth": 310,
+    "head": "حساب من",
+    "buttons": 0
+  },
+  {
+    "width": 320,
+    "name": "profile",
+    "w": 320,
+    "scrollWidth": 310,
+    "head": "ویرایش پروفایل",
+    "buttons": 0
+  },
+  {
+    "width": 320,
+    "name": "my-listings",
+    "w": 320,
+    "scrollWidth": 310,
+    "head": "آگهی‌های من",
+    "buttons": 0
+  },
+  {
+    "width": 320,
+    "name": "publish",
+    "w": 320,
+    "scrollWidth": 310,
+    "head": "ثبت آگهی",
+    "buttons": 0
+  },
+  {
+    "width": 320,
+    "name": "edit",
+    "w": 320,
+    "scrollWidth": 310,
+    "head": "ویرایش آگهی",
+    "buttons": 0
+  },
+  {
+    "width": 320,
+    "name": "requests",
+    "w": 320,
+    "scrollWidth": 320,
+    "head": "درخواست‌های من",
+    "buttons": 0
+  },
+  {
+    "width": 320,
+    "name": "request",
+    "w": 320,
+    "scrollWidth": 310,
+    "head": "درخواست سفارش",
+    "buttons": 0
+  },
+  {
+    "width": 320,
+    "name": "inbox",
+    "w": 320,
+    "scrollWidth": 320,
+    "head": "گفت‌وگوها",
+    "buttons": 0
+  },
+  {
+    "width": 320,
+    "name": "saved",
+    "w": 320,
+    "scrollWidth": 320,
+    "head": "ذخیره‌شده‌ها",
+    "buttons": 0
+  },
+  {
+    "width": 390,
+    "name": "home",
+    "w": 390,
+    "scrollWidth": 380,
+    "head": "از خانه‌های خلاق،برای سلیقهٔ تو.",
+    "buttons": 0
+  },
+  {
+    "width": 390,
+    "name": "browse",
+    "w": 390,
+    "scrollWidth": 380,
+    "head": "همه محصولات ",
+    "buttons": 0
+  },
+  {
+    "width": 390,
+    "name": "listing",
+    "w": 390,
+    "scrollWidth": 380,
+    "head": "شیرینی گردویی",
+    "buttons": 0
+  },
+  {
+    "width": 390,
+    "name": "maker",
+    "w": 390,
+    "scrollWidth": 380,
+    "head": "دفتر و نقش",
+    "buttons": 0
+  },
+  {
+    "width": 390,
+    "name": "account",
+    "w": 390,
+    "scrollWidth": 380,
+    "head": "حساب من",
+    "buttons": 0
+  },
+  {
+    "width": 390,
+    "name": "profile",
+    "w": 390,
+    "scrollWidth": 380,
+    "head": "ویرایش پروفایل",
+    "buttons": 0
+  },
+  {
+    "width": 390,
+    "name": "my-listings",
+    "w": 390,
+    "scrollWidth": 380,
+    "head": "آگهی‌های من",
+    "buttons": 0
+  },
+  {
+    "width": 390,
+    "name": "publish",
+    "w": 390,
+    "scrollWidth": 380,
+    "head": "ثبت آگهی",
+    "buttons": 0
+  },
+  {
+    "width": 390,
+    "name": "edit",
+    "w": 390,
+    "scrollWidth": 380,
+    "head": "ویرایش آگهی",
+    "buttons": 0
+  },
+  {
+    "width": 390,
+    "name": "requests",
+    "w": 390,
+    "scrollWidth": 390,
+    "head": "درخواست‌های من",
+    "buttons": 0
+  },
+  {
+    "width": 390,
+    "name": "request",
+    "w": 390,
+    "scrollWidth": 380,
+    "head": "درخواست سفارش",
+    "buttons": 0
+  },
+  {
+    "width": 390,
+    "name": "inbox",
+    "w": 390,
+    "scrollWidth": 390,
+    "head": "گفت‌وگوها",
+    "buttons": 0
+  },
+  {
+    "width": 390,
+    "name": "saved",
+    "w": 390,
+    "scrollWidth": 390,
+    "head": "ذخیره‌شده‌ها",
+    "buttons": 0
+  },
+  {
+    "width": 768,
+    "name": "home",
+    "w": 768,
+    "scrollWidth": 758,
+    "head": "از خانه‌های خلاق،برای سلیقهٔ تو.",
+    "buttons": 0
+  },
+  {
+    "width": 768,
+    "name": "browse",
+    "w": 768,
+    "scrollWidth": 758,
+    "head": "همه محصولات ",
+    "buttons": 0
+  },
+  {
+    "width": 768,
+    "name": "listing",
+    "w": 768,
+    "scrollWidth": 758,
+    "head": "شیرینی گردویی",
+    "buttons": 0
+  },
+  {
+    "width": 768,
+    "name": "maker",
+    "w": 768,
+    "scrollWidth": 758,
+    "head": "دفتر و نقش",
+    "buttons": 0
+  },
+  {
+    "width": 768,
+    "name": "account",
+    "w": 768,
+    "scrollWidth": 758,
+    "head": "حساب من",
+    "buttons": 0
+  },
+  {
+    "width": 768,
+    "name": "profile",
+    "w": 768,
+    "scrollWidth": 758,
+    "head": "ویرایش پروفایل",
+    "buttons": 0
+  },
+  {
+    "width": 768,
+    "name": "my-listings",
+    "w": 768,
+    "scrollWidth": 758,
+    "head": "آگهی‌های من",
+    "buttons": 0
+  },
+  {
+    "width": 768,
+    "name": "publish",
+    "w": 768,
+    "scrollWidth": 758,
+    "head": "ثبت آگهی",
+    "buttons": 0
+  },
+  {
+    "width": 768,
+    "name": "edit",
+    "w": 768,
+    "scrollWidth": 758,
+    "head": "ویرایش آگهی",
+    "buttons": 0
+  },
+  {
+    "width": 768,
+    "name": "requests",
+    "w": 768,
+    "scrollWidth": 768,
+    "head": "درخواست‌های من",
+    "buttons": 0
+  },
+  {
+    "width": 768,
+    "name": "request",
+    "w": 768,
+    "scrollWidth": 758,
+    "head": "درخواست سفارش",
+    "buttons": 0
+  },
+  {
+    "width": 768,
+    "name": "inbox",
+    "w": 768,
+    "scrollWidth": 768,
+    "head": "گفت‌وگوها",
+    "buttons": 0
+  },
+  {
+    "width": 768,
+    "name": "saved",
+    "w": 768,
+    "scrollWidth": 768,
+    "head": "ذخیره‌شده‌ها",
+    "buttons": 0
+  },
+  {
+    "width": 1440,
+    "name": "home",
+    "w": 1440,
+    "scrollWidth": 1430,
+    "head": "از خانه‌های خلاق،برای سلیقهٔ تو.",
+    "buttons": 0
+  },
+  {
+    "width": 1440,
+    "name": "browse",
+    "w": 1440,
+    "scrollWidth": 1430,
+    "head": "همه محصولات ",
+    "buttons": 0
+  },
+  {
+    "width": 1440,
+    "name": "listing",
+    "w": 1440,
+    "scrollWidth": 1430,
+    "head": "شیرینی گردویی",
+    "buttons": 0
+  },
+  {
+    "width": 1440,
+    "name": "maker",
+    "w": 1440,
+    "scrollWidth": 1440,
+    "head": "دفتر و نقش",
+    "buttons": 0
+  },
+  {
+    "width": 1440,
+    "name": "account",
+    "w": 1440,
+    "scrollWidth": 1430,
+    "head": "حساب من",
+    "buttons": 0
+  },
+  {
+    "width": 1440,
+    "name": "profile",
+    "w": 1440,
+    "scrollWidth": 1430,
+    "head": "ویرایش پروفایل",
+    "buttons": 0
+  },
+  {
+    "width": 1440,
+    "name": "my-listings",
+    "w": 1440,
+    "scrollWidth": 1430,
+    "head": "آگهی‌های من",
+    "buttons": 0
+  },
+  {
+    "width": 1440,
+    "name": "publish",
+    "w": 1440,
+    "scrollWidth": 1430,
+    "head": "ثبت آگهی",
+    "buttons": 0
+  },
+  {
+    "width": 1440,
+    "name": "edit",
+    "w": 1440,
+    "scrollWidth": 1430,
+    "head": "ویرایش آگهی",
+    "buttons": 0
+  },
+  {
+    "width": 1440,
+    "name": "requests",
+    "w": 1440,
+    "scrollWidth": 1440,
+    "head": "درخواست‌های من",
+    "buttons": 0
+  },
+  {
+    "width": 1440,
+    "name": "request",
+    "w": 1440,
+    "scrollWidth": 1430,
+    "head": "درخواست سفارش",
+    "buttons": 0
+  },
+  {
+    "width": 1440,
+    "name": "inbox",
+    "w": 1440,
+    "scrollWidth": 1440,
+    "head": "گفت‌وگوها",
+    "buttons": 0
+  },
+  {
+    "width": 1440,
+    "name": "saved",
+    "w": 1440,
+    "scrollWidth": 1440,
+    "head": "ذخیره‌شده‌ها",
+    "buttons": 0
+  }
+]

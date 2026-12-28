@@ -1,0 +1,274 @@
+/* Inbox-only controls. The rest of the market retains its shared design tokens. */
+.inbox-controls {
+  min-width: 0;
+  display: grid;
+  gap: 9px;
+  padding: 16px 20px 7px;
+  border-bottom: 1px solid var(--line);
+}
+.rail .inbox-controls {
+  padding: 10px 8px 7px;
+}
+.inbox-search-label {
+  color: var(--ink);
+  font-size: 0.86rem;
+  font-weight: 750;
+  cursor: text;
+}
+.inbox-search-field {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--paper);
+  color: var(--brick);
+  padding-inline-start: 12px;
+}
+.inbox-search-field > svg {
+  flex-shrink: 0;
+}
+.inbox-search-field input {
+  min-width: 0;
+  flex: 1 1 0;
+  width: 100%;
+  min-height: 46px;
+  color: var(--ink);
+  padding: 8px 0 8px 8px;
+  box-shadow: none;
+  margin: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  border-radius: 12px;
+}
+.inbox-search-field input:placeholder-shown {
+  direction: rtl;
+  text-align: right;
+}
+.inbox-search-field input:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+.inbox-search-field:focus-within {
+  outline: 2px solid var(--brick);
+  outline-offset: 2px;
+}
+.inbox-search-field input::-webkit-search-cancel-button {
+  appearance: none;
+  display: none;
+}
+.inbox-search-field button {
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  margin: 0;
+  padding: 4px;
+  background: transparent;
+  color: var(--brick);
+  border: 0;
+  box-shadow: none;
+}
+.inbox-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-width: 0;
+}
+.inbox-filters button {
+  min-width: 0;
+  max-width: 100%;
+  min-height: 44px;
+  font-size: 0.8rem;
+  font-weight: 650;
+  display: inline-flex;
+  justify-content: center;
+  flex: 0 1 auto;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  padding: 6px 11px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--ink);
+  background: var(--paper);
+}
+.inbox-filters button[aria-pressed="true"] {
+  color: var(--brick);
+  background: var(--selected);
+  border: 2px solid var(--brick);
+  padding: 5px 10px;
+  font-weight: 800;
+}
+.inbox-filters b {
+  font-variant-numeric: tabular-nums;
+  color: var(--brick);
+  font-size: 0.78rem;
+}
+.inbox-results-count {
+  font-size: 0.78rem;
+  color: var(--muted);
+  margin: 0 0 5px;
+}
+.inbox-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.inbox-open-badge {
+  width: fit-content;
+  max-width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--brick);
+  background: var(--sand);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 0.76rem;
+  line-height: 1.6;
+  padding: 3px 7px;
+  margin-top: 3px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.inbox-open-badge > svg {
+  flex: none;
+}
+.inbox-filter-empty {
+  text-align: center;
+  display: grid;
+  justify-items: center;
+  color: var(--muted);
+  gap: 12px;
+  padding: 32px 12px 40px;
+  min-width: 0;
+}
+.inbox-filter-empty > svg {
+  color: var(--brick);
+}
+.inbox-filter-empty strong {
+  overflow-wrap: anywhere;
+  font-weight: 650;
+}
+.inbox-filter-empty button {
+  color: var(--brick);
+  background: var(--paper);
+  min-height: 44px;
+}
+.conversation-compose .inbox-quick-caption {
+  margin: 12px 0 0;
+  color: var(--ink);
+  font-size: 0.83rem;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+.inbox-quick-caption span {
+  color: var(--muted);
+  font-size: 0.76rem;
+  font-weight: 400;
+  margin-inline-start: 8px;
+}
+@media (max-width: 768px) {
+  .inbox-controls {
+    padding: 12px 10px 5px;
+  }
+  .inbox-filters button {
+    flex: 1 1 auto;
+  }
+}
+@media (forced-colors: active) {
+  .inbox-filters button[aria-pressed="true"] {
+    border-color: Highlight;
+  }
+  .inbox-search-field:focus-within {
+    outline-color: Highlight;
+  }
+}
+
+/* Role tabs are the primary way to separate buying and selling; status and
+   search remain independent controls beneath them. */
+.inbox-role-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--sand);
+}
+.inbox-role-tabs button {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 5px;
+  border: 1px solid transparent;
+  border-radius: 13px;
+  background: transparent;
+  color: var(--ink);
+  font-weight: 650;
+  font-size: 0.87rem;
+}
+.inbox-role-tabs button[aria-pressed="true"] {
+  color: var(--brick);
+  background: var(--paper);
+  border-color: var(--line);
+  box-shadow: var(--surface-shadow);
+  font-weight: 780;
+}
+.inbox-role-tabs b {
+  padding: 0 6px;
+  background: var(--brick);
+  color: white;
+  min-width: 1.4em;
+  border-radius: 999px;
+  font-size: 0.75em;
+}
+.inbox-role-label {
+  width: fit-content;
+  border-radius: 7px;
+  background: var(--sand);
+  padding: 1px 6px;
+  color: var(--muted);
+  font-size: 0.73rem;
+}
+@media (forced-colors: active) {
+  .inbox-role-tabs button[aria-pressed="true"] {
+    border: 2px solid Highlight;
+  }
+  .inbox-role-tabs b {
+    border: 1px solid ButtonText;
+  }
+}
+
+.inbox-search-field input:focus,.inbox-search-field input:focus-visible{outline:none!important;box-shadow:none!important;border:0!important}
+.inbox-filters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.inbox-filters button{width:100%;padding-inline:7px;font-size:.78rem;min-height:44px;border-radius:14px;line-height:1.5}
+.inbox-filters button[aria-pressed="true"]{padding-inline:6px;border-width:2px}
+@media(max-width:767px){.inbox-hub .inbox-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.inbox-hub .inbox-heading>div{flex:1 1 100px;min-width:0}.inbox-hub .inbox-heading .inbox-orders{min-height:44px;padding-inline:10px;font-size:.8rem}.inbox-controls{gap:9px}.inbox-search-field{min-height:48px}.inbox-role-tabs button{min-height:44px}}
+@media(max-width:350px){.inbox-filters{grid-template-columns:repeat(3,minmax(0,1fr))}.inbox-filters button{font-size:.72rem}}
+
+/* Keep every status label and its count together on narrow screens. */
+@media(max-width:767px){
+ .inbox-filters{grid-template-columns:repeat(3,minmax(max-content,1fr));gap:4px;overflow-x:auto;scrollbar-width:thin;scrollbar-color:var(--line) transparent;padding-block:2px}
+ .inbox-filters button,.inbox-filters button[aria-pressed="true"]{white-space:nowrap;flex-wrap:nowrap;gap:3px;padding-inline:4px;font-size:.73rem;min-width:max-content}
+ .inbox-filters b{flex:none;font-size:.74em}
+}
+
+@media(max-width:767px){
+ .inbox-controls{grid-template-columns:minmax(0,1fr);width:100%;max-width:100%;min-width:0}
+ .inbox-filters{display:flex;flex-wrap:nowrap;width:100%;max-width:100%;min-width:0;overflow-x:auto;overscroll-behavior-inline:contain}
+ .inbox-filters button{flex:1 0 auto;width:auto;min-width:max-content}
+}
+
+@media(max-width:767px){.inbox-filters{position:relative;contain:inline-size}.inbox-filters button{position:relative}.inbox-filters .inbox-sr-only{inset-inline-start:0;top:0}}

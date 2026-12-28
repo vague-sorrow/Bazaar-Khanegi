@@ -1,0 +1,328 @@
+.hero-heading-motion,
+.category-rail-header {
+  position: relative;
+}
+/* Both full phrases reserve their largest size before a soft dissolve. */
+.hero-phrase-stack {
+  display: grid;
+  min-width: 0;
+}
+.hero-phrase-measure,
+.hero-phrase {
+  grid-area: 1/1;
+  overflow-wrap: anywhere;
+}
+.hero-phrase-measure {
+  visibility: hidden;
+}
+.hero-phrase {
+  justify-self: start;
+  max-width: 100%;
+  pointer-events: none;
+  opacity: 1;
+  transition:
+    opacity 900ms cubic-bezier(0.42, 0, 0.58, 1),
+    transform 900ms cubic-bezier(0.42, 0, 0.58, 1);
+}
+.hero-phrase[data-phase="out"] {
+  opacity: 0;
+  transform: translateY(3px);
+}
+.hero h1 .hero-phrase-stack.lead,
+.hero h1 .lead > span {
+  color: var(--ink);
+}
+.hero-phrase-stack.accent {
+  margin-block-start: 0.16em;
+  text-align: left;
+}
+.hero-phrase-stack.accent .hero-phrase {
+  justify-self: end;
+}
+.hero .hero-copy > p {
+  text-align: center;
+  margin: clamp(10px, 2.2vw, 28px) auto 18px;
+  width: 100%;
+}
+.hero .hero-copy .actions {
+  align-self: center;
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  width: min(100%, 26rem);
+  gap: 8px;
+}
+.hero .hero-copy .actions > :is(a, button) {
+  width: 100%;
+  min-height: 48px;
+  height: 100%;
+  justify-content: center;
+  text-align: center;
+  white-space: normal;
+  padding-inline: 10px;
+}
+.hero[data-motion-paused="false"] .mosaic img {
+  animation: mosaic-breathe 12s cubic-bezier(0.37, 0, 0.63, 1) infinite;
+}
+.hero[data-motion-paused="false"] .mosaic a:nth-child(2) img {
+  animation-delay: -4s;
+}
+.hero[data-motion-paused="false"] .mosaic a:nth-child(3) img {
+  animation-delay: -8s;
+}
+.mosaic a {
+  overflow: hidden;
+  border-radius: 18px;
+}
+.mosaic a:hover img,
+.mosaic a:focus-visible img {
+  animation-play-state: paused !important;
+}
+@keyframes mosaic-breathe {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.035);
+  }
+}
+/* The carousel is swipeable and keyboard-accessible without a visual scrollbar. */
+.category-rail-header {
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.categories.category-rail {
+  display: block;
+  --category-width: clamp(122px, 14vw, 212px);
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: none;
+  scroll-behavior: auto;
+  overscroll-behavior-inline: contain;
+  scrollbar-width: none;
+  border-bottom: 0;
+  padding-block: 8px 12px;
+}
+.categories.category-rail::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+.category-track > a {
+  scroll-snap-align: none;
+  transition:
+    background-color 300ms ease,
+    transform 480ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.category-track > a:hover,
+.category-track > a:focus-visible {
+  background: var(--sand);
+  transform: translateY(-2px);
+}
+.category-track > a img {
+  width: 120px;
+  height: 96px;
+}
+/* Control stays available to keyboard users but does not clutter the surface. */
+.motion-a11y-control:not(:focus-visible) {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  min-inline-size: 0;
+  min-block-size: 0;
+  padding: 0;
+  margin: -1px;
+  border: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.motion-a11y-control:focus-visible {
+  position: absolute;
+  z-index: 2;
+  inset-block-start: 0;
+  inset-inline-end: 0;
+  inline-size: 44px;
+  block-size: 44px;
+  padding: 6px;
+  display: grid;
+  place-items: center;
+  box-shadow: var(--surface-shadow);
+}
+@media (max-width: 767px) {
+  .categories.category-rail {
+    --category-width: clamp(100px, 31vw, 145px);
+  }
+  .category-rail-header h2 {
+    margin-bottom: 0;
+  }
+  .category-track > a img {
+    width: 100px;
+    height: 80px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-phrase {
+    transition: none;
+    transform: none;
+  }
+  .hero[data-motion-paused="false"] .mosaic img {
+    animation: none !important;
+  }
+  .category-track > a {
+    transition: none;
+    transform: none !important;
+  }
+}
+
+.category-track {
+  display: flex;
+  width: max-content;
+  max-width: none;
+  gap: 12px;
+  will-change: transform;
+}
+.category-track > a {
+  flex: 0 0 var(--category-width);
+  width: var(--category-width);
+  min-width: 0;
+}
+
+/* Feather both ends instead of clipping cards at a hard boundary. */
+.categories.category-rail {
+  --edge-fade: clamp(18px, 4vw, 76px);
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 var(--edge-fade),
+    #000 calc(100% - var(--edge-fade)),
+    transparent
+  );
+}
+.categories.category-rail:focus-within {
+  mask-image: none;
+}
+@media (forced-colors: active) {
+  .categories.category-rail {
+    mask-image: none;
+  }
+}
+
+/* Keep the decoded incoming image on its own retained layer. The current
+   image remains in place while the new image dissolves in at a measured pace. */
+.mosaic-visual {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 18px;
+  background: var(--sand);
+  z-index: 0;
+}
+.mosaic-layer {
+  position: absolute;
+  inset: 0;
+  opacity: 1;
+  transform: scale(1);
+  transition:
+    opacity 1350ms cubic-bezier(0.42, 0, 0.58, 1),
+    transform 1350ms cubic-bezier(0.38, 0, 0.62, 1);
+  will-change: opacity, transform;
+}
+.mosaic-layer.incoming {
+  opacity: 0;
+  transform: scale(1.065) translateX(3px);
+  z-index: 2;
+}
+.mosaic-layer.incoming[data-fading="true"] {
+  opacity: 1;
+  transform: scale(1);
+}
+/* A warm editorial scrim keeps the actual photo visible without a white bar. */
+.mosaic .mosaic-caption {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 8px;
+  padding: 26px 14px 12px;
+  z-index: 3;
+  color: #fffdf8;
+  background: linear-gradient(
+    to top,
+    #35271ff2 0%,
+    #35271fbb 38%,
+    #35271f00 100%
+  );
+  pointer-events: none;
+}
+.mosaic-caption-label {
+  color: inherit;
+  font-size: clamp(0.75rem, 1.04vw, 0.98rem);
+  font-weight: 650;
+  line-height: 1.6;
+  text-shadow: 0 1px 4px #35271f99;
+  animation: mosaic-caption-in 750ms ease-in-out;
+  transition:
+    opacity 650ms cubic-bezier(0.42, 0, 0.58, 1) 270ms,
+    transform 650ms cubic-bezier(0.42, 0, 0.58, 1) 270ms;
+}
+.mosaic-caption[data-changing="true"] .mosaic-caption-label {
+  opacity: 0;
+  transform: translateY(3px);
+}
+.mosaic .mosaic-caption-arrow {
+  box-sizing: content-box;
+  flex: none;
+  width: 14px;
+  height: 14px;
+  padding: 6px;
+  border: 1px solid #fffdf899;
+  border-radius: 50%;
+  color: inherit;
+  background: #fffdf81a;
+}
+@keyframes mosaic-caption-in {
+  from {
+    opacity: 0;
+    transform: translateY(3px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@media (max-width: 767px) {
+  .mosaic .mosaic-caption {
+    padding: 18px 7px 7px;
+    gap: 4px;
+  }
+  .mosaic .mosaic-caption-arrow {
+    width: 12px;
+    height: 12px;
+    padding: 3px;
+  }
+}
+@media (forced-colors: active) {
+  .mosaic .mosaic-caption {
+    background: Canvas;
+    color: CanvasText;
+  }
+  .mosaic .mosaic-caption-arrow {
+    border-color: CanvasText;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mosaic-caption-label {
+    animation: none;
+    transition: none;
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mosaic-layer {
+    transition: none !important;
+    transform: none !important;
+  }
+}

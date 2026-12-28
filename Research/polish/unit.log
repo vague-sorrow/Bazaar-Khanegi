@@ -1,0 +1,47 @@
+npm notice run test
+npm notice run node --experimental-strip-types --test tests/domain/*.test.ts
+✔ v2 upgrade keeps catalog, profiles, saves, draft, blob, intent and receipt (24.6627ms)
+✔ two-sided messages are private, unique, replayable and seen individually (53.4198ms)
+✔ one reviewed request per pair with exact immutable values (25.7974ms)
+✔ atomic coordination, stale cancellation, finality and new card (55.5634ms)
+✔ inconsistent open index fails closed (11.1016ms)
+✔ local Persian day and exact estimates, all option combinations (3.2765ms)
+✔ delete first blocks new conversation, request first preserves snapshot through profile and listing edits (42.4374ms)
+✔ decision race commits one event, foreign and wrong roles are rejected (21.4235ms)
+✔ event failure rolls back first thread, card, guard and receipt together; retry once (17.8548ms)
+✔ request and message payloads cannot inject a file into history or collide across targets (1.9977ms)
+✔ three unique conversations for two buyers and two listings of one maker (23.7248ms)
+✔ two real open requests survive pause and block deletion until both close (35.9398ms)
+✔ cancellation and coordination respect the winner in either order (39.0661ms)
+✔ v1 upgrade preserves account saves, guest, catalog and receipt without reseeding (23.2829ms)
+✔ interrupted seed leaves no marker or partial catalog (9.1652ms)
+✔ one working copy, versioned autosave, no cross-account access (28.9516ms)
+✔ all seed edits round trip. changing category keeps compatible fields only (4.5596ms)
+✔ actual format, sizes, pixel limits and shared blob budget (23.2237ms)
+✔ first publication rollback, retry, unseen receipt (40.8584ms)
+✔ paused edit preserves date and status. deletion checks every open request and exact draft (71.7853ms)
+✔ profile name, business, private photo and listing city stay independent (10.8792ms)
+✔ last reference releases a shared blob (21.5653ms)
+✔ reject invalid photos, unknown attributes, stale base and late resurrection (19.8346ms)
+✔ upgrade abort leaves v1 and its saved data intact (8.5074ms)
+✔ maker date uses a real Persian calendar day and stays ISO in the listing (1.5554ms)
+✔ failed replacement preserves last saved photo and step, logout invalidates in-flight hashing (14.3829ms)
+✔ version change and cancellation protect the public copy (14.371ms)
+✔ initial public catalog and demonstration identities (4.257ms)
+✔ number precision and category constraints (1.1876ms)
+✔ DEMO-03 and discovery filters (19.4972ms)
+✔ all numeric boundaries and hidden attributes (0.7999ms)
+✔ official snapshot covers 31 provinces and 1481 distinct cities including no-ad cities (3.6589ms)
+✔ shared city names are not silently matched across provinces (2.4842ms)
+✔ two sessions merge once, restore, isolate and replay (57.6299ms)
+✔ failed merge preserves both collections and retries the original intent (23.3862ms)
+✔ logout stops a queued write and rejects late reads even on return to same account (16.8201ms)
+✔ temporary snapshots do not share or mutate the catalog (6.1089ms)
+ℹ tests 37
+ℹ suites 0
+ℹ pass 37
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 685.0935

@@ -1,0 +1,4924 @@
+[
+  {
+    "mobile": true,
+    "i": 0,
+    "cpu": 1,
+    "warm": false,
+    "events": [
+      {
+        "event": "click",
+        "t": 699.3999999985099,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1",
+        "key": "c5b34321-58f2-4359-86e0-b87db6e0561f",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "click",
+        "t": 806.2999999970198,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1",
+        "key": "c5b34321-58f2-4359-86e0-b87db6e0561f",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "click",
+        "t": 844.2999999970198,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1",
+        "key": "c5b34321-58f2-4359-86e0-b87db6e0561f",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "entry",
+        "t": 869.8999999985099,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom",
+        "key": "9c00063e-93a7-4807-9fa1-4562697bc917",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "click",
+        "t": 909.5,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom",
+        "key": "9c00063e-93a7-4807-9fa1-4562697bc917",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "click",
+        "t": 951.7999999970198,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom",
+        "key": "9c00063e-93a7-4807-9fa1-4562697bc917",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "click",
+        "t": 985.0999999977648,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom",
+        "key": "9c00063e-93a7-4807-9fa1-4562697bc917",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "entry",
+        "t": 1004.2999999970198,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom&personal=1",
+        "key": "30527c8f-dbd8-40af-b78e-63ea5d223cac",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "click",
+        "t": 1065.5999999977648,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom&personal=1",
+        "key": "30527c8f-dbd8-40af-b78e-63ea5d223cac",
+        "focus": "card-L21",
+        "y": 63
+      },
+      {
+        "event": "entry",
+        "t": 1066.5999999977648,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom&personal=1",
+        "key": "30527c8f-dbd8-40af-b78e-63ea5d223cac",
+        "card": "card-L21",
+        "focus": "card-L21",
+        "y": 63
+      },
+      {
+        "event": "entry",
+        "t": 1085.199999999255,
+        "url": "/listing/?id=L21",
+        "key": "a9b12d2e-b2ea-44ff-abef-66bf0be8799a",
+        "focus": "card-L21",
+        "y": 63
+      },
+      {
+        "event": "entry",
+        "t": 1117.3999999985099,
+        "url": "/listing/?id=L21",
+        "key": "a9b12d2e-b2ea-44ff-abef-66bf0be8799a",
+        "from": true,
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "entry",
+        "t": 1125.7999999970198,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom&personal=1",
+        "key": "30527c8f-dbd8-40af-b78e-63ea5d223cac",
+        "card": "card-L21",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "entry",
+        "t": 1133.5,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom&personal=1",
+        "key": "30527c8f-dbd8-40af-b78e-63ea5d223cac",
+        "card": "card-L21",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "popstate",
+        "t": 1136.199999999255,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom&personal=1",
+        "key": "30527c8f-dbd8-40af-b78e-63ea5d223cac",
+        "card": "card-L21",
+        "focus": "",
+        "y": 0
+      }
+    ],
+    "start": {
+      "url": "?category=art&leaf=art.stationery&gift=1&supply=custom&personal=1",
+      "id": "card-L21",
+      "y": 63,
+      "chips": 5,
+      "count": 1
+    },
+    "end": {
+      "url": "?category=art&leaf=art.stationery&gift=1&supply=custom&personal=1",
+      "id": "card-L21",
+      "y": 63,
+      "chips": 5,
+      "count": 1
+    },
+    "ok": true
+  },
+  {
+    "mobile": true,
+    "i": 0,
+    "cpu": 1,
+    "warm": true,
+    "events": [
+      {
+        "event": "click",
+        "t": 142.59999999776483,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1",
+        "key": "ae5e06d2-81fa-4f0c-9b97-e693d08803f8",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "click",
+        "t": 190.29999999701977,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1",
+        "key": "ae5e06d2-81fa-4f0c-9b97-e693d08803f8",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "click",
+        "t": 223.29999999701977,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1",
+        "key": "ae5e06d2-81fa-4f0c-9b97-e693d08803f8",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "entry",
+        "t": 244.59999999776483,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom",
+        "key": "80d92e54-51c0-483f-9349-58c77ae0399b",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "click",
+        "t": 271.8999999985099,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom",
+        "key": "80d92e54-51c0-483f-9349-58c77ae0399b",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "click",
+        "t": 323,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom",
+        "key": "80d92e54-51c0-483f-9349-58c77ae0399b",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "click",
+        "t": 357.8999999985099,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom",
+        "key": "80d92e54-51c0-483f-9349-58c77ae0399b",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "entry",
+        "t": 374.0999999977648,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom&personal=1",
+        "key": "254218bc-0cb1-4e22-a234-16988ac46cc7",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "click",
+        "t": 426.8999999985099,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom&personal=1",
+        "key": "254218bc-0cb1-4e22-a234-16988ac46cc7",
+        "focus": "card-L21",
+        "y": 63
+      },
+      {
+        "event": "entry",
+        "t": 428.0999999977648,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom&personal=1",
+        "key": "254218bc-0cb1-4e22-a234-16988ac46cc7",
+        "card": "card-L21",
+        "focus": "card-L21",
+        "y": 63
+      },
+      {
+        "event": "entry",
+        "t": 439.29999999701977,
+        "url": "/listing/?id=L21",
+        "key": "f67fefe4-85c7-4ff7-a77a-9de0813778b6",
+        "focus": "card-L21",
+        "y": 63
+      },
+      {
+        "event": "entry",
+        "t": 448.69999999925494,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom&personal=1",
+        "key": "254218bc-0cb1-4e22-a234-16988ac46cc7",
+        "card": "card-L21",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "entry",
+        "t": 449.3999999985099,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom&personal=1",
+        "key": "254218bc-0cb1-4e22-a234-16988ac46cc7",
+        "from": true,
+        "card": "card-L21",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "entry",
+        "t": 456.5999999977648,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom&personal=1",
+        "key": "254218bc-0cb1-4e22-a234-16988ac46cc7",
+        "from": true,
+        "card": "card-L21",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "popstate",
+        "t": 458.8999999985099,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom&personal=1",
+        "key": "254218bc-0cb1-4e22-a234-16988ac46cc7",
+        "from": true,
+        "card": "card-L21",
+        "focus": "",
+        "y": 0
+      }
+    ],
+    "start": {
+      "url": "?category=art&leaf=art.stationery&gift=1&supply=custom&personal=1",
+      "id": "card-L21",
+      "y": 63,
+      "chips": 5,
+      "count": 1
+    },
+    "end": {
+      "url": "?category=art&leaf=art.stationery&gift=1&supply=custom&personal=1",
+      "id": "card-L21",
+      "y": 63,
+      "chips": 5,
+      "count": 1
+    },
+    "ok": true
+  },
+  {
+    "mobile": true,
+    "i": 1,
+    "cpu": 3,
+    "warm": false,
+    "events": [
+      {
+        "event": "entry",
+        "t": 654.7000000029802,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1",
+        "key": "e9348db2-98a5-408a-bb5f-9610a3bcb565",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "click",
+        "t": 1319.5,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1",
+        "key": "e9348db2-98a5-408a-bb5f-9610a3bcb565",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "click",
+        "t": 1743.6000000014901,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1",
+        "key": "e9348db2-98a5-408a-bb5f-9610a3bcb565",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "click",
+        "t": 1829.4000000022352,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1",
+        "key": "e9348db2-98a5-408a-bb5f-9610a3bcb565",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "entry",
+        "t": 1983.4000000022352,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom",
+        "key": "9c838461-f9a7-43f8-a704-2e76999b7662",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "click",
+        "t": 2080.300000000745,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom",
+        "key": "9c838461-f9a7-43f8-a704-2e76999b7662",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "click",
+        "t": 2262.400000002235,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom",
+        "key": "9c838461-f9a7-43f8-a704-2e76999b7662",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "click",
+        "t": 2437,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom",
+        "key": "9c838461-f9a7-43f8-a704-2e76999b7662",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "entry",
+        "t": 2709.800000000745,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom&personal=1",
+        "key": "e204d05c-18f2-4e09-bea9-90efb683e378",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "click",
+        "t": 3063.2000000029802,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom&personal=1",
+        "key": "e204d05c-18f2-4e09-bea9-90efb683e378",
+        "focus": "card-L21",
+        "y": 63
+      },
+      {
+        "event": "entry",
+        "t": 3070.60000000149,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom&personal=1",
+        "key": "e204d05c-18f2-4e09-bea9-90efb683e378",
+        "card": "card-L21",
+        "focus": "card-L21",
+        "y": 63
+      },
+      {
+        "event": "entry",
+        "t": 3539.900000002235,
+        "url": "/listing/?id=L21",
+        "key": "01d85717-1f50-445a-ab4d-ffab291cb57b",
+        "focus": "card-L21",
+        "y": 63
+      },
+      {
+        "event": "entry",
+        "t": 3721.5,
+        "url": "/listing/?id=L21",
+        "key": "01d85717-1f50-445a-ab4d-ffab291cb57b",
+        "from": true,
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "entry",
+        "t": 3730.800000000745,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom&personal=1",
+        "key": "e204d05c-18f2-4e09-bea9-90efb683e378",
+        "card": "card-L21",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "popstate",
+        "t": 3731.5,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom&personal=1",
+        "key": "e204d05c-18f2-4e09-bea9-90efb683e378",
+        "card": "card-L21",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "entry",
+        "t": 3790,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom&personal=1",
+        "key": "e204d05c-18f2-4e09-bea9-90efb683e378",
+        "card": "card-L21",
+        "focus": "",
+        "y": 0
+      }
+    ],
+    "start": {
+      "url": "?category=art&leaf=art.stationery&gift=1&supply=custom&personal=1",
+      "id": "card-L21",
+      "y": 63,
+      "chips": 5,
+      "count": 1
+    },
+    "end": {
+      "url": "?category=art&leaf=art.stationery&gift=1&supply=custom&personal=1",
+      "id": "card-L21",
+      "y": 63,
+      "chips": 5,
+      "count": 1
+    },
+    "ok": true
+  },
+  {
+    "mobile": true,
+    "i": 1,
+    "cpu": 3,
+    "warm": true,
+    "events": [
+      {
+        "event": "click",
+        "t": 972.6999999992549,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1",
+        "key": "fd56afa1-513a-40c8-ab1e-f043792eedc0",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "click",
+        "t": 1407.699999999255,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1",
+        "key": "fd56afa1-513a-40c8-ab1e-f043792eedc0",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "click",
+        "t": 1479.5999999977648,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1",
+        "key": "fd56afa1-513a-40c8-ab1e-f043792eedc0",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "entry",
+        "t": 1637.3999999985099,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom",
+        "key": "e07a7fee-a8a5-4ca2-b8eb-dff060cde4aa",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "click",
+        "t": 1760.8999999985099,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom",
+        "key": "e07a7fee-a8a5-4ca2-b8eb-dff060cde4aa",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "click",
+        "t": 1945.699999999255,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom",
+        "key": "e07a7fee-a8a5-4ca2-b8eb-dff060cde4aa",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "click",
+        "t": 2032.5999999977648,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom",
+        "key": "e07a7fee-a8a5-4ca2-b8eb-dff060cde4aa",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "entry",
+        "t": 2152.7999999970198,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom&personal=1",
+        "key": "74e6f3ba-4754-4570-8408-41e06f34d9e4",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "click",
+        "t": 2365.5,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom&personal=1",
+        "key": "74e6f3ba-4754-4570-8408-41e06f34d9e4",
+        "focus": "card-L21",
+        "y": 63
+      },
+      {
+        "event": "entry",
+        "t": 2368.89999999851,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom&personal=1",
+        "key": "74e6f3ba-4754-4570-8408-41e06f34d9e4",
+        "card": "card-L21",
+        "focus": "card-L21",
+        "y": 63
+      },
+      {
+        "event": "entry",
+        "t": 2550.5,
+        "url": "/listing/?id=L21",
+        "key": "be97c76a-4537-49a0-9b38-d065ceca2605",
+        "focus": "card-L21",
+        "y": 63
+      },
+      {
+        "event": "entry",
+        "t": 2625.599999997765,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom&personal=1",
+        "key": "74e6f3ba-4754-4570-8408-41e06f34d9e4",
+        "card": "card-L21",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "entry",
+        "t": 2632.89999999851,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom&personal=1",
+        "key": "74e6f3ba-4754-4570-8408-41e06f34d9e4",
+        "from": true,
+        "card": "card-L21",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "entry",
+        "t": 2683.599999997765,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom&personal=1",
+        "key": "74e6f3ba-4754-4570-8408-41e06f34d9e4",
+        "from": true,
+        "card": "card-L21",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "popstate",
+        "t": 2692.599999997765,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom&personal=1",
+        "key": "74e6f3ba-4754-4570-8408-41e06f34d9e4",
+        "from": true,
+        "card": "card-L21",
+        "focus": "",
+        "y": 0
+      }
+    ],
+    "start": {
+      "url": "?category=art&leaf=art.stationery&gift=1&supply=custom&personal=1",
+      "id": "card-L21",
+      "y": 63,
+      "chips": 5,
+      "count": 1
+    },
+    "end": {
+      "url": "?category=art&leaf=art.stationery&gift=1&supply=custom&personal=1",
+      "id": "card-L21",
+      "y": 63,
+      "chips": 5,
+      "count": 1
+    },
+    "ok": true
+  },
+  {
+    "mobile": true,
+    "i": 2,
+    "cpu": 1,
+    "warm": false,
+    "events": [
+      {
+        "event": "click",
+        "t": 438.20000000298023,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1",
+        "key": "65b7178c-0d8d-46b6-841f-b176f670be94",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "click",
+        "t": 554,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1",
+        "key": "65b7178c-0d8d-46b6-841f-b176f670be94",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "click",
+        "t": 606.3000000007451,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1",
+        "key": "65b7178c-0d8d-46b6-841f-b176f670be94",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "entry",
+        "t": 640.5,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom",
+        "key": "678bc413-f9c7-46bc-aa41-1301fbce0ca4",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "click",
+        "t": 681.8000000007451,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom",
+        "key": "678bc413-f9c7-46bc-aa41-1301fbce0ca4",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "click",
+        "t": 729.9000000022352,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom",
+        "key": "678bc413-f9c7-46bc-aa41-1301fbce0ca4",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "click",
+        "t": 763.8000000007451,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom",
+        "key": "678bc413-f9c7-46bc-aa41-1301fbce0ca4",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "entry",
+        "t": 789.3000000007451,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom&personal=1",
+        "key": "8158e8aa-1756-4d39-900f-c94f8a0b72e8",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "click",
+        "t": 885.7000000029802,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom&personal=1",
+        "key": "8158e8aa-1756-4d39-900f-c94f8a0b72e8",
+        "focus": "card-L21",
+        "y": 63
+      },
+      {
+        "event": "entry",
+        "t": 886.9000000022352,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom&personal=1",
+        "key": "8158e8aa-1756-4d39-900f-c94f8a0b72e8",
+        "card": "card-L21",
+        "focus": "card-L21",
+        "y": 63
+      },
+      {
+        "event": "entry",
+        "t": 928.9000000022352,
+        "url": "/listing/?id=L21",
+        "key": "9375e4e7-fec1-4a61-b36e-5badb6c0db49",
+        "focus": "card-L21",
+        "y": 63
+      },
+      {
+        "event": "entry",
+        "t": 963.6000000014901,
+        "url": "/listing/?id=L21",
+        "key": "9375e4e7-fec1-4a61-b36e-5badb6c0db49",
+        "from": true,
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "entry",
+        "t": 971.7000000029802,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom&personal=1",
+        "key": "8158e8aa-1756-4d39-900f-c94f8a0b72e8",
+        "card": "card-L21",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "entry",
+        "t": 982.8000000007451,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom&personal=1",
+        "key": "8158e8aa-1756-4d39-900f-c94f8a0b72e8",
+        "card": "card-L21",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "popstate",
+        "t": 984.5,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom&personal=1",
+        "key": "8158e8aa-1756-4d39-900f-c94f8a0b72e8",
+        "card": "card-L21",
+        "focus": "",
+        "y": 0
+      }
+    ],
+    "start": {
+      "url": "?category=art&leaf=art.stationery&gift=1&supply=custom&personal=1",
+      "id": "card-L21",
+      "y": 63,
+      "chips": 5,
+      "count": 1
+    },
+    "end": {
+      "url": "?category=art&leaf=art.stationery&gift=1&supply=custom&personal=1",
+      "id": "card-L21",
+      "y": 63,
+      "chips": 5,
+      "count": 1
+    },
+    "ok": true
+  },
+  {
+    "mobile": true,
+    "i": 2,
+    "cpu": 1,
+    "warm": true,
+    "events": [
+      {
+        "event": "click",
+        "t": 190.20000000298023,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1",
+        "key": "6df40794-3bd3-402c-babb-9c4ca63e4053",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "click",
+        "t": 284.9000000022352,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1",
+        "key": "6df40794-3bd3-402c-babb-9c4ca63e4053",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "click",
+        "t": 325.4000000022352,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1",
+        "key": "6df40794-3bd3-402c-babb-9c4ca63e4053",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "entry",
+        "t": 350.20000000298023,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom",
+        "key": "12a632d1-d2de-4c3b-bd44-72f21cd2445a",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "click",
+        "t": 392.9000000022352,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom",
+        "key": "12a632d1-d2de-4c3b-bd44-72f21cd2445a",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "click",
+        "t": 444.4000000022352,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom",
+        "key": "12a632d1-d2de-4c3b-bd44-72f21cd2445a",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "click",
+        "t": 477.20000000298023,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom",
+        "key": "12a632d1-d2de-4c3b-bd44-72f21cd2445a",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "entry",
+        "t": 502,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom&personal=1",
+        "key": "674f465b-a7f9-4f5a-9add-d2a9532a03a5",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "click",
+        "t": 574.5,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom&personal=1",
+        "key": "674f465b-a7f9-4f5a-9add-d2a9532a03a5",
+        "focus": "card-L21",
+        "y": 63
+      },
+      {
+        "event": "entry",
+        "t": 575.8000000007451,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom&personal=1",
+        "key": "674f465b-a7f9-4f5a-9add-d2a9532a03a5",
+        "card": "card-L21",
+        "focus": "card-L21",
+        "y": 63
+      },
+      {
+        "event": "entry",
+        "t": 597.6000000014901,
+        "url": "/listing/?id=L21",
+        "key": "8160af77-4d0d-4ac8-92d4-0af9af31ca30",
+        "focus": "card-L21",
+        "y": 63
+      },
+      {
+        "event": "entry",
+        "t": 631,
+        "url": "/listing/?id=L21",
+        "key": "8160af77-4d0d-4ac8-92d4-0af9af31ca30",
+        "from": true,
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "entry",
+        "t": 641,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom&personal=1",
+        "key": "674f465b-a7f9-4f5a-9add-d2a9532a03a5",
+        "card": "card-L21",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "entry",
+        "t": 650,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom&personal=1",
+        "key": "674f465b-a7f9-4f5a-9add-d2a9532a03a5",
+        "card": "card-L21",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "popstate",
+        "t": 653.7000000029802,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom&personal=1",
+        "key": "674f465b-a7f9-4f5a-9add-d2a9532a03a5",
+        "card": "card-L21",
+        "focus": "",
+        "y": 0
+      }
+    ],
+    "start": {
+      "url": "?category=art&leaf=art.stationery&gift=1&supply=custom&personal=1",
+      "id": "card-L21",
+      "y": 63,
+      "chips": 5,
+      "count": 1
+    },
+    "end": {
+      "url": "?category=art&leaf=art.stationery&gift=1&supply=custom&personal=1",
+      "id": "card-L21",
+      "y": 63,
+      "chips": 5,
+      "count": 1
+    },
+    "ok": true
+  },
+  {
+    "mobile": true,
+    "i": 3,
+    "cpu": 3,
+    "warm": false,
+    "events": [
+      {
+        "event": "entry",
+        "t": 916.1000000014901,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1",
+        "key": "63be3fa5-4c66-4962-8a2e-338e9acfaf7a",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "click",
+        "t": 1761.199999999255,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1",
+        "key": "63be3fa5-4c66-4962-8a2e-338e9acfaf7a",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "click",
+        "t": 2347.199999999255,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1",
+        "key": "63be3fa5-4c66-4962-8a2e-338e9acfaf7a",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "click",
+        "t": 2424.699999999255,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1",
+        "key": "63be3fa5-4c66-4962-8a2e-338e9acfaf7a",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "entry",
+        "t": 2577.400000002235,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom",
+        "key": "fd140b28-06ca-4172-9cd9-4ecac02f2933",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "click",
+        "t": 2666.60000000149,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom",
+        "key": "fd140b28-06ca-4172-9cd9-4ecac02f2933",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "click",
+        "t": 2803.199999999255,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom",
+        "key": "fd140b28-06ca-4172-9cd9-4ecac02f2933",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "click",
+        "t": 2871.800000000745,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom",
+        "key": "fd140b28-06ca-4172-9cd9-4ecac02f2933",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "entry",
+        "t": 2966.199999999255,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom&personal=1",
+        "key": "5e6af939-dbac-48f9-b1aa-2738cf5c2707",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "click",
+        "t": 3108.300000000745,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom&personal=1",
+        "key": "5e6af939-dbac-48f9-b1aa-2738cf5c2707",
+        "focus": "card-L21",
+        "y": 63
+      },
+      {
+        "event": "entry",
+        "t": 3111.5,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom&personal=1",
+        "key": "5e6af939-dbac-48f9-b1aa-2738cf5c2707",
+        "card": "card-L21",
+        "focus": "card-L21",
+        "y": 63
+      },
+      {
+        "event": "entry",
+        "t": 3236.900000002235,
+        "url": "/listing/?id=L21",
+        "key": "f5440d85-2044-45f4-8327-df74d9195118",
+        "focus": "card-L21",
+        "y": 63
+      },
+      {
+        "event": "entry",
+        "t": 3334.900000002235,
+        "url": "/listing/?id=L21",
+        "key": "f5440d85-2044-45f4-8327-df74d9195118",
+        "from": true,
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "entry",
+        "t": 3338.900000002235,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom&personal=1",
+        "key": "5e6af939-dbac-48f9-b1aa-2738cf5c2707",
+        "card": "card-L21",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "popstate",
+        "t": 3339.5,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom&personal=1",
+        "key": "5e6af939-dbac-48f9-b1aa-2738cf5c2707",
+        "card": "card-L21",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "entry",
+        "t": 3369.10000000149,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom&personal=1",
+        "key": "5e6af939-dbac-48f9-b1aa-2738cf5c2707",
+        "card": "card-L21",
+        "focus": "",
+        "y": 0
+      }
+    ],
+    "start": {
+      "url": "?category=art&leaf=art.stationery&gift=1&supply=custom&personal=1",
+      "id": "card-L21",
+      "y": 63,
+      "chips": 5,
+      "count": 1
+    },
+    "end": {
+      "url": "?category=art&leaf=art.stationery&gift=1&supply=custom&personal=1",
+      "id": "card-L21",
+      "y": 63,
+      "chips": 5,
+      "count": 1
+    },
+    "ok": true
+  },
+  {
+    "mobile": true,
+    "i": 3,
+    "cpu": 3,
+    "warm": true,
+    "events": [
+      {
+        "event": "click",
+        "t": 695.7999999970198,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1",
+        "key": "dded3c04-914c-4ad8-81ea-df749745003d",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "click",
+        "t": 997.1999999992549,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1",
+        "key": "dded3c04-914c-4ad8-81ea-df749745003d",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "click",
+        "t": 1058.0999999977648,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1",
+        "key": "dded3c04-914c-4ad8-81ea-df749745003d",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "entry",
+        "t": 1164.0999999977648,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom",
+        "key": "c043a34f-4b47-4347-9447-370b08f5a7d5",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "click",
+        "t": 1244.699999999255,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom",
+        "key": "c043a34f-4b47-4347-9447-370b08f5a7d5",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "click",
+        "t": 1366.2999999970198,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom",
+        "key": "c043a34f-4b47-4347-9447-370b08f5a7d5",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "click",
+        "t": 1431.3999999985099,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom",
+        "key": "c043a34f-4b47-4347-9447-370b08f5a7d5",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "entry",
+        "t": 1523.5,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom&personal=1",
+        "key": "1ff24b48-73ed-47a0-be15-1d0d1c60f93f",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "click",
+        "t": 1657.5999999977648,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom&personal=1",
+        "key": "1ff24b48-73ed-47a0-be15-1d0d1c60f93f",
+        "focus": "card-L21",
+        "y": 63
+      },
+      {
+        "event": "entry",
+        "t": 1659.7999999970198,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom&personal=1",
+        "key": "1ff24b48-73ed-47a0-be15-1d0d1c60f93f",
+        "card": "card-L21",
+        "focus": "card-L21",
+        "y": 63
+      },
+      {
+        "event": "entry",
+        "t": 1800.0999999977648,
+        "url": "/listing/?id=L21",
+        "key": "5f7b5c2c-9862-43b3-8869-62ef1a2a126a",
+        "focus": "card-L21",
+        "y": 63
+      },
+      {
+        "event": "entry",
+        "t": 1851.5999999977648,
+        "url": "/listing/?id=L21",
+        "key": "5f7b5c2c-9862-43b3-8869-62ef1a2a126a",
+        "from": true,
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "entry",
+        "t": 1854.5,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom&personal=1",
+        "key": "1ff24b48-73ed-47a0-be15-1d0d1c60f93f",
+        "card": "card-L21",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "entry",
+        "t": 1881.5,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom&personal=1",
+        "key": "1ff24b48-73ed-47a0-be15-1d0d1c60f93f",
+        "card": "card-L21",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "popstate",
+        "t": 1888.199999999255,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom&personal=1",
+        "key": "1ff24b48-73ed-47a0-be15-1d0d1c60f93f",
+        "card": "card-L21",
+        "focus": "",
+        "y": 0
+      }
+    ],
+    "start": {
+      "url": "?category=art&leaf=art.stationery&gift=1&supply=custom&personal=1",
+      "id": "card-L21",
+      "y": 63,
+      "chips": 5,
+      "count": 1
+    },
+    "end": {
+      "url": "?category=art&leaf=art.stationery&gift=1&supply=custom&personal=1",
+      "id": "card-L21",
+      "y": 63,
+      "chips": 5,
+      "count": 1
+    },
+    "ok": true
+  },
+  {
+    "mobile": true,
+    "i": 4,
+    "cpu": 1,
+    "warm": false,
+    "events": [
+      {
+        "event": "click",
+        "t": 337.30000000074506,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1",
+        "key": "eb7aa8c5-8240-47ca-b9d0-366d9e88a6b2",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "click",
+        "t": 435.30000000074506,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1",
+        "key": "eb7aa8c5-8240-47ca-b9d0-366d9e88a6b2",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "click",
+        "t": 473.80000000074506,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1",
+        "key": "eb7aa8c5-8240-47ca-b9d0-366d9e88a6b2",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "entry",
+        "t": 502.80000000074506,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom",
+        "key": "6c1c334c-3adb-49df-a121-cf299ebdafef",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "click",
+        "t": 539.3000000007451,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom",
+        "key": "6c1c334c-3adb-49df-a121-cf299ebdafef",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "click",
+        "t": 580.8000000007451,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom",
+        "key": "6c1c334c-3adb-49df-a121-cf299ebdafef",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "click",
+        "t": 606,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom",
+        "key": "6c1c334c-3adb-49df-a121-cf299ebdafef",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "entry",
+        "t": 627.3000000007451,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom&personal=1",
+        "key": "dd35d353-1650-4353-a427-0cef83007252",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "click",
+        "t": 686.1999999992549,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom&personal=1",
+        "key": "dd35d353-1650-4353-a427-0cef83007252",
+        "focus": "card-L21",
+        "y": 63
+      },
+      {
+        "event": "entry",
+        "t": 687.5,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom&personal=1",
+        "key": "dd35d353-1650-4353-a427-0cef83007252",
+        "card": "card-L21",
+        "focus": "card-L21",
+        "y": 63
+      },
+      {
+        "event": "entry",
+        "t": 701.3999999985099,
+        "url": "/listing/?id=L21",
+        "key": "ca4df66f-60d7-4c4c-9653-5ebcdd38a9c6",
+        "focus": "card-L21",
+        "y": 63
+      },
+      {
+        "event": "entry",
+        "t": 741.3000000007451,
+        "url": "/listing/?id=L21",
+        "key": "ca4df66f-60d7-4c4c-9653-5ebcdd38a9c6",
+        "from": true,
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "entry",
+        "t": 749.1999999992549,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom&personal=1",
+        "key": "dd35d353-1650-4353-a427-0cef83007252",
+        "card": "card-L21",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "entry",
+        "t": 759,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom&personal=1",
+        "key": "dd35d353-1650-4353-a427-0cef83007252",
+        "card": "card-L21",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "popstate",
+        "t": 760,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom&personal=1",
+        "key": "dd35d353-1650-4353-a427-0cef83007252",
+        "card": "card-L21",
+        "focus": "",
+        "y": 0
+      }
+    ],
+    "start": {
+      "url": "?category=art&leaf=art.stationery&gift=1&supply=custom&personal=1",
+      "id": "card-L21",
+      "y": 63,
+      "chips": 5,
+      "count": 1
+    },
+    "end": {
+      "url": "?category=art&leaf=art.stationery&gift=1&supply=custom&personal=1",
+      "id": "card-L21",
+      "y": 63,
+      "chips": 5,
+      "count": 1
+    },
+    "ok": true
+  },
+  {
+    "mobile": true,
+    "i": 4,
+    "cpu": 1,
+    "warm": true,
+    "events": [
+      {
+        "event": "click",
+        "t": 133.39999999850988,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1",
+        "key": "506c4982-1aa7-463b-a381-1eddc696dda4",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "click",
+        "t": 212.19999999925494,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1",
+        "key": "506c4982-1aa7-463b-a381-1eddc696dda4",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "click",
+        "t": 245.59999999776483,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1",
+        "key": "506c4982-1aa7-463b-a381-1eddc696dda4",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "entry",
+        "t": 269.5999999977648,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom",
+        "key": "d364eb7c-cce2-4a3d-a166-52d93a954ef1",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "click",
+        "t": 302.19999999925494,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom",
+        "key": "d364eb7c-cce2-4a3d-a166-52d93a954ef1",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "click",
+        "t": 344.80000000074506,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom",
+        "key": "d364eb7c-cce2-4a3d-a166-52d93a954ef1",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "click",
+        "t": 379.5,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom",
+        "key": "d364eb7c-cce2-4a3d-a166-52d93a954ef1",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "entry",
+        "t": 395.80000000074506,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom&personal=1",
+        "key": "4b083975-13e5-4e61-a007-cc553bfa4b2e",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "click",
+        "t": 458.69999999925494,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom&personal=1",
+        "key": "4b083975-13e5-4e61-a007-cc553bfa4b2e",
+        "focus": "card-L21",
+        "y": 63
+      },
+      {
+        "event": "entry",
+        "t": 459.69999999925494,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom&personal=1",
+        "key": "4b083975-13e5-4e61-a007-cc553bfa4b2e",
+        "card": "card-L21",
+        "focus": "card-L21",
+        "y": 63
+      },
+      {
+        "event": "entry",
+        "t": 470.8999999985099,
+        "url": "/listing/?id=L21",
+        "key": "ed5cb25f-be66-485b-ba73-38df713644e0",
+        "focus": "card-L21",
+        "y": 63
+      },
+      {
+        "event": "entry",
+        "t": 483.30000000074506,
+        "url": "/listing/?id=L21",
+        "key": "ed5cb25f-be66-485b-ba73-38df713644e0",
+        "from": true,
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "entry",
+        "t": 483.80000000074506,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom&personal=1",
+        "key": "4b083975-13e5-4e61-a007-cc553bfa4b2e",
+        "card": "card-L21",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "entry",
+        "t": 489.0999999977648,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom&personal=1",
+        "key": "4b083975-13e5-4e61-a007-cc553bfa4b2e",
+        "card": "card-L21",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "popstate",
+        "t": 491.0999999977648,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom&personal=1",
+        "key": "4b083975-13e5-4e61-a007-cc553bfa4b2e",
+        "card": "card-L21",
+        "focus": "",
+        "y": 0
+      }
+    ],
+    "start": {
+      "url": "?category=art&leaf=art.stationery&gift=1&supply=custom&personal=1",
+      "id": "card-L21",
+      "y": 63,
+      "chips": 5,
+      "count": 1
+    },
+    "end": {
+      "url": "?category=art&leaf=art.stationery&gift=1&supply=custom&personal=1",
+      "id": "card-L21",
+      "y": 63,
+      "chips": 5,
+      "count": 1
+    },
+    "ok": true
+  },
+  {
+    "mobile": true,
+    "i": 5,
+    "cpu": 3,
+    "warm": false,
+    "events": [
+      {
+        "event": "entry",
+        "t": 830,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1",
+        "key": "367c49b7-4560-4a42-8eb8-efe61f7a7224",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "click",
+        "t": 1495.699999999255,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1",
+        "key": "367c49b7-4560-4a42-8eb8-efe61f7a7224",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "click",
+        "t": 2051,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1",
+        "key": "367c49b7-4560-4a42-8eb8-efe61f7a7224",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "click",
+        "t": 2139.900000002235,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1",
+        "key": "367c49b7-4560-4a42-8eb8-efe61f7a7224",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "entry",
+        "t": 2323.60000000149,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom",
+        "key": "282cd9a0-9c8c-4e1b-887c-c27fbe42d877",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "click",
+        "t": 2447,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom",
+        "key": "282cd9a0-9c8c-4e1b-887c-c27fbe42d877",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "click",
+        "t": 2652.699999999255,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom",
+        "key": "282cd9a0-9c8c-4e1b-887c-c27fbe42d877",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "click",
+        "t": 2755.400000002235,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom",
+        "key": "282cd9a0-9c8c-4e1b-887c-c27fbe42d877",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "entry",
+        "t": 2883.400000002235,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom&personal=1",
+        "key": "2de615ee-9a2f-4145-a57c-a9c7c0a158d7",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "click",
+        "t": 3079.60000000149,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom&personal=1",
+        "key": "2de615ee-9a2f-4145-a57c-a9c7c0a158d7",
+        "focus": "card-L21",
+        "y": 63
+      },
+      {
+        "event": "entry",
+        "t": 3084.300000000745,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom&personal=1",
+        "key": "2de615ee-9a2f-4145-a57c-a9c7c0a158d7",
+        "card": "card-L21",
+        "focus": "card-L21",
+        "y": 63
+      },
+      {
+        "event": "entry",
+        "t": 3313.300000000745,
+        "url": "/listing/?id=L21",
+        "key": "a5c395f4-2aac-4d13-b9bc-3d6c4b9cbb37",
+        "focus": "card-L21",
+        "y": 63
+      },
+      {
+        "event": "entry",
+        "t": 3472.60000000149,
+        "url": "/listing/?id=L21",
+        "key": "a5c395f4-2aac-4d13-b9bc-3d6c4b9cbb37",
+        "from": true,
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "entry",
+        "t": 3479.300000000745,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom&personal=1",
+        "key": "2de615ee-9a2f-4145-a57c-a9c7c0a158d7",
+        "card": "card-L21",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "popstate",
+        "t": 3480,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom&personal=1",
+        "key": "2de615ee-9a2f-4145-a57c-a9c7c0a158d7",
+        "card": "card-L21",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "entry",
+        "t": 3526.800000000745,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom&personal=1",
+        "key": "2de615ee-9a2f-4145-a57c-a9c7c0a158d7",
+        "card": "card-L21",
+        "focus": "",
+        "y": 0
+      }
+    ],
+    "start": {
+      "url": "?category=art&leaf=art.stationery&gift=1&supply=custom&personal=1",
+      "id": "card-L21",
+      "y": 63,
+      "chips": 5,
+      "count": 1
+    },
+    "end": {
+      "url": "?category=art&leaf=art.stationery&gift=1&supply=custom&personal=1",
+      "id": "card-L21",
+      "y": 63,
+      "chips": 5,
+      "count": 1
+    },
+    "ok": true
+  },
+  {
+    "mobile": true,
+    "i": 5,
+    "cpu": 3,
+    "warm": true,
+    "events": [
+      {
+        "event": "click",
+        "t": 880.0999999977648,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1",
+        "key": "4b0363dc-21a6-4b36-bc6d-0082558a68d5",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "click",
+        "t": 1196.5,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1",
+        "key": "4b0363dc-21a6-4b36-bc6d-0082558a68d5",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "click",
+        "t": 1257.8999999985099,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1",
+        "key": "4b0363dc-21a6-4b36-bc6d-0082558a68d5",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "entry",
+        "t": 1337.7999999970198,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom",
+        "key": "6e5ecc0b-363e-40c9-b0e2-b1f3e3c2f144",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "click",
+        "t": 1404.699999999255,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom",
+        "key": "6e5ecc0b-363e-40c9-b0e2-b1f3e3c2f144",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "click",
+        "t": 1513.7999999970198,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom",
+        "key": "6e5ecc0b-363e-40c9-b0e2-b1f3e3c2f144",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "click",
+        "t": 1574.5999999977648,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom",
+        "key": "6e5ecc0b-363e-40c9-b0e2-b1f3e3c2f144",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "entry",
+        "t": 1641.699999999255,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom&personal=1",
+        "key": "cf961df8-d955-4823-81d0-696e2b807815",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "click",
+        "t": 1760.699999999255,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom&personal=1",
+        "key": "cf961df8-d955-4823-81d0-696e2b807815",
+        "focus": "card-L21",
+        "y": 63
+      },
+      {
+        "event": "entry",
+        "t": 1763.199999999255,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom&personal=1",
+        "key": "cf961df8-d955-4823-81d0-696e2b807815",
+        "card": "card-L21",
+        "focus": "card-L21",
+        "y": 63
+      },
+      {
+        "event": "entry",
+        "t": 1851.199999999255,
+        "url": "/listing/?id=L21",
+        "key": "6c3ceaad-1b8e-40f4-8332-97a35bcd18a2",
+        "focus": "card-L21",
+        "y": 63
+      },
+      {
+        "event": "entry",
+        "t": 1888.5999999977648,
+        "url": "/listing/?id=L21",
+        "key": "6c3ceaad-1b8e-40f4-8332-97a35bcd18a2",
+        "from": true,
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "entry",
+        "t": 1890.7999999970198,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom&personal=1",
+        "key": "cf961df8-d955-4823-81d0-696e2b807815",
+        "card": "card-L21",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "entry",
+        "t": 1912.5999999977648,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom&personal=1",
+        "key": "cf961df8-d955-4823-81d0-696e2b807815",
+        "card": "card-L21",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "popstate",
+        "t": 1917.5,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom&personal=1",
+        "key": "cf961df8-d955-4823-81d0-696e2b807815",
+        "card": "card-L21",
+        "focus": "",
+        "y": 0
+      }
+    ],
+    "start": {
+      "url": "?category=art&leaf=art.stationery&gift=1&supply=custom&personal=1",
+      "id": "card-L21",
+      "y": 63,
+      "chips": 5,
+      "count": 1
+    },
+    "end": {
+      "url": "?category=art&leaf=art.stationery&gift=1&supply=custom&personal=1",
+      "id": "card-L21",
+      "y": 63,
+      "chips": 5,
+      "count": 1
+    },
+    "ok": true
+  },
+  {
+    "mobile": true,
+    "i": 6,
+    "cpu": 1,
+    "warm": false,
+    "events": [
+      {
+        "event": "click",
+        "t": 274.5,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1",
+        "key": "56292a33-56ec-442b-bb2a-2ea19c751645",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "click",
+        "t": 353.5,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1",
+        "key": "56292a33-56ec-442b-bb2a-2ea19c751645",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "click",
+        "t": 379.5999999977648,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1",
+        "key": "56292a33-56ec-442b-bb2a-2ea19c751645",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "entry",
+        "t": 405.19999999925494,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom",
+        "key": "adf7f2af-62dd-4260-b0f4-c76c40768899",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "click",
+        "t": 436.19999999925494,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom",
+        "key": "adf7f2af-62dd-4260-b0f4-c76c40768899",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "click",
+        "t": 470,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom",
+        "key": "adf7f2af-62dd-4260-b0f4-c76c40768899",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "click",
+        "t": 495,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom",
+        "key": "adf7f2af-62dd-4260-b0f4-c76c40768899",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "entry",
+        "t": 511.69999999925494,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom&personal=1",
+        "key": "191a4826-dce6-46ea-b5f4-50c9dba156d4",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "click",
+        "t": 563.1999999992549,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom&personal=1",
+        "key": "191a4826-dce6-46ea-b5f4-50c9dba156d4",
+        "focus": "card-L21",
+        "y": 63
+      },
+      {
+        "event": "entry",
+        "t": 563.6999999992549,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom&personal=1",
+        "key": "191a4826-dce6-46ea-b5f4-50c9dba156d4",
+        "card": "card-L21",
+        "focus": "card-L21",
+        "y": 63
+      },
+      {
+        "event": "entry",
+        "t": 575.1999999992549,
+        "url": "/listing/?id=L21",
+        "key": "301c50dd-f5e2-475a-b8d7-a783f03ae682",
+        "focus": "card-L21",
+        "y": 63
+      },
+      {
+        "event": "entry",
+        "t": 599.5,
+        "url": "/listing/?id=L21",
+        "key": "301c50dd-f5e2-475a-b8d7-a783f03ae682",
+        "from": true,
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "entry",
+        "t": 604.7999999970198,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom&personal=1",
+        "key": "191a4826-dce6-46ea-b5f4-50c9dba156d4",
+        "card": "card-L21",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "entry",
+        "t": 611.8999999985099,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom&personal=1",
+        "key": "191a4826-dce6-46ea-b5f4-50c9dba156d4",
+        "card": "card-L21",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "popstate",
+        "t": 613.3999999985099,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom&personal=1",
+        "key": "191a4826-dce6-46ea-b5f4-50c9dba156d4",
+        "card": "card-L21",
+        "focus": "",
+        "y": 0
+      }
+    ],
+    "start": {
+      "url": "?category=art&leaf=art.stationery&gift=1&supply=custom&personal=1",
+      "id": "card-L21",
+      "y": 63,
+      "chips": 5,
+      "count": 1
+    },
+    "end": {
+      "url": "?category=art&leaf=art.stationery&gift=1&supply=custom&personal=1",
+      "id": "card-L21",
+      "y": 63,
+      "chips": 5,
+      "count": 1
+    },
+    "ok": true
+  },
+  {
+    "mobile": true,
+    "i": 6,
+    "cpu": 1,
+    "warm": true,
+    "events": [
+      {
+        "event": "click",
+        "t": 115.29999999701977,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1",
+        "key": "c66ad700-cfb8-400a-816b-e08926a83cc7",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "click",
+        "t": 168.19999999925494,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1",
+        "key": "c66ad700-cfb8-400a-816b-e08926a83cc7",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "click",
+        "t": 194.19999999925494,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1",
+        "key": "c66ad700-cfb8-400a-816b-e08926a83cc7",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "entry",
+        "t": 211.19999999925494,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom",
+        "key": "547c87c9-e28b-41dc-b30d-bc97e18250ad",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "click",
+        "t": 242.5,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom",
+        "key": "547c87c9-e28b-41dc-b30d-bc97e18250ad",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "click",
+        "t": 277.3999999985099,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom",
+        "key": "547c87c9-e28b-41dc-b30d-bc97e18250ad",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "click",
+        "t": 310,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom",
+        "key": "547c87c9-e28b-41dc-b30d-bc97e18250ad",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "entry",
+        "t": 326.5,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom&personal=1",
+        "key": "01bedefe-ca16-48e1-ba4e-c61635856f67",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "click",
+        "t": 371.5999999977648,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom&personal=1",
+        "key": "01bedefe-ca16-48e1-ba4e-c61635856f67",
+        "focus": "card-L21",
+        "y": 63
+      },
+      {
+        "event": "entry",
+        "t": 372.79999999701977,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom&personal=1",
+        "key": "01bedefe-ca16-48e1-ba4e-c61635856f67",
+        "card": "card-L21",
+        "focus": "card-L21",
+        "y": 63
+      },
+      {
+        "event": "entry",
+        "t": 388.3999999985099,
+        "url": "/listing/?id=L21",
+        "key": "7569673f-8d76-464b-9a73-91b2203f64cb",
+        "focus": "card-L21",
+        "y": 63
+      },
+      {
+        "event": "entry",
+        "t": 401.69999999925494,
+        "url": "/listing/?id=L21",
+        "key": "7569673f-8d76-464b-9a73-91b2203f64cb",
+        "from": true,
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "entry",
+        "t": 423.69999999925494,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom&personal=1",
+        "key": "01bedefe-ca16-48e1-ba4e-c61635856f67",
+        "card": "card-L21",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "entry",
+        "t": 427.19999999925494,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom&personal=1",
+        "key": "01bedefe-ca16-48e1-ba4e-c61635856f67",
+        "card": "card-L21",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "popstate",
+        "t": 428.3999999985099,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom&personal=1",
+        "key": "01bedefe-ca16-48e1-ba4e-c61635856f67",
+        "card": "card-L21",
+        "focus": "",
+        "y": 0
+      }
+    ],
+    "start": {
+      "url": "?category=art&leaf=art.stationery&gift=1&supply=custom&personal=1",
+      "id": "card-L21",
+      "y": 63,
+      "chips": 5,
+      "count": 1
+    },
+    "end": {
+      "url": "?category=art&leaf=art.stationery&gift=1&supply=custom&personal=1",
+      "id": "card-L21",
+      "y": 63,
+      "chips": 5,
+      "count": 1
+    },
+    "ok": true
+  },
+  {
+    "mobile": true,
+    "i": 7,
+    "cpu": 3,
+    "warm": false,
+    "events": [
+      {
+        "event": "entry",
+        "t": 492.5999999977648,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1",
+        "key": "bec7fe2b-c541-4eea-be6d-8f76c2b4f17a",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "click",
+        "t": 1082.8999999985099,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1",
+        "key": "bec7fe2b-c541-4eea-be6d-8f76c2b4f17a",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "click",
+        "t": 1418.0999999977648,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1",
+        "key": "bec7fe2b-c541-4eea-be6d-8f76c2b4f17a",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "click",
+        "t": 1476.3999999985099,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1",
+        "key": "bec7fe2b-c541-4eea-be6d-8f76c2b4f17a",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "entry",
+        "t": 1600.7999999970198,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom",
+        "key": "ed9177db-56cf-418b-8773-9c2e53fee344",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "click",
+        "t": 1685.699999999255,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom",
+        "key": "ed9177db-56cf-418b-8773-9c2e53fee344",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "click",
+        "t": 1830.199999999255,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom",
+        "key": "ed9177db-56cf-418b-8773-9c2e53fee344",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "click",
+        "t": 1900,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom",
+        "key": "ed9177db-56cf-418b-8773-9c2e53fee344",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "entry",
+        "t": 1986.5999999977648,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom&personal=1",
+        "key": "38418ebe-aa14-4586-9b3c-f9d80b2b861d",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "click",
+        "t": 2136,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom&personal=1",
+        "key": "38418ebe-aa14-4586-9b3c-f9d80b2b861d",
+        "focus": "card-L21",
+        "y": 63
+      },
+      {
+        "event": "entry",
+        "t": 2139.599999997765,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom&personal=1",
+        "key": "38418ebe-aa14-4586-9b3c-f9d80b2b861d",
+        "card": "card-L21",
+        "focus": "card-L21",
+        "y": 63
+      },
+      {
+        "event": "entry",
+        "t": 2286.2999999970198,
+        "url": "/listing/?id=L21",
+        "key": "60ddbd44-2847-4b9d-b798-ad6e1ec4fa97",
+        "focus": "card-L21",
+        "y": 63
+      },
+      {
+        "event": "entry",
+        "t": 2394.699999999255,
+        "url": "/listing/?id=L21",
+        "key": "60ddbd44-2847-4b9d-b798-ad6e1ec4fa97",
+        "from": true,
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "entry",
+        "t": 2399.89999999851,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom&personal=1",
+        "key": "38418ebe-aa14-4586-9b3c-f9d80b2b861d",
+        "card": "card-L21",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "popstate",
+        "t": 2400.5,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom&personal=1",
+        "key": "38418ebe-aa14-4586-9b3c-f9d80b2b861d",
+        "card": "card-L21",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "entry",
+        "t": 2431.89999999851,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom&personal=1",
+        "key": "38418ebe-aa14-4586-9b3c-f9d80b2b861d",
+        "card": "card-L21",
+        "focus": "",
+        "y": 0
+      }
+    ],
+    "start": {
+      "url": "?category=art&leaf=art.stationery&gift=1&supply=custom&personal=1",
+      "id": "card-L21",
+      "y": 63,
+      "chips": 5,
+      "count": 1
+    },
+    "end": {
+      "url": "?category=art&leaf=art.stationery&gift=1&supply=custom&personal=1",
+      "id": "card-L21",
+      "y": 63,
+      "chips": 5,
+      "count": 1
+    },
+    "ok": true
+  },
+  {
+    "mobile": true,
+    "i": 7,
+    "cpu": 3,
+    "warm": true,
+    "events": [
+      {
+        "event": "click",
+        "t": 619.5,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1",
+        "key": "0b3074c8-e63d-4ac7-b236-79a5e2f32c1e",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "click",
+        "t": 933.7999999970198,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1",
+        "key": "0b3074c8-e63d-4ac7-b236-79a5e2f32c1e",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "click",
+        "t": 995.6999999992549,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1",
+        "key": "0b3074c8-e63d-4ac7-b236-79a5e2f32c1e",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "entry",
+        "t": 1117.3999999985099,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom",
+        "key": "233a3bb8-b601-44bb-b67f-3ea839cd3822",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "click",
+        "t": 1194,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom",
+        "key": "233a3bb8-b601-44bb-b67f-3ea839cd3822",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "click",
+        "t": 1343.5999999977648,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom",
+        "key": "233a3bb8-b601-44bb-b67f-3ea839cd3822",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "click",
+        "t": 1420.3999999985099,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom",
+        "key": "233a3bb8-b601-44bb-b67f-3ea839cd3822",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "entry",
+        "t": 1518.0999999977648,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom&personal=1",
+        "key": "62124ace-b62a-4e48-94a9-54ad909f179c",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "click",
+        "t": 1686.7999999970198,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom&personal=1",
+        "key": "62124ace-b62a-4e48-94a9-54ad909f179c",
+        "focus": "card-L21",
+        "y": 63
+      },
+      {
+        "event": "entry",
+        "t": 1690.5,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom&personal=1",
+        "key": "62124ace-b62a-4e48-94a9-54ad909f179c",
+        "card": "card-L21",
+        "focus": "card-L21",
+        "y": 63
+      },
+      {
+        "event": "entry",
+        "t": 1861.199999999255,
+        "url": "/listing/?id=L21",
+        "key": "4b67a311-4d4a-426f-8db1-4a53025691a2",
+        "focus": "card-L21",
+        "y": 63
+      },
+      {
+        "event": "entry",
+        "t": 1932.0999999977648,
+        "url": "/listing/?id=L21",
+        "key": "4b67a311-4d4a-426f-8db1-4a53025691a2",
+        "from": true,
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "entry",
+        "t": 1935.5999999977648,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom&personal=1",
+        "key": "62124ace-b62a-4e48-94a9-54ad909f179c",
+        "card": "card-L21",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "entry",
+        "t": 1978.7999999970198,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom&personal=1",
+        "key": "62124ace-b62a-4e48-94a9-54ad909f179c",
+        "card": "card-L21",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "popstate",
+        "t": 1986.8999999985099,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom&personal=1",
+        "key": "62124ace-b62a-4e48-94a9-54ad909f179c",
+        "card": "card-L21",
+        "focus": "",
+        "y": 0
+      }
+    ],
+    "start": {
+      "url": "?category=art&leaf=art.stationery&gift=1&supply=custom&personal=1",
+      "id": "card-L21",
+      "y": 63,
+      "chips": 5,
+      "count": 1
+    },
+    "end": {
+      "url": "?category=art&leaf=art.stationery&gift=1&supply=custom&personal=1",
+      "id": "card-L21",
+      "y": 63,
+      "chips": 5,
+      "count": 1
+    },
+    "ok": true
+  },
+  {
+    "mobile": true,
+    "i": 8,
+    "cpu": 1,
+    "warm": false,
+    "events": [
+      {
+        "event": "click",
+        "t": 426,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1",
+        "key": "b868f3bf-edec-43ab-a9d8-c89744944d88",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "click",
+        "t": 533.3999999985099,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1",
+        "key": "b868f3bf-edec-43ab-a9d8-c89744944d88",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "click",
+        "t": 572.3999999985099,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1",
+        "key": "b868f3bf-edec-43ab-a9d8-c89744944d88",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "entry",
+        "t": 605.1999999992549,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom",
+        "key": "aafc8815-0170-4bc7-ba82-5bde13624adb",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "click",
+        "t": 646.2999999970198,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom",
+        "key": "aafc8815-0170-4bc7-ba82-5bde13624adb",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "click",
+        "t": 695.5999999977648,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom",
+        "key": "aafc8815-0170-4bc7-ba82-5bde13624adb",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "click",
+        "t": 729.8999999985099,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom",
+        "key": "aafc8815-0170-4bc7-ba82-5bde13624adb",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "entry",
+        "t": 751.3999999985099,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom&personal=1",
+        "key": "8758d193-d289-4a02-abac-7a8d40d8b47e",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "click",
+        "t": 819.6999999992549,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom&personal=1",
+        "key": "8758d193-d289-4a02-abac-7a8d40d8b47e",
+        "focus": "card-L21",
+        "y": 63
+      },
+      {
+        "event": "entry",
+        "t": 820.5999999977648,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom&personal=1",
+        "key": "8758d193-d289-4a02-abac-7a8d40d8b47e",
+        "card": "card-L21",
+        "focus": "card-L21",
+        "y": 63
+      },
+      {
+        "event": "entry",
+        "t": 837.5999999977648,
+        "url": "/listing/?id=L21",
+        "key": "b7127336-be3d-4cee-a669-b16f70cfe986",
+        "focus": "card-L21",
+        "y": 63
+      },
+      {
+        "event": "entry",
+        "t": 866.8999999985099,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom&personal=1",
+        "key": "8758d193-d289-4a02-abac-7a8d40d8b47e",
+        "card": "card-L21",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "entry",
+        "t": 868.6999999992549,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom&personal=1",
+        "key": "8758d193-d289-4a02-abac-7a8d40d8b47e",
+        "from": true,
+        "card": "card-L21",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "entry",
+        "t": 879.6999999992549,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom&personal=1",
+        "key": "8758d193-d289-4a02-abac-7a8d40d8b47e",
+        "from": true,
+        "card": "card-L21",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "popstate",
+        "t": 882.3999999985099,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom&personal=1",
+        "key": "8758d193-d289-4a02-abac-7a8d40d8b47e",
+        "from": true,
+        "card": "card-L21",
+        "focus": "",
+        "y": 0
+      }
+    ],
+    "start": {
+      "url": "?category=art&leaf=art.stationery&gift=1&supply=custom&personal=1",
+      "id": "card-L21",
+      "y": 63,
+      "chips": 5,
+      "count": 1
+    },
+    "end": {
+      "url": "?category=art&leaf=art.stationery&gift=1&supply=custom&personal=1",
+      "id": "card-L21",
+      "y": 63,
+      "chips": 5,
+      "count": 1
+    },
+    "ok": true
+  },
+  {
+    "mobile": true,
+    "i": 8,
+    "cpu": 1,
+    "warm": true,
+    "events": [
+      {
+        "event": "click",
+        "t": 192.69999999925494,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1",
+        "key": "b0d7fabc-76d5-4e0d-9454-0c14ba2fbbd1",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "click",
+        "t": 329.0999999977648,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1",
+        "key": "b0d7fabc-76d5-4e0d-9454-0c14ba2fbbd1",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "click",
+        "t": 368.19999999925494,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1",
+        "key": "b0d7fabc-76d5-4e0d-9454-0c14ba2fbbd1",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "entry",
+        "t": 398,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom",
+        "key": "9d7f3305-2f0e-4118-828a-37e59c7007aa",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "click",
+        "t": 442,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom",
+        "key": "9d7f3305-2f0e-4118-828a-37e59c7007aa",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "click",
+        "t": 495,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom",
+        "key": "9d7f3305-2f0e-4118-828a-37e59c7007aa",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "click",
+        "t": 536.8999999985099,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom",
+        "key": "9d7f3305-2f0e-4118-828a-37e59c7007aa",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "entry",
+        "t": 563.1999999992549,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom&personal=1",
+        "key": "644aa3aa-bf9d-42e4-b20c-878dc98e60d1",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "click",
+        "t": 651.6999999992549,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom&personal=1",
+        "key": "644aa3aa-bf9d-42e4-b20c-878dc98e60d1",
+        "focus": "card-L21",
+        "y": 63
+      },
+      {
+        "event": "entry",
+        "t": 653.5,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom&personal=1",
+        "key": "644aa3aa-bf9d-42e4-b20c-878dc98e60d1",
+        "card": "card-L21",
+        "focus": "card-L21",
+        "y": 63
+      },
+      {
+        "event": "entry",
+        "t": 669.3999999985099,
+        "url": "/listing/?id=L21",
+        "key": "ebbbb13c-055e-426e-8a2c-4dbfda4a0c90",
+        "focus": "card-L21",
+        "y": 63
+      },
+      {
+        "event": "entry",
+        "t": 690,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom&personal=1",
+        "key": "644aa3aa-bf9d-42e4-b20c-878dc98e60d1",
+        "card": "card-L21",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "entry",
+        "t": 691.3999999985099,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom&personal=1",
+        "key": "644aa3aa-bf9d-42e4-b20c-878dc98e60d1",
+        "from": true,
+        "card": "card-L21",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "entry",
+        "t": 698.8000000007451,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom&personal=1",
+        "key": "644aa3aa-bf9d-42e4-b20c-878dc98e60d1",
+        "from": true,
+        "card": "card-L21",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "popstate",
+        "t": 701.0999999977648,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom&personal=1",
+        "key": "644aa3aa-bf9d-42e4-b20c-878dc98e60d1",
+        "from": true,
+        "card": "card-L21",
+        "focus": "",
+        "y": 0
+      }
+    ],
+    "start": {
+      "url": "?category=art&leaf=art.stationery&gift=1&supply=custom&personal=1",
+      "id": "card-L21",
+      "y": 63,
+      "chips": 5,
+      "count": 1
+    },
+    "end": {
+      "url": "?category=art&leaf=art.stationery&gift=1&supply=custom&personal=1",
+      "id": "card-L21",
+      "y": 63,
+      "chips": 5,
+      "count": 1
+    },
+    "ok": true
+  },
+  {
+    "mobile": true,
+    "i": 9,
+    "cpu": 3,
+    "warm": false,
+    "events": [
+      {
+        "event": "entry",
+        "t": 783.7999999970198,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1",
+        "key": "a9aa90ba-8fa8-4a08-a2e0-6eb3d1c81c13",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "click",
+        "t": 1270.5999999977648,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1",
+        "key": "a9aa90ba-8fa8-4a08-a2e0-6eb3d1c81c13",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "click",
+        "t": 1533.5999999977648,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1",
+        "key": "a9aa90ba-8fa8-4a08-a2e0-6eb3d1c81c13",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "click",
+        "t": 1577.0999999977648,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1",
+        "key": "a9aa90ba-8fa8-4a08-a2e0-6eb3d1c81c13",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "entry",
+        "t": 1660.2999999970198,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom",
+        "key": "de0b3f05-8be4-4737-87d7-2dd0665a0ced",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "click",
+        "t": 1722.5,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom",
+        "key": "de0b3f05-8be4-4737-87d7-2dd0665a0ced",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "click",
+        "t": 1808.8999999985099,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom",
+        "key": "de0b3f05-8be4-4737-87d7-2dd0665a0ced",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "click",
+        "t": 1859,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom",
+        "key": "de0b3f05-8be4-4737-87d7-2dd0665a0ced",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "entry",
+        "t": 1927.5,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom&personal=1",
+        "key": "268ee860-3c1c-4277-9c9a-fe583fd8de7f",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "click",
+        "t": 2028.7999999970198,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom&personal=1",
+        "key": "268ee860-3c1c-4277-9c9a-fe583fd8de7f",
+        "focus": "card-L21",
+        "y": 63
+      },
+      {
+        "event": "entry",
+        "t": 2031.5,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom&personal=1",
+        "key": "268ee860-3c1c-4277-9c9a-fe583fd8de7f",
+        "card": "card-L21",
+        "focus": "card-L21",
+        "y": 63
+      },
+      {
+        "event": "entry",
+        "t": 2133.699999999255,
+        "url": "/listing/?id=L21",
+        "key": "c807f26f-ba88-4a94-bdf5-9324d0d0e0cb",
+        "focus": "card-L21",
+        "y": 63
+      },
+      {
+        "event": "entry",
+        "t": 2210,
+        "url": "/listing/?id=L21",
+        "key": "c807f26f-ba88-4a94-bdf5-9324d0d0e0cb",
+        "from": true,
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "entry",
+        "t": 2213.599999997765,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom&personal=1",
+        "key": "268ee860-3c1c-4277-9c9a-fe583fd8de7f",
+        "card": "card-L21",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "popstate",
+        "t": 2214.7999999970198,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom&personal=1",
+        "key": "268ee860-3c1c-4277-9c9a-fe583fd8de7f",
+        "card": "card-L21",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "entry",
+        "t": 2238.7999999970198,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom&personal=1",
+        "key": "268ee860-3c1c-4277-9c9a-fe583fd8de7f",
+        "card": "card-L21",
+        "focus": "",
+        "y": 0
+      }
+    ],
+    "start": {
+      "url": "?category=art&leaf=art.stationery&gift=1&supply=custom&personal=1",
+      "id": "card-L21",
+      "y": 63,
+      "chips": 5,
+      "count": 1
+    },
+    "end": {
+      "url": "?category=art&leaf=art.stationery&gift=1&supply=custom&personal=1",
+      "id": "card-L21",
+      "y": 63,
+      "chips": 5,
+      "count": 1
+    },
+    "ok": true
+  },
+  {
+    "mobile": true,
+    "i": 9,
+    "cpu": 3,
+    "warm": true,
+    "events": [
+      {
+        "event": "click",
+        "t": 426.3999999985099,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1",
+        "key": "be6d658b-bda4-4006-84d5-42212a05d28d",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "click",
+        "t": 709.6999999992549,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1",
+        "key": "be6d658b-bda4-4006-84d5-42212a05d28d",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "click",
+        "t": 758.0999999977648,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1",
+        "key": "be6d658b-bda4-4006-84d5-42212a05d28d",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "entry",
+        "t": 828,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom",
+        "key": "e62d4c9f-d491-42cd-aa84-41a1055d2f88",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "click",
+        "t": 890.8999999985099,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom",
+        "key": "e62d4c9f-d491-42cd-aa84-41a1055d2f88",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "click",
+        "t": 978,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom",
+        "key": "e62d4c9f-d491-42cd-aa84-41a1055d2f88",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "click",
+        "t": 1031.199999999255,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom",
+        "key": "e62d4c9f-d491-42cd-aa84-41a1055d2f88",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "entry",
+        "t": 1093.5,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom&personal=1",
+        "key": "5d4d6038-308f-4f2c-9556-97deb87bbc32",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "click",
+        "t": 1186.5999999977648,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom&personal=1",
+        "key": "5d4d6038-308f-4f2c-9556-97deb87bbc32",
+        "focus": "card-L21",
+        "y": 63
+      },
+      {
+        "event": "entry",
+        "t": 1188.5,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom&personal=1",
+        "key": "5d4d6038-308f-4f2c-9556-97deb87bbc32",
+        "card": "card-L21",
+        "focus": "card-L21",
+        "y": 63
+      },
+      {
+        "event": "entry",
+        "t": 1270.5,
+        "url": "/listing/?id=L21",
+        "key": "d6ead4c8-1c89-4346-a3fa-cbc3a51ec27f",
+        "focus": "card-L21",
+        "y": 63
+      },
+      {
+        "event": "entry",
+        "t": 1308.199999999255,
+        "url": "/listing/?id=L21",
+        "key": "d6ead4c8-1c89-4346-a3fa-cbc3a51ec27f",
+        "from": true,
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "entry",
+        "t": 1316.800000000745,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom&personal=1",
+        "key": "5d4d6038-308f-4f2c-9556-97deb87bbc32",
+        "card": "card-L21",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "entry",
+        "t": 1339.300000000745,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom&personal=1",
+        "key": "5d4d6038-308f-4f2c-9556-97deb87bbc32",
+        "card": "card-L21",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "popstate",
+        "t": 1345.0999999977648,
+        "url": "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom&personal=1",
+        "key": "5d4d6038-308f-4f2c-9556-97deb87bbc32",
+        "card": "card-L21",
+        "focus": "",
+        "y": 0
+      }
+    ],
+    "start": {
+      "url": "?category=art&leaf=art.stationery&gift=1&supply=custom&personal=1",
+      "id": "card-L21",
+      "y": 63,
+      "chips": 5,
+      "count": 1
+    },
+    "end": {
+      "url": "?category=art&leaf=art.stationery&gift=1&supply=custom&personal=1",
+      "id": "card-L21",
+      "y": 63,
+      "chips": 5,
+      "count": 1
+    },
+    "ok": true
+  },
+  {
+    "mobile": false,
+    "i": 0,
+    "cpu": 1,
+    "warm": false,
+    "events": [
+      {
+        "event": "click",
+        "t": 329.5,
+        "url": "/browse/?sort=desc",
+        "key": "dd2fb3d4-fde4-47c3-adca-e3d330c24609",
+        "focus": "card-L23",
+        "y": 3056
+      },
+      {
+        "event": "entry",
+        "t": 330.79999999701977,
+        "url": "/browse/?sort=desc",
+        "key": "dd2fb3d4-fde4-47c3-adca-e3d330c24609",
+        "card": "card-L23",
+        "focus": "card-L23",
+        "y": 3056
+      },
+      {
+        "event": "entry",
+        "t": 345.5999999977648,
+        "url": "/listing/?id=L23",
+        "key": "c7926546-acb5-482c-a20a-ac44086c24b5",
+        "focus": "card-L23",
+        "y": 3056
+      },
+      {
+        "event": "entry",
+        "t": 377.0999999977648,
+        "url": "/listing/?id=L23",
+        "key": "c7926546-acb5-482c-a20a-ac44086c24b5",
+        "from": true,
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "click",
+        "t": 411.3999999985099,
+        "url": "/listing/?id=L23",
+        "key": "c7926546-acb5-482c-a20a-ac44086c24b5",
+        "from": true,
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "entry",
+        "t": 413.0999999977648,
+        "url": "/browse/?sort=desc",
+        "key": "dd2fb3d4-fde4-47c3-adca-e3d330c24609",
+        "card": "card-L23",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "entry",
+        "t": 424,
+        "url": "/browse/?sort=desc",
+        "key": "dd2fb3d4-fde4-47c3-adca-e3d330c24609",
+        "card": "card-L23",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "popstate",
+        "t": 426.5,
+        "url": "/browse/?sort=desc",
+        "key": "dd2fb3d4-fde4-47c3-adca-e3d330c24609",
+        "card": "card-L23",
+        "focus": "",
+        "y": 0
+      }
+    ],
+    "start": {
+      "url": "?sort=desc",
+      "id": "card-L23",
+      "y": 3056,
+      "chips": 0,
+      "count": 35
+    },
+    "end": {
+      "url": "?sort=desc",
+      "id": "card-L23",
+      "y": 3056,
+      "chips": 0,
+      "count": 35
+    },
+    "ok": true
+  },
+  {
+    "mobile": false,
+    "i": 0,
+    "cpu": 1,
+    "warm": true,
+    "events": [
+      {
+        "event": "click",
+        "t": 166.80000000074506,
+        "url": "/browse/?sort=desc",
+        "key": "dd2fb3d4-fde4-47c3-adca-e3d330c24609",
+        "card": "card-L23",
+        "focus": "card-L23",
+        "y": 3056
+      },
+      {
+        "event": "entry",
+        "t": 167.40000000223517,
+        "url": "/browse/?sort=desc",
+        "key": "dd2fb3d4-fde4-47c3-adca-e3d330c24609",
+        "card": "card-L23",
+        "focus": "card-L23",
+        "y": 3056
+      },
+      {
+        "event": "entry",
+        "t": 173.40000000223517,
+        "url": "/listing/?id=L23",
+        "key": "77a1c596-a17f-4a0f-a48b-4eeb1cb0ada7",
+        "focus": "card-L23",
+        "y": 3056
+      },
+      {
+        "event": "entry",
+        "t": 183.10000000149012,
+        "url": "/listing/?id=L23",
+        "key": "77a1c596-a17f-4a0f-a48b-4eeb1cb0ada7",
+        "from": true,
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "click",
+        "t": 212.40000000223517,
+        "url": "/listing/?id=L23",
+        "key": "77a1c596-a17f-4a0f-a48b-4eeb1cb0ada7",
+        "from": true,
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "entry",
+        "t": 213.90000000223517,
+        "url": "/browse/?sort=desc",
+        "key": "dd2fb3d4-fde4-47c3-adca-e3d330c24609",
+        "card": "card-L23",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "entry",
+        "t": 224.40000000223517,
+        "url": "/browse/?sort=desc",
+        "key": "dd2fb3d4-fde4-47c3-adca-e3d330c24609",
+        "card": "card-L23",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "popstate",
+        "t": 228.20000000298023,
+        "url": "/browse/?sort=desc",
+        "key": "dd2fb3d4-fde4-47c3-adca-e3d330c24609",
+        "card": "card-L23",
+        "focus": "",
+        "y": 0
+      }
+    ],
+    "start": {
+      "url": "?sort=desc",
+      "id": "card-L23",
+      "y": 3056,
+      "chips": 0,
+      "count": 35
+    },
+    "end": {
+      "url": "?sort=desc",
+      "id": "card-L23",
+      "y": 3056,
+      "chips": 0,
+      "count": 35
+    },
+    "ok": true
+  },
+  {
+    "mobile": false,
+    "i": 1,
+    "cpu": 3,
+    "warm": false,
+    "events": [
+      {
+        "event": "entry",
+        "t": 537.5,
+        "url": "/browse/?sort=desc",
+        "key": "95923586-55e2-4802-a32f-3172feac66d1",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "click",
+        "t": 1383.1000000014901,
+        "url": "/browse/?sort=desc",
+        "key": "95923586-55e2-4802-a32f-3172feac66d1",
+        "focus": "card-L23",
+        "y": 3056
+      },
+      {
+        "event": "entry",
+        "t": 1389.3999999985099,
+        "url": "/browse/?sort=desc",
+        "key": "95923586-55e2-4802-a32f-3172feac66d1",
+        "card": "card-L23",
+        "focus": "card-L23",
+        "y": 3056
+      },
+      {
+        "event": "entry",
+        "t": 1874.699999999255,
+        "url": "/listing/?id=L23",
+        "key": "f1dc9e66-ee6f-4123-aed1-3fd72914da5c",
+        "focus": "card-L23",
+        "y": 3056
+      },
+      {
+        "event": "entry",
+        "t": 2010.8999999985099,
+        "url": "/listing/?id=L23",
+        "key": "f1dc9e66-ee6f-4123-aed1-3fd72914da5c",
+        "from": true,
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "click",
+        "t": 2102.199999999255,
+        "url": "/listing/?id=L23",
+        "key": "f1dc9e66-ee6f-4123-aed1-3fd72914da5c",
+        "from": true,
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "entry",
+        "t": 2109.39999999851,
+        "url": "/browse/?sort=desc",
+        "key": "95923586-55e2-4802-a32f-3172feac66d1",
+        "card": "card-L23",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "popstate",
+        "t": 2109.60000000149,
+        "url": "/browse/?sort=desc",
+        "key": "95923586-55e2-4802-a32f-3172feac66d1",
+        "card": "card-L23",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "entry",
+        "t": 2203,
+        "url": "/browse/?sort=desc",
+        "key": "95923586-55e2-4802-a32f-3172feac66d1",
+        "card": "card-L23",
+        "focus": "",
+        "y": 0
+      }
+    ],
+    "start": {
+      "url": "?sort=desc",
+      "id": "card-L23",
+      "y": 3056,
+      "chips": 0,
+      "count": 35
+    },
+    "end": {
+      "url": "?sort=desc",
+      "id": "card-L23",
+      "y": 3056,
+      "chips": 0,
+      "count": 35
+    },
+    "ok": true
+  },
+  {
+    "mobile": false,
+    "i": 1,
+    "cpu": 3,
+    "warm": true,
+    "events": [
+      {
+        "event": "click",
+        "t": 942.5,
+        "url": "/browse/?sort=desc",
+        "key": "95923586-55e2-4802-a32f-3172feac66d1",
+        "card": "card-L23",
+        "focus": "card-L23",
+        "y": 3056
+      },
+      {
+        "event": "entry",
+        "t": 947.8000000007451,
+        "url": "/browse/?sort=desc",
+        "key": "95923586-55e2-4802-a32f-3172feac66d1",
+        "card": "card-L23",
+        "focus": "card-L23",
+        "y": 3056
+      },
+      {
+        "event": "entry",
+        "t": 1191.5,
+        "url": "/listing/?id=L23",
+        "key": "3689b58d-aa7f-460c-9a86-8340947c33b4",
+        "focus": "card-L23",
+        "y": 3056
+      },
+      {
+        "event": "entry",
+        "t": 1241.1000000014901,
+        "url": "/listing/?id=L23",
+        "key": "3689b58d-aa7f-460c-9a86-8340947c33b4",
+        "from": true,
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "click",
+        "t": 1299,
+        "url": "/listing/?id=L23",
+        "key": "3689b58d-aa7f-460c-9a86-8340947c33b4",
+        "from": true,
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "entry",
+        "t": 1305.6000000014901,
+        "url": "/browse/?sort=desc",
+        "key": "95923586-55e2-4802-a32f-3172feac66d1",
+        "card": "card-L23",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "entry",
+        "t": 1353.9000000022352,
+        "url": "/browse/?sort=desc",
+        "key": "95923586-55e2-4802-a32f-3172feac66d1",
+        "card": "card-L23",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "popstate",
+        "t": 1367.1000000014901,
+        "url": "/browse/?sort=desc",
+        "key": "95923586-55e2-4802-a32f-3172feac66d1",
+        "card": "card-L23",
+        "focus": "",
+        "y": 0
+      }
+    ],
+    "start": {
+      "url": "?sort=desc",
+      "id": "card-L23",
+      "y": 3056,
+      "chips": 0,
+      "count": 35
+    },
+    "end": {
+      "url": "?sort=desc",
+      "id": "card-L23",
+      "y": 3056,
+      "chips": 0,
+      "count": 35
+    },
+    "ok": true
+  },
+  {
+    "mobile": false,
+    "i": 2,
+    "cpu": 1,
+    "warm": false,
+    "events": [
+      {
+        "event": "click",
+        "t": 340.80000000074506,
+        "url": "/browse/?sort=desc",
+        "key": "ee930817-528b-400c-937e-04ac712d734c",
+        "focus": "card-L23",
+        "y": 3056
+      },
+      {
+        "event": "entry",
+        "t": 342.19999999925494,
+        "url": "/browse/?sort=desc",
+        "key": "ee930817-528b-400c-937e-04ac712d734c",
+        "card": "card-L23",
+        "focus": "card-L23",
+        "y": 3056
+      },
+      {
+        "event": "entry",
+        "t": 446.30000000074506,
+        "url": "/listing/?id=L23",
+        "key": "5e0e8f06-a260-4300-9ed7-190994bfc1f2",
+        "focus": "card-L23",
+        "y": 3056
+      },
+      {
+        "event": "entry",
+        "t": 475,
+        "url": "/listing/?id=L23",
+        "key": "5e0e8f06-a260-4300-9ed7-190994bfc1f2",
+        "from": true,
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "click",
+        "t": 514,
+        "url": "/listing/?id=L23",
+        "key": "5e0e8f06-a260-4300-9ed7-190994bfc1f2",
+        "from": true,
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "entry",
+        "t": 516.3999999985099,
+        "url": "/browse/?sort=desc",
+        "key": "ee930817-528b-400c-937e-04ac712d734c",
+        "card": "card-L23",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "entry",
+        "t": 533.6999999992549,
+        "url": "/browse/?sort=desc",
+        "key": "ee930817-528b-400c-937e-04ac712d734c",
+        "card": "card-L23",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "popstate",
+        "t": 537.6999999992549,
+        "url": "/browse/?sort=desc",
+        "key": "ee930817-528b-400c-937e-04ac712d734c",
+        "card": "card-L23",
+        "focus": "",
+        "y": 0
+      }
+    ],
+    "start": {
+      "url": "?sort=desc",
+      "id": "card-L23",
+      "y": 3056,
+      "chips": 0,
+      "count": 35
+    },
+    "end": {
+      "url": "?sort=desc",
+      "id": "card-L23",
+      "y": 3056,
+      "chips": 0,
+      "count": 35
+    },
+    "ok": true
+  },
+  {
+    "mobile": false,
+    "i": 2,
+    "cpu": 1,
+    "warm": true,
+    "events": [
+      {
+        "event": "click",
+        "t": 235.5,
+        "url": "/browse/?sort=desc",
+        "key": "ee930817-528b-400c-937e-04ac712d734c",
+        "card": "card-L23",
+        "focus": "card-L23",
+        "y": 3056
+      },
+      {
+        "event": "entry",
+        "t": 236.40000000223517,
+        "url": "/browse/?sort=desc",
+        "key": "ee930817-528b-400c-937e-04ac712d734c",
+        "card": "card-L23",
+        "focus": "card-L23",
+        "y": 3056
+      },
+      {
+        "event": "entry",
+        "t": 293.5,
+        "url": "/listing/?id=L23",
+        "key": "910339bc-586c-4e0b-99db-9893c9bfc4fa",
+        "focus": "card-L23",
+        "y": 3056
+      },
+      {
+        "event": "entry",
+        "t": 309.4000000022352,
+        "url": "/listing/?id=L23",
+        "key": "910339bc-586c-4e0b-99db-9893c9bfc4fa",
+        "from": true,
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "click",
+        "t": 361.1000000014901,
+        "url": "/listing/?id=L23",
+        "key": "910339bc-586c-4e0b-99db-9893c9bfc4fa",
+        "from": true,
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "entry",
+        "t": 363.30000000074506,
+        "url": "/browse/?sort=desc",
+        "key": "ee930817-528b-400c-937e-04ac712d734c",
+        "card": "card-L23",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "entry",
+        "t": 381.1000000014901,
+        "url": "/browse/?sort=desc",
+        "key": "ee930817-528b-400c-937e-04ac712d734c",
+        "card": "card-L23",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "popstate",
+        "t": 384.6000000014901,
+        "url": "/browse/?sort=desc",
+        "key": "ee930817-528b-400c-937e-04ac712d734c",
+        "card": "card-L23",
+        "focus": "",
+        "y": 0
+      }
+    ],
+    "start": {
+      "url": "?sort=desc",
+      "id": "card-L23",
+      "y": 3056,
+      "chips": 0,
+      "count": 35
+    },
+    "end": {
+      "url": "?sort=desc",
+      "id": "card-L23",
+      "y": 3056,
+      "chips": 0,
+      "count": 35
+    },
+    "ok": true
+  },
+  {
+    "mobile": false,
+    "i": 3,
+    "cpu": 3,
+    "warm": false,
+    "events": [
+      {
+        "event": "entry",
+        "t": 642.6999999992549,
+        "url": "/browse/?sort=desc",
+        "key": "51af4ae8-2a79-46e5-b996-f1c4bbc42f9a",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "click",
+        "t": 1754.8999999985099,
+        "url": "/browse/?sort=desc",
+        "key": "51af4ae8-2a79-46e5-b996-f1c4bbc42f9a",
+        "focus": "card-L23",
+        "y": 3056
+      },
+      {
+        "event": "entry",
+        "t": 1761.0999999977648,
+        "url": "/browse/?sort=desc",
+        "key": "51af4ae8-2a79-46e5-b996-f1c4bbc42f9a",
+        "card": "card-L23",
+        "focus": "card-L23",
+        "y": 3056
+      },
+      {
+        "event": "entry",
+        "t": 2170.800000000745,
+        "url": "/listing/?id=L23",
+        "key": "13a5b331-d33a-48c9-bf42-86bd887a6e87",
+        "focus": "card-L23",
+        "y": 3056
+      },
+      {
+        "event": "entry",
+        "t": 2360,
+        "url": "/listing/?id=L23",
+        "key": "13a5b331-d33a-48c9-bf42-86bd887a6e87",
+        "from": true,
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "click",
+        "t": 2477.300000000745,
+        "url": "/listing/?id=L23",
+        "key": "13a5b331-d33a-48c9-bf42-86bd887a6e87",
+        "from": true,
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "entry",
+        "t": 2484.199999999255,
+        "url": "/browse/?sort=desc",
+        "key": "51af4ae8-2a79-46e5-b996-f1c4bbc42f9a",
+        "card": "card-L23",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "popstate",
+        "t": 2484.800000000745,
+        "url": "/browse/?sort=desc",
+        "key": "51af4ae8-2a79-46e5-b996-f1c4bbc42f9a",
+        "card": "card-L23",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "entry",
+        "t": 2594.300000000745,
+        "url": "/browse/?sort=desc",
+        "key": "51af4ae8-2a79-46e5-b996-f1c4bbc42f9a",
+        "card": "card-L23",
+        "focus": "",
+        "y": 0
+      }
+    ],
+    "start": {
+      "url": "?sort=desc",
+      "id": "card-L23",
+      "y": 3056,
+      "chips": 0,
+      "count": 35
+    },
+    "end": {
+      "url": "?sort=desc",
+      "id": "card-L23",
+      "y": 3056,
+      "chips": 0,
+      "count": 35
+    },
+    "ok": true
+  },
+  {
+    "mobile": false,
+    "i": 3,
+    "cpu": 3,
+    "warm": true,
+    "events": [
+      {
+        "event": "click",
+        "t": 1091.4000000022352,
+        "url": "/browse/?sort=desc",
+        "key": "51af4ae8-2a79-46e5-b996-f1c4bbc42f9a",
+        "card": "card-L23",
+        "focus": "card-L23",
+        "y": 3056
+      },
+      {
+        "event": "entry",
+        "t": 1097,
+        "url": "/browse/?sort=desc",
+        "key": "51af4ae8-2a79-46e5-b996-f1c4bbc42f9a",
+        "card": "card-L23",
+        "focus": "card-L23",
+        "y": 3056
+      },
+      {
+        "event": "entry",
+        "t": 1563.7000000029802,
+        "url": "/listing/?id=L23",
+        "key": "63d50268-de90-4c1d-96a3-0425463dad90",
+        "focus": "card-L23",
+        "y": 3056
+      },
+      {
+        "event": "entry",
+        "t": 1640.7000000029802,
+        "url": "/listing/?id=L23",
+        "key": "63d50268-de90-4c1d-96a3-0425463dad90",
+        "from": true,
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "click",
+        "t": 1729.5,
+        "url": "/listing/?id=L23",
+        "key": "63d50268-de90-4c1d-96a3-0425463dad90",
+        "from": true,
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "entry",
+        "t": 1738.6000000014901,
+        "url": "/browse/?sort=desc",
+        "key": "51af4ae8-2a79-46e5-b996-f1c4bbc42f9a",
+        "card": "card-L23",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "entry",
+        "t": 1829.7000000029802,
+        "url": "/browse/?sort=desc",
+        "key": "51af4ae8-2a79-46e5-b996-f1c4bbc42f9a",
+        "card": "card-L23",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "popstate",
+        "t": 1849.7000000029802,
+        "url": "/browse/?sort=desc",
+        "key": "51af4ae8-2a79-46e5-b996-f1c4bbc42f9a",
+        "card": "card-L23",
+        "focus": "",
+        "y": 0
+      }
+    ],
+    "start": {
+      "url": "?sort=desc",
+      "id": "card-L23",
+      "y": 3056,
+      "chips": 0,
+      "count": 35
+    },
+    "end": {
+      "url": "?sort=desc",
+      "id": "card-L23",
+      "y": 3056,
+      "chips": 0,
+      "count": 35
+    },
+    "ok": true
+  },
+  {
+    "mobile": false,
+    "i": 4,
+    "cpu": 1,
+    "warm": false,
+    "events": [
+      {
+        "event": "click",
+        "t": 492.5,
+        "url": "/browse/?sort=desc",
+        "key": "f8395889-b340-4628-97c8-7c1de30de3bc",
+        "focus": "card-L23",
+        "y": 3056
+      },
+      {
+        "event": "entry",
+        "t": 493.8999999985099,
+        "url": "/browse/?sort=desc",
+        "key": "f8395889-b340-4628-97c8-7c1de30de3bc",
+        "card": "card-L23",
+        "focus": "card-L23",
+        "y": 3056
+      },
+      {
+        "event": "entry",
+        "t": 577.6999999992549,
+        "url": "/listing/?id=L23",
+        "key": "cc456542-02c0-41f5-ab51-0fafc262a18c",
+        "focus": "card-L23",
+        "y": 3056
+      },
+      {
+        "event": "entry",
+        "t": 607.7999999970198,
+        "url": "/listing/?id=L23",
+        "key": "cc456542-02c0-41f5-ab51-0fafc262a18c",
+        "from": true,
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "click",
+        "t": 643.6999999992549,
+        "url": "/listing/?id=L23",
+        "key": "cc456542-02c0-41f5-ab51-0fafc262a18c",
+        "from": true,
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "entry",
+        "t": 646.3999999985099,
+        "url": "/browse/?sort=desc",
+        "key": "f8395889-b340-4628-97c8-7c1de30de3bc",
+        "card": "card-L23",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "entry",
+        "t": 661.7999999970198,
+        "url": "/browse/?sort=desc",
+        "key": "f8395889-b340-4628-97c8-7c1de30de3bc",
+        "card": "card-L23",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "popstate",
+        "t": 666.5,
+        "url": "/browse/?sort=desc",
+        "key": "f8395889-b340-4628-97c8-7c1de30de3bc",
+        "card": "card-L23",
+        "focus": "",
+        "y": 0
+      }
+    ],
+    "start": {
+      "url": "?sort=desc",
+      "id": "card-L23",
+      "y": 3056,
+      "chips": 0,
+      "count": 35
+    },
+    "end": {
+      "url": "?sort=desc",
+      "id": "card-L23",
+      "y": 3056,
+      "chips": 0,
+      "count": 35
+    },
+    "ok": true
+  },
+  {
+    "mobile": false,
+    "i": 4,
+    "cpu": 1,
+    "warm": true,
+    "events": [
+      {
+        "event": "click",
+        "t": 249.5,
+        "url": "/browse/?sort=desc",
+        "key": "f8395889-b340-4628-97c8-7c1de30de3bc",
+        "card": "card-L23",
+        "focus": "card-L23",
+        "y": 3056
+      },
+      {
+        "event": "entry",
+        "t": 250.30000000074506,
+        "url": "/browse/?sort=desc",
+        "key": "f8395889-b340-4628-97c8-7c1de30de3bc",
+        "card": "card-L23",
+        "focus": "card-L23",
+        "y": 3056
+      },
+      {
+        "event": "entry",
+        "t": 261.8999999985099,
+        "url": "/listing/?id=L23",
+        "key": "c123f031-23da-48ef-bfc1-9acebf3ae91c",
+        "focus": "card-L23",
+        "y": 3056
+      },
+      {
+        "event": "entry",
+        "t": 278,
+        "url": "/listing/?id=L23",
+        "key": "c123f031-23da-48ef-bfc1-9acebf3ae91c",
+        "from": true,
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "click",
+        "t": 319.80000000074506,
+        "url": "/listing/?id=L23",
+        "key": "c123f031-23da-48ef-bfc1-9acebf3ae91c",
+        "from": true,
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "entry",
+        "t": 322.80000000074506,
+        "url": "/browse/?sort=desc",
+        "key": "f8395889-b340-4628-97c8-7c1de30de3bc",
+        "card": "card-L23",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "entry",
+        "t": 343.30000000074506,
+        "url": "/browse/?sort=desc",
+        "key": "f8395889-b340-4628-97c8-7c1de30de3bc",
+        "card": "card-L23",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "popstate",
+        "t": 349.5,
+        "url": "/browse/?sort=desc",
+        "key": "f8395889-b340-4628-97c8-7c1de30de3bc",
+        "card": "card-L23",
+        "focus": "",
+        "y": 0
+      }
+    ],
+    "start": {
+      "url": "?sort=desc",
+      "id": "card-L23",
+      "y": 3056,
+      "chips": 0,
+      "count": 35
+    },
+    "end": {
+      "url": "?sort=desc",
+      "id": "card-L23",
+      "y": 3056,
+      "chips": 0,
+      "count": 35
+    },
+    "ok": true
+  },
+  {
+    "mobile": false,
+    "i": 5,
+    "cpu": 3,
+    "warm": false,
+    "events": [
+      {
+        "event": "entry",
+        "t": 739.8999999985099,
+        "url": "/browse/?sort=desc",
+        "key": "e5d46129-df7c-4c7c-b826-f1abc445a4d0",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "click",
+        "t": 1838.3999999985099,
+        "url": "/browse/?sort=desc",
+        "key": "e5d46129-df7c-4c7c-b826-f1abc445a4d0",
+        "focus": "card-L23",
+        "y": 3056
+      },
+      {
+        "event": "entry",
+        "t": 1845.3999999985099,
+        "url": "/browse/?sort=desc",
+        "key": "e5d46129-df7c-4c7c-b826-f1abc445a4d0",
+        "card": "card-L23",
+        "focus": "card-L23",
+        "y": 3056
+      },
+      {
+        "event": "entry",
+        "t": 2279,
+        "url": "/listing/?id=L23",
+        "key": "b5801a76-6363-4de5-b5d8-709f6e9383f1",
+        "focus": "card-L23",
+        "y": 3056
+      },
+      {
+        "event": "entry",
+        "t": 2412.800000000745,
+        "url": "/listing/?id=L23",
+        "key": "b5801a76-6363-4de5-b5d8-709f6e9383f1",
+        "from": true,
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "click",
+        "t": 2494,
+        "url": "/listing/?id=L23",
+        "key": "b5801a76-6363-4de5-b5d8-709f6e9383f1",
+        "from": true,
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "entry",
+        "t": 2501.10000000149,
+        "url": "/browse/?sort=desc",
+        "key": "e5d46129-df7c-4c7c-b826-f1abc445a4d0",
+        "card": "card-L23",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "popstate",
+        "t": 2501.60000000149,
+        "url": "/browse/?sort=desc",
+        "key": "e5d46129-df7c-4c7c-b826-f1abc445a4d0",
+        "card": "card-L23",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "entry",
+        "t": 2584.800000000745,
+        "url": "/browse/?sort=desc",
+        "key": "e5d46129-df7c-4c7c-b826-f1abc445a4d0",
+        "card": "card-L23",
+        "focus": "",
+        "y": 0
+      }
+    ],
+    "start": {
+      "url": "?sort=desc",
+      "id": "card-L23",
+      "y": 3056,
+      "chips": 0,
+      "count": 35
+    },
+    "end": {
+      "url": "?sort=desc",
+      "id": "card-L23",
+      "y": 3056,
+      "chips": 0,
+      "count": 35
+    },
+    "ok": true
+  },
+  {
+    "mobile": false,
+    "i": 5,
+    "cpu": 3,
+    "warm": true,
+    "events": [
+      {
+        "event": "click",
+        "t": 763.6999999992549,
+        "url": "/browse/?sort=desc",
+        "key": "e5d46129-df7c-4c7c-b826-f1abc445a4d0",
+        "card": "card-L23",
+        "focus": "card-L23",
+        "y": 3056
+      },
+      {
+        "event": "entry",
+        "t": 766.5,
+        "url": "/browse/?sort=desc",
+        "key": "e5d46129-df7c-4c7c-b826-f1abc445a4d0",
+        "card": "card-L23",
+        "focus": "card-L23",
+        "y": 3056
+      },
+      {
+        "event": "entry",
+        "t": 1017.6999999992549,
+        "url": "/listing/?id=L23",
+        "key": "6f4a3104-6bb3-4643-a648-1174028ec232",
+        "focus": "card-L23",
+        "y": 3056
+      },
+      {
+        "event": "entry",
+        "t": 1070.7999999970198,
+        "url": "/listing/?id=L23",
+        "key": "6f4a3104-6bb3-4643-a648-1174028ec232",
+        "from": true,
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "click",
+        "t": 1135.8999999985099,
+        "url": "/listing/?id=L23",
+        "key": "6f4a3104-6bb3-4643-a648-1174028ec232",
+        "from": true,
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "entry",
+        "t": 1141,
+        "url": "/browse/?sort=desc",
+        "key": "e5d46129-df7c-4c7c-b826-f1abc445a4d0",
+        "card": "card-L23",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "entry",
+        "t": 1191.3999999985099,
+        "url": "/browse/?sort=desc",
+        "key": "e5d46129-df7c-4c7c-b826-f1abc445a4d0",
+        "card": "card-L23",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "popstate",
+        "t": 1206.8999999985099,
+        "url": "/browse/?sort=desc",
+        "key": "e5d46129-df7c-4c7c-b826-f1abc445a4d0",
+        "card": "card-L23",
+        "focus": "",
+        "y": 0
+      }
+    ],
+    "start": {
+      "url": "?sort=desc",
+      "id": "card-L23",
+      "y": 3056,
+      "chips": 0,
+      "count": 35
+    },
+    "end": {
+      "url": "?sort=desc",
+      "id": "card-L23",
+      "y": 3056,
+      "chips": 0,
+      "count": 35
+    },
+    "ok": true
+  },
+  {
+    "mobile": false,
+    "i": 6,
+    "cpu": 1,
+    "warm": false,
+    "events": [
+      {
+        "event": "click",
+        "t": 302.0999999977648,
+        "url": "/browse/?sort=desc",
+        "key": "f98420b7-8b65-4387-ba42-cf38a376900f",
+        "focus": "card-L23",
+        "y": 3056
+      },
+      {
+        "event": "entry",
+        "t": 303.19999999925494,
+        "url": "/browse/?sort=desc",
+        "key": "f98420b7-8b65-4387-ba42-cf38a376900f",
+        "card": "card-L23",
+        "focus": "card-L23",
+        "y": 3056
+      },
+      {
+        "event": "entry",
+        "t": 387.30000000074506,
+        "url": "/listing/?id=L23",
+        "key": "dede01bf-2e6c-43b5-b3a0-272fc23d7b09",
+        "focus": "card-L23",
+        "y": 3056
+      },
+      {
+        "event": "entry",
+        "t": 417.30000000074506,
+        "url": "/listing/?id=L23",
+        "key": "dede01bf-2e6c-43b5-b3a0-272fc23d7b09",
+        "from": true,
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "click",
+        "t": 453.19999999925494,
+        "url": "/listing/?id=L23",
+        "key": "dede01bf-2e6c-43b5-b3a0-272fc23d7b09",
+        "from": true,
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "entry",
+        "t": 455.5999999977648,
+        "url": "/browse/?sort=desc",
+        "key": "f98420b7-8b65-4387-ba42-cf38a376900f",
+        "card": "card-L23",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "entry",
+        "t": 468.8999999985099,
+        "url": "/browse/?sort=desc",
+        "key": "f98420b7-8b65-4387-ba42-cf38a376900f",
+        "card": "card-L23",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "popstate",
+        "t": 472.80000000074506,
+        "url": "/browse/?sort=desc",
+        "key": "f98420b7-8b65-4387-ba42-cf38a376900f",
+        "card": "card-L23",
+        "focus": "",
+        "y": 0
+      }
+    ],
+    "start": {
+      "url": "?sort=desc",
+      "id": "card-L23",
+      "y": 3056,
+      "chips": 0,
+      "count": 35
+    },
+    "end": {
+      "url": "?sort=desc",
+      "id": "card-L23",
+      "y": 3056,
+      "chips": 0,
+      "count": 35
+    },
+    "ok": true
+  },
+  {
+    "mobile": false,
+    "i": 6,
+    "cpu": 1,
+    "warm": true,
+    "events": [
+      {
+        "event": "click",
+        "t": 198.69999999925494,
+        "url": "/browse/?sort=desc",
+        "key": "f98420b7-8b65-4387-ba42-cf38a376900f",
+        "card": "card-L23",
+        "focus": "card-L23",
+        "y": 3056
+      },
+      {
+        "event": "entry",
+        "t": 199.79999999701977,
+        "url": "/browse/?sort=desc",
+        "key": "f98420b7-8b65-4387-ba42-cf38a376900f",
+        "card": "card-L23",
+        "focus": "card-L23",
+        "y": 3056
+      },
+      {
+        "event": "entry",
+        "t": 234.89999999850988,
+        "url": "/listing/?id=L23",
+        "key": "99e9a73a-5d92-4c20-9ae5-5c26bdb9a2c4",
+        "focus": "card-L23",
+        "y": 3056
+      },
+      {
+        "event": "entry",
+        "t": 248.5,
+        "url": "/listing/?id=L23",
+        "key": "99e9a73a-5d92-4c20-9ae5-5c26bdb9a2c4",
+        "from": true,
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "click",
+        "t": 268.0999999977648,
+        "url": "/listing/?id=L23",
+        "key": "99e9a73a-5d92-4c20-9ae5-5c26bdb9a2c4",
+        "from": true,
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "entry",
+        "t": 269.69999999925494,
+        "url": "/browse/?sort=desc",
+        "key": "f98420b7-8b65-4387-ba42-cf38a376900f",
+        "card": "card-L23",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "entry",
+        "t": 281.79999999701977,
+        "url": "/browse/?sort=desc",
+        "key": "f98420b7-8b65-4387-ba42-cf38a376900f",
+        "card": "card-L23",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "popstate",
+        "t": 285.3999999985099,
+        "url": "/browse/?sort=desc",
+        "key": "f98420b7-8b65-4387-ba42-cf38a376900f",
+        "card": "card-L23",
+        "focus": "",
+        "y": 0
+      }
+    ],
+    "start": {
+      "url": "?sort=desc",
+      "id": "card-L23",
+      "y": 3056,
+      "chips": 0,
+      "count": 35
+    },
+    "end": {
+      "url": "?sort=desc",
+      "id": "card-L23",
+      "y": 3056,
+      "chips": 0,
+      "count": 35
+    },
+    "ok": true
+  },
+  {
+    "mobile": false,
+    "i": 7,
+    "cpu": 3,
+    "warm": false,
+    "events": [
+      {
+        "event": "entry",
+        "t": 527.0999999977648,
+        "url": "/browse/?sort=desc",
+        "key": "de137532-8ce6-4334-8d07-0f0852fc02cb",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "click",
+        "t": 1253.800000000745,
+        "url": "/browse/?sort=desc",
+        "key": "de137532-8ce6-4334-8d07-0f0852fc02cb",
+        "focus": "card-L23",
+        "y": 3056
+      },
+      {
+        "event": "entry",
+        "t": 1257.0999999977648,
+        "url": "/browse/?sort=desc",
+        "key": "de137532-8ce6-4334-8d07-0f0852fc02cb",
+        "card": "card-L23",
+        "focus": "card-L23",
+        "y": 3056
+      },
+      {
+        "event": "entry",
+        "t": 1559.199999999255,
+        "url": "/listing/?id=L23",
+        "key": "6b2df26d-4087-44fb-8f65-e07cb63ffac8",
+        "focus": "card-L23",
+        "y": 3056
+      },
+      {
+        "event": "entry",
+        "t": 1695.3999999985099,
+        "url": "/listing/?id=L23",
+        "key": "6b2df26d-4087-44fb-8f65-e07cb63ffac8",
+        "from": true,
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "click",
+        "t": 1766.800000000745,
+        "url": "/listing/?id=L23",
+        "key": "6b2df26d-4087-44fb-8f65-e07cb63ffac8",
+        "from": true,
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "entry",
+        "t": 1773.699999999255,
+        "url": "/browse/?sort=desc",
+        "key": "de137532-8ce6-4334-8d07-0f0852fc02cb",
+        "card": "card-L23",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "popstate",
+        "t": 1774.0999999977648,
+        "url": "/browse/?sort=desc",
+        "key": "de137532-8ce6-4334-8d07-0f0852fc02cb",
+        "card": "card-L23",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "entry",
+        "t": 1841.0999999977648,
+        "url": "/browse/?sort=desc",
+        "key": "de137532-8ce6-4334-8d07-0f0852fc02cb",
+        "card": "card-L23",
+        "focus": "",
+        "y": 0
+      }
+    ],
+    "start": {
+      "url": "?sort=desc",
+      "id": "card-L23",
+      "y": 3056,
+      "chips": 0,
+      "count": 35
+    },
+    "end": {
+      "url": "?sort=desc",
+      "id": "card-L23",
+      "y": 3056,
+      "chips": 0,
+      "count": 35
+    },
+    "ok": true
+  },
+  {
+    "mobile": false,
+    "i": 7,
+    "cpu": 3,
+    "warm": true,
+    "events": [
+      {
+        "event": "click",
+        "t": 978.8999999985099,
+        "url": "/browse/?sort=desc",
+        "key": "de137532-8ce6-4334-8d07-0f0852fc02cb",
+        "card": "card-L23",
+        "focus": "card-L23",
+        "y": 3056
+      },
+      {
+        "event": "entry",
+        "t": 983.5,
+        "url": "/browse/?sort=desc",
+        "key": "de137532-8ce6-4334-8d07-0f0852fc02cb",
+        "card": "card-L23",
+        "focus": "card-L23",
+        "y": 3056
+      },
+      {
+        "event": "entry",
+        "t": 1395.300000000745,
+        "url": "/listing/?id=L23",
+        "key": "bf19c265-6aa3-44d5-86da-98333e45bbd2",
+        "focus": "card-L23",
+        "y": 3056
+      },
+      {
+        "event": "entry",
+        "t": 1465.800000000745,
+        "url": "/listing/?id=L23",
+        "key": "bf19c265-6aa3-44d5-86da-98333e45bbd2",
+        "from": true,
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "click",
+        "t": 1561.800000000745,
+        "url": "/listing/?id=L23",
+        "key": "bf19c265-6aa3-44d5-86da-98333e45bbd2",
+        "from": true,
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "entry",
+        "t": 1571.300000000745,
+        "url": "/browse/?sort=desc",
+        "key": "de137532-8ce6-4334-8d07-0f0852fc02cb",
+        "card": "card-L23",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "entry",
+        "t": 1700.699999999255,
+        "url": "/browse/?sort=desc",
+        "key": "de137532-8ce6-4334-8d07-0f0852fc02cb",
+        "card": "card-L23",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "popstate",
+        "t": 1734.300000000745,
+        "url": "/browse/?sort=desc",
+        "key": "de137532-8ce6-4334-8d07-0f0852fc02cb",
+        "card": "card-L23",
+        "focus": "",
+        "y": 0
+      }
+    ],
+    "start": {
+      "url": "?sort=desc",
+      "id": "card-L23",
+      "y": 3056,
+      "chips": 0,
+      "count": 35
+    },
+    "end": {
+      "url": "?sort=desc",
+      "id": "card-L23",
+      "y": 3056,
+      "chips": 0,
+      "count": 35
+    },
+    "ok": true
+  },
+  {
+    "mobile": false,
+    "i": 8,
+    "cpu": 1,
+    "warm": false,
+    "events": [
+      {
+        "event": "click",
+        "t": 479.19999999925494,
+        "url": "/browse/?sort=desc",
+        "key": "4d224306-b762-4516-9bff-d40a3d9b9440",
+        "focus": "card-L23",
+        "y": 3056
+      },
+      {
+        "event": "entry",
+        "t": 480.80000000074506,
+        "url": "/browse/?sort=desc",
+        "key": "4d224306-b762-4516-9bff-d40a3d9b9440",
+        "card": "card-L23",
+        "focus": "card-L23",
+        "y": 3056
+      },
+      {
+        "event": "entry",
+        "t": 596.1999999992549,
+        "url": "/listing/?id=L23",
+        "key": "8ed399f0-d3f2-457b-87bd-45641f4fb75c",
+        "focus": "card-L23",
+        "y": 3056
+      },
+      {
+        "event": "entry",
+        "t": 631.9000000022352,
+        "url": "/listing/?id=L23",
+        "key": "8ed399f0-d3f2-457b-87bd-45641f4fb75c",
+        "from": true,
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "click",
+        "t": 668,
+        "url": "/listing/?id=L23",
+        "key": "8ed399f0-d3f2-457b-87bd-45641f4fb75c",
+        "from": true,
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "entry",
+        "t": 670.8000000007451,
+        "url": "/browse/?sort=desc",
+        "key": "4d224306-b762-4516-9bff-d40a3d9b9440",
+        "card": "card-L23",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "entry",
+        "t": 687.1000000014901,
+        "url": "/browse/?sort=desc",
+        "key": "4d224306-b762-4516-9bff-d40a3d9b9440",
+        "card": "card-L23",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "popstate",
+        "t": 693.8000000007451,
+        "url": "/browse/?sort=desc",
+        "key": "4d224306-b762-4516-9bff-d40a3d9b9440",
+        "card": "card-L23",
+        "focus": "",
+        "y": 0
+      }
+    ],
+    "start": {
+      "url": "?sort=desc",
+      "id": "card-L23",
+      "y": 3056,
+      "chips": 0,
+      "count": 35
+    },
+    "end": {
+      "url": "?sort=desc",
+      "id": "card-L23",
+      "y": 3056,
+      "chips": 0,
+      "count": 35
+    },
+    "ok": true
+  },
+  {
+    "mobile": false,
+    "i": 8,
+    "cpu": 1,
+    "warm": true,
+    "events": [
+      {
+        "event": "click",
+        "t": 240.59999999776483,
+        "url": "/browse/?sort=desc",
+        "key": "4d224306-b762-4516-9bff-d40a3d9b9440",
+        "card": "card-L23",
+        "focus": "card-L23",
+        "y": 3056
+      },
+      {
+        "event": "entry",
+        "t": 241.59999999776483,
+        "url": "/browse/?sort=desc",
+        "key": "4d224306-b762-4516-9bff-d40a3d9b9440",
+        "card": "card-L23",
+        "focus": "card-L23",
+        "y": 3056
+      },
+      {
+        "event": "entry",
+        "t": 291.30000000074506,
+        "url": "/listing/?id=L23",
+        "key": "8fcdc4d5-c059-4825-8cd0-94ee6cc397e8",
+        "focus": "card-L23",
+        "y": 3056
+      },
+      {
+        "event": "entry",
+        "t": 309.8999999985099,
+        "url": "/listing/?id=L23",
+        "key": "8fcdc4d5-c059-4825-8cd0-94ee6cc397e8",
+        "from": true,
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "click",
+        "t": 341.30000000074506,
+        "url": "/listing/?id=L23",
+        "key": "8fcdc4d5-c059-4825-8cd0-94ee6cc397e8",
+        "from": true,
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "entry",
+        "t": 344.69999999925494,
+        "url": "/browse/?sort=desc",
+        "key": "4d224306-b762-4516-9bff-d40a3d9b9440",
+        "card": "card-L23",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "entry",
+        "t": 364.0999999977648,
+        "url": "/browse/?sort=desc",
+        "key": "4d224306-b762-4516-9bff-d40a3d9b9440",
+        "card": "card-L23",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "popstate",
+        "t": 369.69999999925494,
+        "url": "/browse/?sort=desc",
+        "key": "4d224306-b762-4516-9bff-d40a3d9b9440",
+        "card": "card-L23",
+        "focus": "",
+        "y": 0
+      }
+    ],
+    "start": {
+      "url": "?sort=desc",
+      "id": "card-L23",
+      "y": 3056,
+      "chips": 0,
+      "count": 35
+    },
+    "end": {
+      "url": "?sort=desc",
+      "id": "card-L23",
+      "y": 3056,
+      "chips": 0,
+      "count": 35
+    },
+    "ok": true
+  },
+  {
+    "mobile": false,
+    "i": 9,
+    "cpu": 3,
+    "warm": false,
+    "events": [
+      {
+        "event": "entry",
+        "t": 833.3000000007451,
+        "url": "/browse/?sort=desc",
+        "key": "0530d9ef-54af-4f9b-acc6-c47ec8ce24d8",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "click",
+        "t": 2158.800000000745,
+        "url": "/browse/?sort=desc",
+        "key": "0530d9ef-54af-4f9b-acc6-c47ec8ce24d8",
+        "focus": "card-L23",
+        "y": 3056
+      },
+      {
+        "event": "entry",
+        "t": 2164.699999999255,
+        "url": "/browse/?sort=desc",
+        "key": "0530d9ef-54af-4f9b-acc6-c47ec8ce24d8",
+        "card": "card-L23",
+        "focus": "card-L23",
+        "y": 3056
+      },
+      {
+        "event": "entry",
+        "t": 2643.199999999255,
+        "url": "/listing/?id=L23",
+        "key": "292a28ef-0496-4ac6-abdc-87ee0b30bc4f",
+        "focus": "card-L23",
+        "y": 3056
+      },
+      {
+        "event": "entry",
+        "t": 2832.300000000745,
+        "url": "/listing/?id=L23",
+        "key": "292a28ef-0496-4ac6-abdc-87ee0b30bc4f",
+        "from": true,
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "click",
+        "t": 2936,
+        "url": "/listing/?id=L23",
+        "key": "292a28ef-0496-4ac6-abdc-87ee0b30bc4f",
+        "from": true,
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "entry",
+        "t": 2942.800000000745,
+        "url": "/browse/?sort=desc",
+        "key": "0530d9ef-54af-4f9b-acc6-c47ec8ce24d8",
+        "card": "card-L23",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "popstate",
+        "t": 2943.300000000745,
+        "url": "/browse/?sort=desc",
+        "key": "0530d9ef-54af-4f9b-acc6-c47ec8ce24d8",
+        "card": "card-L23",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "entry",
+        "t": 3019,
+        "url": "/browse/?sort=desc",
+        "key": "0530d9ef-54af-4f9b-acc6-c47ec8ce24d8",
+        "card": "card-L23",
+        "focus": "",
+        "y": 0
+      }
+    ],
+    "start": {
+      "url": "?sort=desc",
+      "id": "card-L23",
+      "y": 3056,
+      "chips": 0,
+      "count": 35
+    },
+    "end": {
+      "url": "?sort=desc",
+      "id": "card-L23",
+      "y": 3056,
+      "chips": 0,
+      "count": 35
+    },
+    "ok": true
+  },
+  {
+    "mobile": false,
+    "i": 9,
+    "cpu": 3,
+    "warm": true,
+    "events": [
+      {
+        "event": "click",
+        "t": 1219.9000000022352,
+        "url": "/browse/?sort=desc",
+        "key": "0530d9ef-54af-4f9b-acc6-c47ec8ce24d8",
+        "card": "card-L23",
+        "focus": "card-L23",
+        "y": 3056
+      },
+      {
+        "event": "entry",
+        "t": 1225.699999999255,
+        "url": "/browse/?sort=desc",
+        "key": "0530d9ef-54af-4f9b-acc6-c47ec8ce24d8",
+        "card": "card-L23",
+        "focus": "card-L23",
+        "y": 3056
+      },
+      {
+        "event": "entry",
+        "t": 1708.199999999255,
+        "url": "/listing/?id=L23",
+        "key": "54542510-1fa8-4eeb-9925-5734cc89a205",
+        "focus": "card-L23",
+        "y": 3056
+      },
+      {
+        "event": "entry",
+        "t": 1777.6000000014901,
+        "url": "/listing/?id=L23",
+        "key": "54542510-1fa8-4eeb-9925-5734cc89a205",
+        "from": true,
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "click",
+        "t": 1874.6000000014901,
+        "url": "/listing/?id=L23",
+        "key": "54542510-1fa8-4eeb-9925-5734cc89a205",
+        "from": true,
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "entry",
+        "t": 1883.1000000014901,
+        "url": "/browse/?sort=desc",
+        "key": "0530d9ef-54af-4f9b-acc6-c47ec8ce24d8",
+        "card": "card-L23",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "entry",
+        "t": 1965.1000000014901,
+        "url": "/browse/?sort=desc",
+        "key": "0530d9ef-54af-4f9b-acc6-c47ec8ce24d8",
+        "card": "card-L23",
+        "focus": "",
+        "y": 0
+      },
+      {
+        "event": "popstate",
+        "t": 1986.800000000745,
+        "url": "/browse/?sort=desc",
+        "key": "0530d9ef-54af-4f9b-acc6-c47ec8ce24d8",
+        "card": "card-L23",
+        "focus": "",
+        "y": 0
+      }
+    ],
+    "start": {
+      "url": "?sort=desc",
+      "id": "card-L23",
+      "y": 3056,
+      "chips": 0,
+      "count": 35
+    },
+    "end": {
+      "url": "?sort=desc",
+      "id": "card-L23",
+      "y": 3056,
+      "chips": 0,
+      "count": 35
+    },
+    "ok": true
+  }
+]

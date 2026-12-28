@@ -1,0 +1,2797 @@
+import { test as base, expect } from "@playwright/test";
+import { createServer } from "node:http";
+import path from "node:path";
+import { readFile } from "node:fs/promises";
+const mime: Record<string, string> = {
+  ".svg": "image/svg+xml",
+  ".html": "text/html; charset=utf-8",
+  ".js": "text/javascript",
+  ".css": "text/css",
+  ".txt": "text/plain",
+  ".woff2": "font/woff2",
+  ".webp": "image/webp",
+  ".png": "image/png",
+  ".ico": "image/x-icon",
+};
+const test = base.extend({
+  baseURL: async ({}, use) => {
+    const root = path.resolve("out") + path.sep;
+    const server = createServer(async (req, res) => {
+      try {
+        const name = decodeURIComponent(
+          new URL(req.url!, "http://localhost").pathname,
+        );
+        const file = path.resolve(
+          root,
+          "." + name + (name.endsWith("/") ? "index.html" : ""),
+        );
+        if (!file.startsWith(root)) throw Error();
+        const bytes = await readFile(file);
+        res.setHeader(
+          "content-type",
+          mime[path.extname(file)] || "application/octet-stream",
+        );
+        res.end(bytes);
+      } catch {
+        console.log("missing", req.url);
+        res.writeHead(404).end();
+      }
+    });
+    // Select a high local port; Windows may otherwise allocate Chrome-blocked
+    // low ports (e.g. 1719 or 6697). Retry only actual address collisions.
+    let addr;
+    for (let attempt = 0; attempt < 20; attempt++) {
+      const port = 30000 + Math.floor(Math.random() * 30000);
+      try {
+        await new Promise<void>((resolve, reject) => {
+          function failed(error: Error) {
+            server.off("listening", bound);
+            reject(error);
+          }
+          function bound() {
+            server.off("error", failed);
+            resolve();
+          }
+          server.once("error", failed);
+          server.once("listening", bound);
+          server.listen(port, "127.0.0.1");
+        });
+        addr = server.address();
+        break;
+      } catch (error) {
+        if ((error as NodeJS.ErrnoException).code !== "EADDRINUSE") throw error;
+      }
+    }
+    if (!addr || typeof addr === "string")
+      throw Error("No free high test port");
+    try {
+      await use("http://127.0.0.1:" + addr.port);
+    } finally {
+      server.close();
+    }
+  },
+});
+
+test("home discovery opens the complete catalog", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
+  await expect(
+    page.locator(".categories a:not([aria-hidden=true])"),
+  ).toHaveCount(9);
+  await page.getByRole("link", { name: "کشف محصولات" }).click();
+  await expect(page.locator("article")).toHaveCount(71);
+});
+test("DEMO-01 and 02 entry, owner check and private saved products", async ({
+  page,
+  context,
+}) => {
+  await page.goto("/listing/?id=L05");
+  await page.getByRole("button", { name: "ذخیره آگهی" }).first().click();
+  await expect(
+    page.getByRole("button", { name: "حذف از ذخیره‌ها" }),
+  ).toBeVisible();
+  await page.getByRole("link", { name: "درخواست سفارش" }).click();
+  await page.getByRole("button", { name: /A01/ }).click();
+  await expect(page.getByLabel("مقدار")).toBeVisible();
+  await page.reload();
+  await page.getByRole("link", { name: "ذخیره‌ها" }).click();
+  await expect(page.locator("article")).toHaveCount(1);
+  const second = await context.newPage();
+  await second.goto("/saved/");
+  await expect(second.getByText("هنوز محصولی ذخیره نکرده‌اید")).toBeVisible();
+  await page.goto("/login/?intent=request&id=L05");
+  await page.getByRole("button", { name: /A02/ }).click();
+  await expect(page.locator("#L05")).toBeVisible();
+  await page.goto("/listing/?id=L21");
+  await expect(
+    page.getByRole("button", { name: "گفت‌وگو با سازنده" }),
+  ).toBeVisible();
+  await page.goto("/saved/");
+  await expect(page.getByText("هنوز محصولی ذخیره نکرده‌اید")).toBeVisible();
+  await page.goto("/account/");
+  await page.getByRole("button", { name: "خروج" }).click();
+  await page.reload();
+  await expect(page.getByRole("link", { name: "انتخاب حساب" })).toBeVisible();
+});
+test("mobile panel, DEMO-03, keyboard and back", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 820 });
+  await page.goto("/browse/?category=art&leaf=art.stationery&gift=1");
+  await expect(page.locator("article")).toHaveCount(3);
+  const open = page.getByRole("button", { name: "فیلترها", exact: true });
+  await open.click();
+  const dialog = page.getByRole("dialog");
+  await dialog.locator('details[data-filter-group="supply"] > summary').click();
+  await dialog.getByLabel("سفارشی", { exact: true }).check();
+  await page.keyboard.press("Escape");
+  await expect(open).toBeFocused();
+  await expect(page.locator("article")).toHaveCount(3);
+  await open.click();
+  await dialog.locator('details[data-filter-group="supply"] > summary').click();
+  await dialog.getByLabel("سفارشی", { exact: true }).check();
+  await dialog.getByText("نمایش نتایج").click();
+  await expect(page.locator("article")).toHaveCount(2);
+  await open.click();
+  await dialog.getByLabel("قابل شخصی‌سازی").check();
+  await dialog.getByText("نمایش نتایج").click();
+  await expect(page.locator("article")).toHaveCount(1);
+  await expect
+    .poll(() => new URL(page.url()).searchParams.get("personal"))
+    .toBe("1");
+  await page.locator("#card-L21").click();
+  await expect(
+    page.getByRole("heading", { name: "دفتر نام‌دار" }),
+  ).toBeVisible();
+  await page.goBack();
+  await expect
+    .poll(() => new URL(page.url()).searchParams.get("personal"))
+    .toBe("1");
+  await expect(page.locator("#card-L21")).toBeFocused();
+  await expect(page.locator("article")).toHaveCount(1);
+});
+test("restore scroll and focus after returning from detail", async ({
+  page,
+}) => {
+  await page.goto("/browse/?sort=desc");
+  const card = page.locator("article > a:first-child").nth(22);
+  await card.scrollIntoViewIfNeeded();
+  await card.focus();
+  const y = await page.evaluate(() => scrollY);
+  await page.keyboard.press("Enter");
+  await expect(page.locator(".detail")).toBeVisible();
+  await page.getByRole("button", { name: /بازگشت/ }).click();
+  await expect(card).toBeFocused();
+  await expect.poll(() => page.evaluate(() => scrollY)).toBe(y);
+});
+test("blocked startup requires explicit temporary mode", async ({ page }) => {
+  await page.addInitScript(() =>
+    Object.defineProperty(window, "indexedDB", {
+      get() {
+        throw Error("blocked");
+      },
+    }),
+  );
+  await page.goto("/");
+  await page.getByText("ادامه در حالت موقت").click();
+  await expect(page.getByText(/حالت موقت ·/)).toBeVisible();
+  await page.locator(".save").first().click();
+  await page.getByRole("link", { name: "ذخیره‌ها" }).click();
+  await expect(page.locator("article")).toHaveCount(1);
+  await page.reload();
+  await expect(page.getByText("ادامه در حالت موقت")).toBeVisible();
+});
+test("unknown, unavailable, invalid intent, A03", async ({ page }) => {
+  await page.goto("/listing/?id=bad");
+  await expect(page.getByText("آگهی پیدا نشد")).toBeVisible();
+  await page.goto("/maker/?id=M09");
+  await page.locator("#card-L36").click();
+  await expect(page.getByText(/متوقف شده/)).toBeVisible();
+  await expect(page.getByText("درخواست سفارش")).toHaveCount(0);
+  await page.goto("/login/?intent=https://example.com");
+  await expect(page.getByText(/مقصد معتبر نیست/)).toBeVisible();
+  await page.goto("/login/");
+  await page.getByRole("button", { name: /A03/ }).click();
+  await expect(page.getByText("هنوز آگهی ندارید")).toBeVisible();
+});
+for (const width of [320, 390, 768, 1024, 1440]) {
+  test("public and account widths " + width, async ({ page }, info) => {
+    const errors: string[] = [];
+    page.on("pageerror", (e) => errors.push(e.message));
+    page.on("console", (m) => {
+      if (m.type() === "error") errors.push(m.text());
+    });
+    await page.setViewportSize({ width, height: 900 });
+    for (const route of [
+      "/",
+      "/browse/",
+      "/listing/?id=L05",
+      "/maker/?id=M01",
+      "/login/",
+      "/saved/",
+      "/account/",
+    ]) {
+      await page.goto(route);
+      await expect(page.locator("h1")).toBeVisible();
+      await page.evaluate(() => document.fonts.ready.then(() => true));
+      if (route === "/")
+        await page.screenshot({ path: info.outputPath("home.png") });
+      for (const size of ["100%", "200%"]) {
+        await page.evaluate(
+          (s) => (document.documentElement.style.fontSize = s),
+          size,
+        );
+        expect
+          .soft(
+            await page.evaluate(() => document.documentElement.scrollWidth),
+            route + size,
+          )
+          .toBeLessThanOrEqual(width);
+      }
+    }
+    expect(errors).toEqual([]);
+  });
+}
+test("same-account tabs refresh, different sessions stay independent", async ({
+  page,
+  context,
+}) => {
+  const other = await context.newPage();
+  for (const tab of [page, other]) {
+    await tab.goto("/login/");
+    await tab.getByRole("button", { name: /A01/ }).click();
+    await expect(tab.getByRole("button", { name: "خروج" })).toBeVisible();
+  }
+  await other.goto("/saved/");
+  await expect(other.getByText("هنوز محصولی ذخیره نکرده‌اید")).toBeVisible();
+  await page.goto("/listing/?id=L21");
+  await page.locator(".detail .save").click();
+  await expect(other.locator("#card-L21")).toBeVisible();
+  await page.goto("/login/");
+  await page.getByRole("button", { name: /A03/ }).click();
+  await expect(page.getByText("هنوز آگهی ندارید")).toBeVisible();
+  await other.reload();
+  await expect(other.locator("#card-L21")).toBeVisible();
+  await page.goto("/saved/");
+  await expect(page.getByText("هنوز محصولی ذخیره نکرده‌اید")).toBeVisible();
+});
+test("invalid range, compatible filters, clear and no results", async ({
+  page,
+}) => {
+  await page.goto("/browse/?category=textile&size=EU+38&city=اصفهان&sort=asc");
+  await expect(page.locator("#card-L11")).toBeVisible();
+  const sidebar = page.locator(".sidebar");
+  await sidebar.locator('details[data-filter-group="price"] > summary').click();
+  await sidebar.getByLabel("حداقل مبلغ").fill("۵۰۰");
+  await sidebar.getByLabel("حداکثر مبلغ").fill("۱۰۰");
+  await sidebar.getByText("نمایش نتایج").click();
+  await expect(sidebar.getByRole("alert").first()).toBeFocused();
+  await expect(page.locator("#card-L11")).toBeVisible();
+  await sidebar.getByLabel("حداکثر مبلغ").fill("");
+  await sidebar.getByRole("button", { name: /انتخاب دسته/ }).click();
+  await sidebar.getByRole("option", { name: "گل، گیاه و تراریوم" }).click();
+  await sidebar.getByText("نمایش نتایج").click();
+  await expect(
+    page.getByText("برای این جست‌وجو محصولی پیدا نشد"),
+  ).toBeVisible();
+  expect(page.url()).not.toContain("size=");
+  expect(page.url()).toContain("city=");
+  await page.getByText("پاک‌کردن فیلترها").click();
+  await expect(page.locator("article")).toHaveCount(71);
+  await expect(page).toHaveURL(/sort=asc$/);
+});
+test("keyboard gallery, login cancel and forced colors", async ({ page }) => {
+  await page.emulateMedia({ forcedColors: "active", reducedMotion: "reduce" });
+  await page.goto("/listing/?id=L21");
+  const zoom = page.getByRole("button", { name: "بزرگ‌نمایی عکس" });
+  await zoom.focus();
+  await page.keyboard.press("Enter");
+  await expect(page.getByRole("dialog")).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(zoom).toBeFocused();
+  const intent = page.getByRole("link", { name: "گفت‌وگو با سازنده" });
+  await intent.click();
+  await page.getByRole("button", { name: "بازگشت" }).click();
+  await expect(intent).toBeFocused();
+});
+test("failed login merge keeps both collections and retries in the same flow", async ({
+  page,
+}) => {
+  await page.goto("/listing/?id=L05");
+  await page.locator(".detail .save").click();
+  await expect(page.locator(".detail .save")).toHaveAttribute(
+    "aria-pressed",
+    "true",
+  );
+  await page.getByRole("link", { name: "درخواست سفارش" }).click();
+  await page.evaluate(() => {
+    const put = IDBObjectStore.prototype.put;
+    let calls = 0;
+    IDBObjectStore.prototype.put = function (...args) {
+      if (++calls === 2) {
+        IDBObjectStore.prototype.put = put;
+        throw new DOMException("quota", "QuotaExceededError");
+      }
+      return put.apply(this, args);
+    };
+  });
+  await page.getByRole("button", { name: /A01/ }).click();
+  await expect(page.getByText(/اقدام ناتمام/)).toBeVisible();
+  await page.reload();
+  await page.getByRole("button", { name: "تلاش دوباره" }).click();
+  await expect(page).toHaveURL(/request\/\?listing=L05$/);
+  await page.goto("/listing/?id=L05");
+  await expect(page.locator(".detail .save")).toHaveAttribute(
+    "aria-pressed",
+    "true",
+  );
+  await expect(
+    page.getByRole("button", { name: "درخواست سفارش" }),
+  ).toBeVisible();
+});
+test("deleted record is not reseeded or disclosed and can be unsaved", async ({
+  page,
+}) => {
+  await page.goto("/listing/?id=L05");
+  await page.locator(".detail .save").click();
+  await expect(page.locator(".detail .save")).toHaveAttribute(
+    "aria-pressed",
+    "true",
+  );
+  // Inject the future deletion state without implementing publishing or deletion.
+  await page.evaluate(
+    () =>
+      new Promise<void>((resolve, reject) => {
+        const request = indexedDB.open("marketplace");
+        request.onsuccess = () => {
+          const db = request.result,
+            tx = db.transaction("market", "readwrite"),
+            store = tx.objectStore("market"),
+            read = store.get(1);
+          read.onsuccess = () => {
+            const d = read.result;
+            d.listings = d.listings.filter(
+              (l: { id: string }) => l.id !== "L05",
+            );
+            d.deleted.push({
+              id: "L05",
+              makerId: "M02",
+              version: 2,
+              status: "deleted",
+              deletedAt: new Date().toISOString(),
+            });
+            store.put(d, 1);
+          };
+          tx.oncomplete = () => {
+            db.close();
+            resolve();
+          };
+          tx.onabort = () => reject(tx.error);
+        };
+      }),
+  );
+  await page.reload();
+  await expect(page.getByText("آگهی حذف شده است")).toBeVisible();
+  await expect(page.getByText("شیرینی گردویی")).toHaveCount(0);
+  await page.goto("/saved/");
+  await page.getByRole("button", { name: "حذف از ذخیره‌ها" }).click();
+  await expect(page.getByText("هنوز محصولی ذخیره نکرده‌اید")).toBeVisible();
+});
+test("guest publish, restore step, cover, preview, first publication and edit", async ({
+  page,
+}) => {
+  await page.goto("/login/?intent=publish");
+  await page.getByRole("button", { name: /A03/ }).click();
+  await expect(page).toHaveURL(/publish\/$/);
+  await chooseListingLeaf(page, "textile.bag");
+  await page
+    .locator("#photos")
+    .setInputFiles(["public/photos/0-sm.webp", "public/photos/1-sm.webp"]);
+  await page.getByRole("button", { name: "کاور کردن عکس ۲" }).press("Enter");
+  await page.getByRole("button", { name: "ادامه", exact: true }).click();
+  await page.locator("#title").fill("کیف دست‌دوز");
+  await expect(
+    page.getByText("پیش‌نویس ذخیره شد", { exact: true }),
+  ).toBeVisible();
+  await page.reload();
+  await expect(page.locator("#title")).toHaveValue("کیف دست‌دوز");
+  for (const [id, value] of Object.entries({
+    description: "دسته چرمی",
+    material: "کتان",
+    amount: "۱۲۰۰۰",
+  }))
+    await page.locator("#" + id).fill(value);
+  await chooseListingCity(page, "قم");
+  await page.locator("#post").check();
+  await page.getByRole("button", { name: "ادامه", exact: true }).click();
+  await page.locator("#name").fill("کارگاه من");
+  await page.locator("#makerCity").fill("رشت");
+  await expect(page.locator("article img")).toHaveJSProperty("complete", true);
+  await page.getByRole("button", { name: "انتشار آگهی", exact: true }).click();
+  await page.getByRole("link", { name: "مشاهده آگهی" }).click();
+  await expect(page.locator("h1")).toHaveText("کیف دست‌دوز");
+  await expect(page.locator(".zoom img")).toHaveAttribute("src", /^blob:/);
+  await page.getByRole("button", { name: "مدیریت آگهی" }).click();
+  await page.getByRole("link", { name: "ویرایش", exact: true }).click();
+  await expect(page).toHaveURL(/edit\/?\?id=/);
+  await page.getByRole("button", { name: "ادامه", exact: true }).click();
+  await expect(page.locator("#title")).toHaveValue("کیف دست‌دوز");
+});
+test("profile link and private edit login, management, pause and delete", async ({
+  page,
+}) => {
+  const missing: string[] = [];
+  page.on("response", (r) => {
+    if (r.status() === 404) missing.push(r.url());
+  });
+  await page.goto("/edit/?id=L05");
+  await page.getByRole("link", { name: "انتخاب حساب" }).click();
+  await page.getByRole("button", { name: /A01/ }).click();
+  await expect(page.getByText(/در دسترس شما نیست/)).toBeVisible();
+  await page.goto("/login/");
+  await page.getByRole("button", { name: /A02/ }).click();
+  await page.getByRole("link", { name: "ویرایش پروفایل" }).click();
+  await page.locator("#name").fill("نام تازه");
+  await page.locator("#makerCity").fill("ساری");
+  await page.getByRole("button", { name: "ذخیره تغییرات" }).click();
+  await expect(page.getByText("تغییرات ثبت شد")).toBeVisible();
+  await page.reload();
+  await expect(page.locator("#name")).toHaveValue("نام تازه");
+  await page.goto("/mine/");
+  const entry = page.locator("#L05");
+  await entry.getByText("توقف عرضه").click();
+  await expect(entry.getByText("فعال‌سازی مجدد")).toBeVisible();
+  await entry.getByRole("link", { name: "ویرایش" }).click();
+  await page.getByRole("button", { name: "ادامه", exact: true }).click();
+  await page.locator("#title").fill("نام آگهی جدید");
+  await page.getByRole("button", { name: "ادامه", exact: true }).click();
+  await page.getByRole("button", { name: "اعمال ویرایش" }).click();
+  await expect(page).toHaveURL(/listing\/\?id=L05$/);
+  await expect(page.locator("h1")).toHaveText("نام آگهی جدید");
+  await expect(
+    page.locator(".detail").getByText("ناموجود", { exact: true }),
+  ).toBeVisible();
+  await page.goto("/mine/");
+  page.once("dialog", (d) => d.dismiss());
+  await entry.getByText("حذف آگهی").click();
+  await expect(entry).toBeVisible();
+  page.once("dialog", (d) => d.accept());
+  await entry.getByText("حذف آگهی").click();
+  await expect(entry).toHaveCount(0);
+  await page.goto("/listing/?id=L05");
+  await expect(page.locator("h1")).toHaveText("آگهی حذف شده است");
+  expect(missing).toEqual([]);
+});
+test("two edit tabs keep the second input and stop stale saves", async ({
+  page,
+  context,
+}) => {
+  const other = await context.newPage();
+  for (const p of [page, other]) {
+    await p.goto("/login/?intent=edit&id=L05");
+    await p.getByRole("button", { name: /A02/ }).click();
+    await expect(p).toHaveURL(/edit\/\?id=L05$/);
+    if (p === page)
+      await p.getByRole("button", { name: "ادامه", exact: true }).click();
+    await expect(p.locator("#title")).toHaveValue("شیرینی گردویی");
+    await expect(
+      p.getByText("پیش‌نویس ذخیره شد", { exact: true }),
+    ).toBeVisible();
+  }
+  await page.locator("#title").fill("نسخه اول");
+  await other.locator("#title").fill("نسخه دوم");
+  await expect(other.getByText(/ذخیره متوقف شد/)).toBeVisible();
+  await expect(other.locator("#title")).toHaveValue("نسخه دوم");
+  await page.reload();
+  await expect(page.locator("#title")).toHaveValue("نسخه اول");
+});
+test("image errors keep valid files, keyboard cover removal, six cap and category confirmation", async ({
+  page,
+}) => {
+  await page.goto("/login/?intent=publish");
+  await page.getByRole("button", { name: /A03/ }).click();
+  await chooseListingLeaf(page, "textile.clothing");
+  const good = await readFile("public/photos/1-sm.webp");
+  await page.locator("#photos").setInputFiles([
+    { name: "bad.png", mimeType: "image/png", buffer: Buffer.from("bad") },
+    { name: "ok.webp", mimeType: "image/webp", buffer: good },
+  ]);
+  await expect(page.getByText(/bad.png/)).toBeVisible();
+  await page
+    .locator("#photos")
+    .setInputFiles(
+      Array.from({ length: 6 }, (_, i) => "public/photos/" + i + "-sm.webp"),
+    );
+  await expect(page.getByText(/حداکثر ۶ عکس/)).toBeVisible();
+  await expect(page.locator(".photoGrid img")).toHaveCount(6);
+  await page.getByRole("button", { name: "کاور کردن عکس ۳" }).press("Enter");
+  await page
+    .getByRole("button", { name: "حذف عکس ۱", exact: true })
+    .press("Enter");
+  await expect(page.locator(".photoGrid img")).toHaveCount(5);
+  await page.getByRole("button", { name: "ادامه", exact: true }).click();
+  await page.locator("#size").fill("EU 38");
+  await page.locator("#material").fill("کتان");
+  await page.getByRole("button", { name: "قبلی" }).click();
+  page.once("dialog", (d) => d.dismiss());
+  await chooseListingLeaf(page, "textile.bag");
+  await expect(page.locator("#leaf")).toHaveAttribute("data-value", "textile.clothing");
+  page.once("dialog", (d) => d.accept());
+  await chooseListingLeaf(page, "textile.bag");
+  await page.getByRole("button", { name: "ادامه", exact: true }).click();
+  await expect(page.locator("#size")).toHaveCount(0);
+  await expect(page.locator("#material")).toHaveValue("کتان");
+});
+test("unknown edit result locks resubmit, recovers unseen receipt after refresh", async ({
+  page,
+}) => {
+  await page.goto("/login/?intent=edit&id=L05");
+  await page.getByRole("button", { name: /A02/ }).click();
+  for (let i = 0; i < 2; i++)
+    await page.getByRole("button", { name: "ادامه", exact: true }).click();
+  await expect(
+    page.getByText("پیش‌نویس ذخیره شد", { exact: true }),
+  ).toBeVisible();
+  await page.evaluate(() => {
+    const put = IDBObjectStore.prototype.put;
+    IDBObjectStore.prototype.put = function (...args) {
+      const result = put.apply(this, args);
+      if (this.name === "market") {
+        IDBObjectStore.prototype.put = put;
+        const tx = IDBDatabase.prototype.transaction;
+        IDBDatabase.prototype.transaction = function (...args) {
+          if (args[1] === "readonly") throw new DOMException("read failure");
+          return tx.apply(this, args);
+        };
+      }
+      return result;
+    };
+  });
+  await page.getByRole("button", { name: "اعمال ویرایش" }).click();
+  await expect(page.getByText(/نتیجه هنوز مشخص نیست/)).toBeVisible();
+  await expect(
+    page.getByRole("button", { name: "اعمال ویرایش" }),
+  ).toBeDisabled();
+  await page.reload();
+  await expect(page.getByRole("link", { name: "مشاهده آگهی" })).toHaveAttribute(
+    "href",
+    "/listing/?id=L05",
+  );
+});
+test("phase three routes fit five widths", async ({ page }, info) => {
+  await page.goto("/login/");
+  await page.getByRole("button", { name: /A02/ }).click();
+  await expect(page.getByRole("button", { name: "خروج" })).toBeVisible();
+  for (const route of [
+    "/mine/",
+    "/account/profile/",
+    "/publish/",
+    "/edit/?id=L05",
+  ]) {
+    await page.goto(route);
+    await expect(page.locator(".work h1")).toBeVisible();
+    if (route.startsWith("/edit"))
+      await page.getByRole("button", { name: "ادامه", exact: true }).click();
+    for (const width of [320, 390, 768, 1024, 1440]) {
+      await page.setViewportSize({ width, height: 850 });
+      for (const size of ["100%", "200%"]) {
+        await page.evaluate(
+          (s) => (document.documentElement.style.fontSize = s),
+          size,
+        );
+        expect
+          .soft(
+            await page.evaluate(() => document.documentElement.scrollWidth),
+            route + width + size,
+          )
+          .toBeLessThanOrEqual(width);
+        if (width === 390 && size === "100%")
+          await page.screenshot({
+            path: info.outputPath(route.split("/")[1] + ".png"),
+          });
+      }
+    }
+  }
+});
+test("consumed draft stays readable in other tab without resurrection", async ({
+  page,
+  context,
+}) => {
+  const other = await context.newPage();
+  for (const tab of [page, other]) {
+    await tab.goto("/login/?intent=edit&id=L05");
+    await tab.getByRole("button", { name: /A02/ }).click();
+    if (tab === page)
+      await tab.getByRole("button", { name: "ادامه", exact: true }).click();
+    await expect(tab.locator("#title")).toHaveValue("شیرینی گردویی");
+    await expect(
+      tab.getByText("پیش‌نویس ذخیره شد", { exact: true }),
+    ).toBeVisible();
+  }
+  await page.getByRole("button", { name: "ادامه", exact: true }).click();
+  await page.getByRole("button", { name: "اعمال ویرایش" }).click();
+  await expect(page).toHaveURL(/listing\/\?id=L05$/);
+  await expect(other.locator("#title")).toHaveValue("شیرینی گردویی");
+  await expect(other.getByText(/پیش‌نویس دیگر وجود ندارد/)).toBeVisible();
+  await page.goto("/mine/");
+  await expect(page.getByRole("link", { name: "ادامه پیش‌نویس" })).toHaveCount(
+    0,
+  );
+});
+test("failed intent and failed publication keep the same edit, retry once after reload", async ({
+  page,
+}) => {
+  await page.goto("/login/?intent=edit&id=L05");
+  await page.getByRole("button", { name: /A02/ }).click();
+  await page.getByRole("button", { name: "ادامه", exact: true }).click();
+  await page.locator("#title").fill("ویرایش پس از خطا");
+  await page.getByRole("button", { name: "ادامه", exact: true }).click();
+  await expect(
+    page.getByText("پیش‌نویس ذخیره شد", { exact: true }),
+  ).toBeVisible();
+  for (const store of ["operations", "market"]) {
+    await page.evaluate((name) => {
+      const put = IDBObjectStore.prototype.put;
+      IDBObjectStore.prototype.put = function (...args) {
+        if (this.name === name) {
+          IDBObjectStore.prototype.put = put;
+          throw new DOMException("quota", "QuotaExceededError");
+        }
+        return put.apply(this, args);
+      };
+    }, store);
+    await page.getByRole("button", { name: "اعمال ویرایش" }).click();
+    await expect(page.getByText(/عکس‌ها را کم‌حجم‌تر/)).toBeVisible();
+    await expect(page.locator("article h3")).toHaveText("ویرایش پس از خطا");
+    await expect(page.getByText(/اقدام ناتمام/)).toHaveCount(
+      store === "operations" ? 0 : 1,
+    );
+  }
+  await page.reload();
+  await expect(
+    page.getByRole("button", { name: "اعمال ویرایش" }),
+  ).toBeDisabled();
+  await page.getByRole("button", { name: "تلاش دوباره" }).click();
+  await page.getByRole("link", { name: "مشاهده آگهی" }).click();
+  await expect(page.locator("h1")).toHaveText("ویرایش پس از خطا");
+});
+test("browser decodes 16MP at 5 MiB, rejects larger inputs individually and persists the converted cover", async ({
+  page,
+}) => {
+  await page.goto("/login/?intent=publish");
+  await page.getByRole("button", { name: /A03/ }).click();
+  await page.locator("#photos").evaluate(async (el) => {
+    const canvas = document.createElement("canvas");
+    const transfer = new DataTransfer();
+    for (const [name, width, bytes] of [
+      ["limit.png", 4000, 5242880],
+      ["over.png", 4000, 5242881],
+      ["pixels.png", 4001, 0],
+      ["small.jpg", 80, 0],
+    ] as const) {
+      canvas.width = width;
+      canvas.height = width === 80 ? 60 : 4000;
+      const type = name.endsWith("jpg") ? "image/jpeg" : "image/png";
+      const blob = await new Promise<Blob>((resolve) =>
+        canvas.toBlob((b) => resolve(b!), type),
+      );
+      transfer.items.add(
+        new File([blob, new Uint8Array(Math.max(0, bytes - blob.size))], name, {
+          type,
+        }),
+      );
+    }
+    canvas.width = canvas.height = 0;
+    const input = el as HTMLInputElement;
+    input.files = transfer.files;
+    input.dispatchEvent(new Event("change", { bubbles: true }));
+  });
+  await expect(page.getByText(/over.png.*حجم/)).toBeVisible();
+  await expect(page.getByText(/pixels.png.*پیکسل/)).toBeVisible();
+  await expect(
+    page.getByText("پیش‌نویس ذخیره شد", { exact: true }),
+  ).toBeVisible();
+  await page.reload();
+  const images = page.locator(".photoGrid img");
+  await expect(images).toHaveCount(2);
+  await expect(images.first()).toHaveJSProperty("naturalWidth", 1600);
+  await expect(images.last()).toHaveJSProperty("naturalWidth", 80);
+  await page.getByRole("button", { name: "کاور کردن عکس ۲" }).press("Enter");
+  await expect(
+    page.getByText("پیش‌نویس ذخیره شد", { exact: true }),
+  ).toBeVisible();
+  await page.reload();
+  await expect(images.first()).toHaveJSProperty("naturalWidth", 80);
+});
+test("account switch hides draft and login restores only its authorized owner", async ({
+  page,
+}) => {
+  await page.goto("/login/?intent=publish");
+  await page.getByRole("button", { name: /A03/ }).click();
+  await chooseListingLeaf(page, "toy.knit");
+  await expect(
+    page.getByText("پیش‌نویس ذخیره شد", { exact: true }),
+  ).toBeVisible();
+  const url = page.url();
+  await page.goto("/login/");
+  await page.getByRole("button", { name: /A02/ }).click();
+  await expect(page.getByRole("button", { name: "خروج" })).toBeVisible();
+  await page.goto(url);
+  await expect(page.getByText(/در دسترس شما نیست/)).toBeVisible();
+  await expect(page.locator("#leaf")).toHaveCount(0);
+  await page.goto("/account/");
+  await page.getByRole("button", { name: "خروج" }).click();
+  await expect(page.getByRole("link", { name: "انتخاب حساب" })).toBeVisible();
+  await page.goto(url);
+  await page.getByRole("link", { name: "انتخاب حساب" }).click();
+  await page.getByRole("button", { name: /A03/ }).click();
+  await expect(page).toHaveURL(url);
+  await expect(page.locator("#leaf")).toHaveAttribute("data-value", "toy.knit");
+});
+
+test("DEMO-01 request, coordination, acceptance, outsider and responsive history", async ({
+  page,
+}, info) => {
+  const errors: string[] = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/listing/?id=L05");
+  await page.getByRole("link", { name: "درخواست سفارش" }).click();
+  await page.getByRole("button", { name: /A01/ }).click();
+  await page.getByLabel("مقدار").fill("۲");
+  await page.screenshot({
+    path: info.outputPath("request.png"),
+    fullPage: true,
+  });
+  await page.getByRole("button", { name: "مرور درخواست" }).click();
+  await expect(page.getByText(/۵۶۰٬۰۰۰/)).toBeVisible();
+  await page.getByRole("button", { name: "ثبت درخواست سفارش" }).click();
+  await expect(page.getByText("در انتظار بررسی")).toBeVisible();
+  const url = page.url();
+  await page.getByLabel("متن پیام").fill("پیش‌نویس خصوصی");
+  await page.getByText("تغییر حساب").click();
+  await page.getByRole("button", { name: /A02/ }).click();
+  await expect(page.getByLabel("متن پیام")).toHaveValue("");
+  const ask = page.getByRole("button", { name: "هماهنگی بیشتر" });
+  await ask.click();
+  await expect(
+    page.getByLabel("پیام مرتبط با درخواست", { exact: true }),
+  ).toBeFocused();
+  await page.keyboard.press("Escape");
+  await expect(ask).toBeFocused();
+  await ask.click();
+  await page
+    .getByLabel("پیام مرتبط با درخواست", { exact: true })
+    .fill("فردا مناسب است؟");
+  await page.getByRole("dialog").getByText("ارسال").click();
+  await expect(
+    page.getByText("در حال هماهنگی", { exact: true }).first(),
+  ).toBeVisible();
+  await page.getByRole("button", { name: "پذیرش درخواست" }).click();
+  await page.getByRole("dialog").getByText("تأیید").click();
+  await expect(page.getByText("پذیرفته‌شده", { exact: true })).toBeVisible();
+  await page.reload();
+  await expect(
+    page.getByText("فردا مناسب است؟", { exact: true }),
+  ).toBeVisible();
+  for (const width of [320, 390, 768, 1024, 1440]) {
+    await page.setViewportSize({ width, height: 850 });
+    expect(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= innerWidth,
+      ),
+    ).toBe(true);
+    if (width === 390 || width === 1440)
+      await page.screenshot({
+        path: info.outputPath("chat-" + width + ".png"),
+        fullPage: true,
+      });
+  }
+  await page.getByText("تغییر حساب").click();
+  await page.getByRole("button", { name: /A03/ }).click();
+  await expect(page.getByText("هنوز گفت‌وگویی ندارید.")).toBeVisible();
+  await page.goto(url);
+  await expect(page.getByText("هنوز گفت‌وگویی ندارید.")).toBeVisible();
+  await expect(page.getByText(/گردویی|فردا مناسب/)).toHaveCount(0);
+  expect(errors).toEqual([]);
+});
+
+test("DEMO-02 gift and custom discovery, editable message, request, inbox and reply", async ({
+  page,
+}) => {
+  await page.goto(
+    "/browse/?category=art&leaf=art.stationery&gift=1&supply=custom",
+  );
+  await expect(page.locator("article")).toHaveCount(2);
+  await page.locator("#card-L21").click();
+  await page.getByRole("link", { name: "گفت‌وگو با سازنده" }).click();
+  await page.getByRole("button", { name: /A02/ }).click();
+  await page.getByText("زمان تحویل چقدره؟").click();
+  await page.getByLabel("متن پیام").fill("جلد آبی دارید؟");
+  await page.getByRole("button", { name: "ارسال", exact: true }).click();
+  await expect(page.locator(".bubble")).toHaveCount(1);
+  await page.getByRole("link", { name: "درخواست سفارش" }).click();
+  await page.getByLabel("مقدار").fill("۲");
+  await page.getByLabel(/شخصی‌سازی/).fill("نام روی جلد نسترن");
+  await page.getByLabel(/تاریخ مطلوب/).fill("۱۴۰۰/۰۱/۰۱");
+  await expect(page.getByText(/تاریخ معتبر/)).toBeVisible();
+  await page.getByLabel(/تاریخ مطلوب/).fill("۱۴۱۰/۰۲/۰۳");
+  await page.reload();
+  await expect(page.getByLabel("مقدار")).toHaveValue("۲");
+  await page.getByText("مرور درخواست").click();
+  await expect(page.getByText(/حداقل برآورد.*۲۴۰٬۰۰۰/)).toBeVisible();
+  await page.getByText("ثبت درخواست سفارش").click();
+  await expect(page.locator(".bubble")).toHaveCount(2);
+  await page.goto("/requests/?view=sent");
+  await page.locator(".threadRow").click();
+  await expect(page.locator(".order")).toBeFocused();
+  await page.goto("/login/?intent=inbox");
+  await page.getByRole("button", { name: /A01/ }).click();
+  await expect(page.locator(".threadRow")).toHaveCount(1);
+  await expect(page.locator(".threadRow")).toContainText("۲ خوانده‌نشده");
+  await page.locator(".threadRow").click();
+  await expect(page.getByText("۱۴۱۰/۰۲/۰۳")).toBeVisible();
+  await expect(page.locator(".desktop .counter")).toHaveCount(0);
+  await page.getByLabel("متن پیام").fill("بله، آبی داریم.");
+  await page.getByRole("button", { name: "ارسال", exact: true }).click();
+  await expect(page.locator(".bubble")).toHaveCount(3);
+  await page.getByText("تغییر حساب").click();
+  await page.getByRole("button", { name: /A02/ }).click();
+  await expect(
+    page.locator(".timeline").getByText("بله، آبی داریم."),
+  ).toBeVisible();
+  await expect(page.getByText("در انتظار بررسی")).toBeVisible();
+});
+
+test("DEMO-04 ceramic vase first publication persists 73 listings and 19 makers", async ({
+  page,
+}) => {
+  await page.goto("/login/?intent=publish");
+  await page.getByRole("button", { name: /A03/ }).click();
+  await chooseListingLeaf(page, "decor.ceramic");
+  await page.locator("#photos").setInputFiles("public/photos/4-sm.webp");
+  const next = page.getByRole("button", { name: "ادامه", exact: true });
+  await next.click();
+  for (const [id, value] of Object.entries({
+    title: "گلدان سفالی",
+    description: "گلدان کوچک لعاب‌دار",
+    material: "سفال",
+    height: "۱۵",
+    width: "۱۰",
+    amount: "۸۰۰۰۰",
+  }))
+    await page.locator("#" + id).fill(value);
+  await chooseListingCity(page, "قم");
+  await page.locator("#post").check();
+  await next.click();
+  await page.locator("#name").fill("خانه سفال");
+  await page.locator("#makerCity").fill("قم");
+  await page.getByRole("button", { name: "انتشار آگهی", exact: true }).click();
+  await page.getByRole("link", { name: "مشاهده آگهی" }).click();
+  await expect(page.locator("h1")).toHaveText("گلدان سفالی");
+  await page.reload();
+  await expect(page.locator(".detail")).toContainText("خانه سفال");
+  expect(
+    await page.evaluate(
+      () =>
+        new Promise((resolve) => {
+          const req = indexedDB.open("marketplace");
+          req.onsuccess = () => {
+            const db = req.result,
+              r = db.transaction("market").objectStore("market").get(1);
+            r.onsuccess = () => {
+              resolve([r.result.listings.length, r.result.makers.length]);
+              db.close();
+            };
+          };
+        }),
+    ),
+  ).toEqual([73, 19]);
+});
+test("two tabs: stale cancellation, paused listing, rejection, deletion and private history", async ({
+  page,
+  context,
+}) => {
+  await page.goto("/login/?intent=request&id=L05");
+  await page.getByRole("button", { name: /A01/ }).click();
+  await page.getByLabel("مقدار").fill("2");
+  await page.getByText("مرور درخواست").click();
+  await page.getByText("ثبت درخواست سفارش").click();
+  await page.getByRole("button", { name: "لغو درخواست" }).click();
+  const seller = await context.newPage();
+  await seller.goto("/login/?intent=mine");
+  await seller.getByRole("button", { name: /A02/ }).click();
+  const row = seller.locator("#L05");
+  await expect(row.getByText("حذف آگهی")).toHaveCount(0);
+  await row.getByText("توقف عرضه").click();
+  await expect(row.getByText("فعال‌سازی مجدد")).toBeVisible();
+  await row.getByText("بررسی درخواست‌های باز").click();
+  await seller.locator(".threadRow").click();
+  await seller.getByText("هماهنگی بیشتر").click();
+  await seller
+    .getByLabel("پیام مرتبط با درخواست", { exact: true })
+    .fill("زمان دیگری؟");
+  await seller.getByRole("dialog").getByText("ارسال").click();
+  await expect(page.getByRole("dialog")).toContainText("وضعیت تغییر کرده");
+  await page.keyboard.press("Escape");
+  await expect(
+    page.locator(".timeline").getByText("زمان دیگری؟"),
+  ).toBeVisible();
+  await seller.getByText("رد درخواست", { exact: true }).click();
+  await seller.getByLabel("توضیح رد").fill("پایان عرضه");
+  await seller.getByRole("dialog").getByText("تأیید").click();
+  await expect(page.locator(".timeline").getByText("پایان عرضه")).toBeVisible();
+  await seller.goto("/mine/");
+  seller.once("dialog", (d) => d.accept());
+  await row.getByText("حذف آگهی").click();
+  await expect(page.getByText(/آگهی حذف شده است/)).toBeVisible();
+  await page.reload();
+  await expect(page.locator(".order")).toContainText("۵۶۰٬۰۰۰");
+  await expect(page.locator(".order")).toContainText("ردشده");
+  await expect(page.getByText("درخواست جدید")).toHaveCount(0);
+  await page.getByLabel("متن پیام").fill("ممنون");
+  await page.getByRole("button", { name: "ارسال", exact: true }).click();
+  await expect(page.locator(".timeline").getByText("ممنون")).toBeVisible();
+});
+
+test("offscreen, hidden and unfocused events remain unread until visible, failed view retries", async ({
+  page,
+  context,
+}) => {
+  await page.goto("/login/?intent=chat&id=L05");
+  await page.getByRole("button", { name: /A01/ }).click();
+  const send = async (text: string) => {
+    await page.getByLabel("متن پیام").fill(text);
+    await page.getByRole("button", { name: "ارسال", exact: true }).click();
+    await expect(page.getByLabel("متن پیام")).toHaveValue("");
+  };
+  await send("سلام");
+  await expect(page.locator(".bubble")).toHaveCount(1);
+  const viewer = await context.newPage();
+  await viewer.setViewportSize({ width: 390, height: 650 });
+  await viewer.goto("/login/?intent=inbox");
+  await viewer.getByRole("button", { name: /A02/ }).click();
+  await expect(viewer.locator(".threadRow")).toContainText("۱ خوانده‌نشده");
+  await viewer.evaluate(() => {
+    Object.defineProperty(document, "visibilityState", {
+      configurable: true,
+      value: "hidden",
+    });
+  });
+  await viewer.locator(".threadRow").click();
+  await expect(viewer.locator(".bubble")).toHaveCount(1);
+  const badge = viewer.locator(".mobile .counter");
+  await expect(badge).toHaveText("۱");
+  await viewer.evaluate(() => {
+    Object.defineProperty(document, "visibilityState", {
+      configurable: true,
+      value: "visible",
+    });
+    Object.defineProperty(document, "hasFocus", {
+      configurable: true,
+      value: () => false,
+    });
+    document.dispatchEvent(new Event("visibilitychange"));
+  });
+  await send("آبی ".repeat(500));
+  await expect(badge).toHaveText("۲");
+  await viewer.evaluate(() => {
+    Object.defineProperty(document, "hasFocus", {
+      configurable: true,
+      value: () => true,
+    });
+    const add = IDBObjectStore.prototype.add;
+    IDBObjectStore.prototype.add = function (...args) {
+      if (this.name === "views") {
+        document.body.dataset.failed = "yes";
+        throw Error("fail");
+      }
+      return add.apply(this, args);
+    };
+    window.dispatchEvent(new Event("focus"));
+  });
+  await expect(viewer.locator("body")).toHaveAttribute("data-failed", "yes");
+  await expect(badge).toHaveText("۲");
+  await viewer.reload();
+  await viewer.bringToFront();
+  await expect(viewer.locator(".bubble")).toHaveCount(2);
+  await viewer.evaluate(() => scrollTo(0, 0));
+  await expect(badge).toHaveCount(0);
+  await send("خارج از دید");
+  await expect(badge).toHaveText("۱");
+  await viewer.bringToFront();
+  await viewer.locator(".bubble").last().scrollIntoViewIfNeeded();
+  await expect(badge).toHaveCount(0);
+});
+test("unknown request result resumes the original card after reload", async ({
+  page,
+}) => {
+  await page.goto("/login/?intent=request&id=L05");
+  await page.getByRole("button", { name: /A01/ }).click();
+  await page.getByLabel("مقدار").fill("2");
+  await page.getByText("مرور درخواست").click();
+  await page.evaluate(() => {
+    const put = IDBObjectStore.prototype.put;
+    IDBObjectStore.prototype.put = function (...args) {
+      const result = put.apply(this, args);
+      if (this.name === "cards") {
+        const tx = IDBDatabase.prototype.transaction;
+        IDBDatabase.prototype.transaction = function (...args) {
+          if (args[1] === "readonly") throw new DOMException("read failure");
+          return tx.apply(this, args);
+        };
+      }
+      return result;
+    };
+  });
+  await page.getByText("ثبت درخواست سفارش").click();
+  await expect(page.getByText(/نتیجه هنوز مشخص نیست/)).toBeVisible();
+  await expect(page.getByText("ثبت درخواست سفارش")).toBeDisabled();
+  await page.reload();
+  await expect(page.locator(".order")).toHaveCount(1);
+  await page.goto("/requests/");
+  await expect(page.locator(".threadRow")).toHaveCount(1);
+});
+
+test("mobile navigation identifies current inbox, requests and account", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/login/?intent=inbox");
+  await page.getByRole("button", { name: /A01/ }).click();
+  const active = page.locator('.mobile [aria-current="page"]');
+  await expect(active).toHaveAttribute("href", "/inbox/");
+  await expect(active).toHaveCount(1);
+  await page.goto("/requests/?view=sent");
+  await expect(active).toHaveAttribute("href", "/inbox/");
+  await page.goto("/account/profile/");
+  await expect(active).toHaveAttribute("href", "/account/");
+  await expect(active).toHaveCount(1);
+});
+
+test("city picker searches, stages, cancels and applies the supply city", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/browse/?gift=1&sort=asc");
+  const trigger = page.getByRole("button", { name: /انتخاب شهر عرضه/ });
+  await expect(trigger).toHaveCSS("background-color", "rgb(135, 64, 45)");
+  await trigger.click();
+  const dialog = page.getByRole("dialog", { name: "انتخاب شهر" });
+  const search = dialog.getByRole("searchbox", { name: "جست‌وجوی شهر" });
+  await expect(search).toBeFocused();
+  await search.fill("تهر");
+  await expect(
+    dialog.getByRole("checkbox", { name: "تهران", exact: true }),
+  ).toBeVisible();
+  await expect(
+    dialog.getByRole("checkbox", { name: "اصفهان", exact: true }),
+  ).toHaveCount(0);
+  await search.fill("شهر ناموجود");
+  await expect(dialog.getByText("شهری پیدا نشد")).toBeVisible();
+  await search.fill("تهر");
+  await dialog.getByRole("checkbox", { name: "تهران", exact: true }).check();
+  await page.keyboard.press("Escape");
+  await expect(dialog).toHaveCount(0);
+  await expect(trigger).toBeFocused();
+  expect(new URL(page.url()).searchParams.has("city")).toBe(false);
+  await trigger.click();
+  await dialog
+    .getByRole("button", { name: "استان تهران", exact: true })
+    .click();
+  await dialog.getByRole("checkbox", { name: "تهران", exact: true }).check();
+  await dialog.getByRole("button", { name: "تأیید شهر" }).click();
+  await expect(trigger).toContainText("تهران");
+  await expect
+    .poll(() => new URL(page.url()).searchParams.get("city"))
+    .toBe("تهران");
+  expect(new URL(page.url()).searchParams.get("gift")).toBe("1");
+  expect(new URL(page.url()).searchParams.get("sort")).toBe("asc");
+  await trigger.click();
+  await dialog.getByRole("checkbox", { name: "همه ایران" }).check();
+  await dialog.getByRole("button", { name: "تأیید شهر" }).click();
+  await expect(trigger).toContainText("همه ایران");
+  await expect
+    .poll(() => new URL(page.url()).searchParams.has("city"))
+    .toBe(false);
+});
+
+test("mobile local products opens the centered city picker and focus follows the search capsule", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 700 });
+  await page.goto("/");
+  const input = page.getByRole("textbox", { name: "جست‌وجوی محصولات" });
+  await input.focus();
+  await expect(input).toHaveCSS("outline-style", "none");
+  await expect(page.locator(".toolbar .search")).toHaveCSS(
+    "outline-style",
+    "solid",
+  );
+  await page.getByRole("link", { name: "محصولات محلی" }).click();
+  const dialog = page.getByRole("dialog", { name: "انتخاب شهر" });
+  await expect(dialog).toBeVisible();
+  const box = (await dialog.boundingBox())!;
+  expect(Math.abs(box.x + box.width / 2 - 160)).toBeLessThan(3);
+  expect(box.width).toBeLessThanOrEqual(320);
+  expect(box.height).toBeLessThanOrEqual(700);
+  await dialog.getByRole("button", { name: "انصراف" }).click();
+  await expect(dialog).toHaveCount(0);
+  await expect
+    .poll(() => new URL(page.url()).searchParams.has("panel"))
+    .toBe(false);
+});
+
+test("province picker offers all provinces, scrolls internally and accepts cities without listings", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 600 });
+  await page.goto("/");
+  const trigger = page.getByRole("button", { name: /انتخاب شهر عرضه/ });
+  await trigger.click();
+  const dialog = page.getByRole("dialog", { name: "انتخاب شهر" });
+  await expect(dialog.getByRole("button", { name: /^استان / })).toHaveCount(31);
+  const list = dialog.locator(".city-options");
+  const footer = dialog.locator(".city-footer");
+  const last = dialog.getByRole("button", { name: /^استان / }).last();
+  const before = (await footer.boundingBox())!;
+  await last.scrollIntoViewIfNeeded();
+  expect(await list.evaluate((e) => e.scrollTop)).toBeGreaterThan(0);
+  expect(await dialog.evaluate((e) => e.scrollTop)).toBe(0);
+  const after = (await footer.boundingBox())!;
+  expect(after.y).toBe(before.y);
+  const lastBox = (await last.boundingBox())!,
+    listBox = (await list.boundingBox())!;
+  expect(lastBox.y + lastBox.height).toBeLessThanOrEqual(
+    listBox.y + listBox.height + 1,
+  );
+  await dialog.getByRole("searchbox").fill("سردشت");
+  expect(
+    await dialog.getByRole("checkbox", { name: /سردشت/ }).count(),
+  ).toBeGreaterThanOrEqual(4);
+  await dialog.getByRole("searchbox").fill("بیرجند");
+  await dialog.getByRole("checkbox", { name: "بیرجند", exact: true }).check();
+  await dialog.getByRole("button", { name: "تأیید شهر" }).click();
+  await expect(trigger).toContainText("بیرجند");
+  await expect
+    .poll(() => new URL(page.url()).searchParams.get("city"))
+    .toBe("بیرجند");
+  await expect(
+    page.getByText("برای این جست‌وجو محصولی پیدا نشد"),
+  ).toBeVisible();
+});
+
+test("product cards preserve image geometry and show one clear fulfillment label", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/");
+  const card = page
+    .locator("article")
+    .filter({ has: page.locator("#card-L05") })
+    .first();
+  await expect(card.locator("img").first()).toHaveCSS("aspect-ratio", "4 / 3");
+  await expect(card.locator(".card-price")).toContainText("۲۸۰٬۰۰۰");
+  await expect(card.locator(".card-price")).not.toContainText("ثابت");
+  await expect(card.locator(".terms")).toHaveText("آماده تحویل");
+  await expect(card.locator(".card-maker")).toContainText("تهران");
+});
+
+test("maker-led home cards pair a real maker with an actual listing and reveal all makers", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/");
+  const section = page.locator(".maker-discovery");
+  await expect(section.locator(".maker-spot")).toHaveCount(3);
+  await expect(section.locator(".spot-avatar[src]")).toHaveCount(3);
+  const all = section.getByRole("link", { name: "همه سازنده‌ها" });
+  await all.click();
+  await expect(page).toHaveURL(/\/makers\//);
+  await expect(page.locator(".maker-spot")).toHaveCount(18);
+  const m = page.locator(".maker-spot").filter({hasText:"نخ و نقش"});
+  await expect(m.locator(".spot-photo img")).toHaveAttribute("src", /photos/);
+  await expect(m).toContainText("اصفهان");
+  await expect(m).toContainText("دوخت و گلدوزی");
+  await page.getByRole("link", { name: "مشاهده محصولات نخ و نقش" }).click();
+  await expect(page.getByRole("heading", { name: "نخ و نقش" })).toBeVisible();
+  await expect(page.locator(".products article")).toHaveCount(4);
+});
+
+test("polish: mobile filters keep actions in view and expose removable chips", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 640 });
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/browse/?gift=1&sort=asc");
+  const open = page.getByRole("button", { name: "فیلترها", exact: true });
+  await open.click();
+  const panel = page.getByRole("dialog", { name: "فیلترها" });
+  await expect(panel.getByText("نمایش نتایج")).toBeInViewport({ ratio: 1 });
+  await expect(panel).toHaveCSS("animation-name", "none");
+  await panel.getByRole("checkbox").last().focus();
+  await expect(panel.getByText("بستن", { exact: true })).toBeInViewport({
+    ratio: 1,
+  });
+  await page.keyboard.press("Escape");
+  await expect(open).toBeFocused();
+  await page.getByRole("button", { name: "حذف فیلتر مناسب هدیه" }).click();
+  await expect(page).toHaveURL(/browse\/?\?sort=asc$/);
+  await expect(page.locator("article")).toHaveCount(71);
+});
+test("polish: city list remains usable at double text size", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 640 });
+  await page.goto("/");
+  await page.evaluate(() => (document.documentElement.style.fontSize = "200%"));
+  await page.getByRole("button", { name: /انتخاب شهر عرضه/ }).click();
+  const list = page.locator(".city-options");
+  await expect(list).toBeVisible();
+  expect(await list.evaluate((el) => el.clientHeight)).toBeGreaterThanOrEqual(
+    96,
+  );
+  await page.locator(".province-row").last().click();
+  await expect(page.locator(".city-province-back")).toBeFocused();
+  await expect(page.locator(".city-footer button").last()).toBeInViewport();
+});
+
+for (const width of [320, 390, 768]) {
+  test(
+    "polish: price error targets the visible filter at " + width,
+    async ({ page }) => {
+      await page.setViewportSize({ width, height: 720 });
+      await page.goto("/browse/?category=toy");
+      await page.getByRole("button", { name: "فیلترها", exact: true }).click();
+      const panel = page.getByRole("dialog", { name: "فیلترها" });
+      await panel
+        .locator('details[data-filter-group="price"] > summary')
+        .click();
+      const min = panel.getByLabel("حداقل مبلغ");
+      await min.fill("۵۰۰");
+      await panel.getByLabel("حداکثر مبلغ").fill("۱۰۰");
+      await panel.getByText("نمایش نتایج").click();
+      const summary = panel.getByRole("alert").first();
+      await expect(summary).toBeFocused();
+      await summary.getByRole("link").click();
+      await expect.soft(min).toBeFocused();
+      await expect(min).toBeInViewport();
+      const ids = await page
+        .locator(".filters [id]")
+        .evaluateAll((nodes) => nodes.map((n) => n.id));
+      expect(new Set(ids).size).toBe(ids.length);
+      await expect(page).toHaveURL(/category=toy$/);
+      await min.fill("۵۰");
+      await panel.getByText("نمایش نتایج").click();
+      await expect(panel).toHaveCount(0);
+      await expect(page).toHaveURL(/min=50&max=100/);
+    },
+  );
+}
+
+test("polish: readable category, local filename and profile upload at 200%", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 640 });
+  await page.goto("/login/?intent=publish");
+  await page.getByRole("button", { name: /A03/ }).click();
+  await chooseListingLeaf(page, "art.stationery");
+  await page.evaluate(() => (document.documentElement.style.fontSize = "200%"));
+  await expect(page.locator("#leaf")).toContainText("دفتر و کارت");
+  await expect(page.locator("#leaf-path")).toContainText(
+    "هنر و لوازم‌تحریر دست‌ساز / دفتر و کارت",
+  );
+  const name = "camera-" + "123456789".repeat(7) + ".webp";
+  const file = {
+    name,
+    mimeType: "image/webp",
+    buffer: await readFile("public/photos/0-sm.webp"),
+  };
+  for (const selector of ["#photos", "input[type=file]"]) {
+    if (selector !== "#photos") {
+      await expect(
+        page.getByText("پیش‌نویس ذخیره شد", { exact: true }),
+      ).toBeVisible();
+      await page.goto("/account/profile/");
+      await page.evaluate(
+        () => (document.documentElement.style.fontSize = "200%"),
+      );
+    }
+    await page.locator(selector).first().setInputFiles(file);
+    const caption = page.getByText(name, { exact: true });
+    await expect(caption).toBeVisible();
+    expect(
+      await caption.evaluate((el) => el.scrollWidth <= el.clientWidth),
+    ).toBeTruthy();
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+    ).toBeLessThanOrEqual(320);
+  }
+});
+test("polish: bilingual order note follows its first word in review", async ({
+  page,
+}) => {
+  await page.goto("/listing/?id=L05");
+  await page.getByRole("link", { name: "درخواست سفارش" }).click();
+  await page.getByRole("button", { name: /A01/ }).click();
+  await page.getByLabel("مقدار").fill("۲");
+  const note = page.getByLabel(/یادداشت/);
+  await note.fill("ABC 123 تهران");
+  await expect(note).toHaveCSS("direction", "ltr");
+  await page.getByRole("button", { name: "مرور درخواست" }).click();
+  await expect(
+    page.locator("bdi").filter({ hasText: "ABC 123 تهران" }),
+  ).toHaveCSS("direction", "ltr");
+});
+
+for (const width of [320, 390, 768, 1024, 1440]) {
+  test("polish gallery " + width, async ({ page }, info) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    async function capture(name: string, selector: string) {
+      await expect(page.locator(selector).first()).toBeVisible();
+      await page.evaluate(async () => {
+        await document.fonts.ready;
+      });
+      expect(
+        await page.evaluate(() => document.documentElement.scrollWidth),
+        name,
+      ).toBeLessThanOrEqual(width);
+      await page.screenshot({
+        path: info.outputPath(name + ".png"),
+        animations: "disabled",
+      });
+    }
+    await page.goto("/");
+    await capture("home", ".hero");
+    await page
+      .locator(".maker-discovery")
+      .evaluate((el) => el.scrollIntoView());
+    await capture("makers", ".maker-spot");
+    await page.goto("/browse/?gift=1");
+    await capture("catalog", ".chip");
+    const product = page.locator(".products article").first();
+    await expect(product.locator("h3")).toHaveCSS("font-size", "16px");
+    await expect(product.locator("h3")).toHaveCSS("line-height", "26px");
+    await expect(product.locator(".card-price strong")).toHaveCSS(
+      "font-size",
+      "18px",
+    );
+    if (width < 1024) {
+      await page.locator(".filter-bar .narrow").click();
+      await capture("filters", ".filter-dialog");
+    }
+    const trigger = page.locator(".filter-city-field button:visible");
+    await trigger.click();
+    await capture("city", ".city-dialog");
+    await expect(page.locator(".city-option input").first()).toHaveCSS(
+      "width",
+      "18px",
+    );
+    if (width === 320) {
+      await page.setViewportSize({ width, height: 640 });
+      await page.evaluate(
+        () => (document.documentElement.style.fontSize = "200%"),
+      );
+      const city = page.locator(".city-dialog");
+      await city.locator(".province-row").last().click();
+      const last = city.getByRole("checkbox").last();
+      await last.focus();
+      await page.keyboard.press("Space");
+      await expect(last).toBeChecked();
+      await capture("large-city", ".city-options");
+      await expect(city.locator(".city-option").last()).toBeInViewport({
+        ratio: 1,
+      });
+      await expect(last).toBeInViewport();
+      expect(
+        await city
+          .locator(".city-option span")
+          .last()
+          .evaluate((el) => el.clientWidth),
+      ).toBeGreaterThan(120);
+      await expect(city.locator(".city-footer")).toBeInViewport({ ratio: 1 });
+      expect(
+        await city.evaluate((el) => el.scrollHeight - el.clientHeight),
+      ).toBeLessThanOrEqual(1);
+      await city.getByText("تأیید شهر").click();
+      await expect(trigger).toBeFocused();
+      await page.setViewportSize({ width, height: 900 });
+    }
+    await page.goto("/listing/?id=L05");
+    await capture("detail", ".detail");
+    await page.getByRole("link", { name: "درخواست سفارش" }).click();
+    await capture("login", ".account-choice");
+    await page.getByRole("button", { name: /A01/ }).click();
+    await page.getByLabel("مقدار").fill("۲");
+    await capture("request", ".orderForm");
+    await page.getByRole("button", { name: "مرور درخواست" }).click();
+    await page.getByRole("button", { name: "ثبت درخواست سفارش" }).click();
+    await capture("chat", ".bubble.full");
+    for (const [route, selector] of [
+      ["inbox", ".threadRow"],
+      ["requests", ".threadRow"],
+      ["account", ".account-identity"],
+      ["account/profile", ".images"],
+      ["mine", ".work"],
+      ["publish", "#leaf"],
+      ["saved", ".empty-state"],
+      ["maker/?id=M01", ".maker-profile"],
+    ]) {
+      await page.goto("/" + route + (route.includes("?") ? "" : "/"));
+      await capture(
+        route === "account/profile" ? "profile" : route.split("/")[0],
+        selector,
+      );
+    }
+  });
+}
+
+test("polish: forward and second back preserve the filtered listing; direct entry has a fallback", async ({
+  page,
+}) => {
+  await page.goto("/listing/?id=L21");
+  await page.getByRole("button", { name: /بازگشت/ }).click();
+  await expect(page).toHaveURL(/\/browse\/$/);
+  await page.goto("/browse/?gift=1&personal=1");
+  const card = page.locator("#card-L21");
+  await card.click();
+  for (let i = 0; i < 2; i++) {
+    if (i) await page.goForward();
+    await expect(page.locator(".detail")).toBeVisible();
+    await page.goBack();
+    await expect(page).toHaveURL(/gift=1&personal=1$/);
+    await expect(card).toBeFocused();
+    await expect(page.locator(".chip")).toHaveCount(2);
+  }
+});
+
+test("responsive QA: nested city cancel, resizing and price focus", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 740 });
+  await page.goto("/browse/?gift=1");
+  const open = page.locator(".filter-bar .narrow");
+  await open.click();
+  const panel = page.locator(".filter-dialog");
+  const cityTrigger = panel.locator(".filter-city-field button");
+  await cityTrigger.click();
+  await page.evaluate(() => (document.documentElement.style.fontSize = "200%"));
+  const city = page.locator(".city-dialog");
+  const list = city.locator(".city-options");
+  const pos = await panel
+    .locator(".filter-fields")
+    .evaluate((el) => el.scrollTop);
+  await city.locator(".province-row").last().click();
+  await city.getByRole("checkbox").last().check();
+  await expect(city.locator(".city-footer")).toBeInViewport({ ratio: 1 });
+  expect(await list.evaluate((el) => el.scrollTop)).toBeGreaterThan(0);
+  await page.keyboard.press("Escape");
+  await expect(cityTrigger).toBeFocused();
+  await expect(cityTrigger).toHaveText("همه ایران");
+  expect(
+    await panel.locator(".filter-fields").evaluate((el) => el.scrollTop),
+  ).toBe(pos);
+  await page.evaluate(() => (document.documentElement.style.fontSize = "100%"));
+  await panel.locator('details[data-filter-group="price"] > summary').click();
+  const max = panel.getByLabel("حداکثر مبلغ");
+  await max.fill("abc");
+  for (const width of [768, 1023, 1024, 1025, 768]) {
+    await page.setViewportSize({ width, height: 740 });
+    await panel.getByText("نمایش نتایج").click();
+    await panel.getByRole("alert").first().getByRole("link").click();
+    await expect(max).toBeFocused();
+    await expect(max).toBeInViewport();
+  }
+  await page.keyboard.press("Escape");
+  await expect(open).toBeFocused();
+});
+test("responsive QA: long bilingual conversation and keyboard save under forced colors", async ({
+  page,
+}) => {
+  await page.emulateMedia({ forcedColors: "active", reducedMotion: "reduce" });
+  await page.setViewportSize({ width: 320, height: 740 });
+  await page.goto("/listing/?id=L21");
+  const save = page.locator(".detail .save");
+  await save.focus();
+  await page.keyboard.press("Space");
+  await expect(save).toHaveAttribute("aria-pressed", "true");
+  await expect(page).toHaveURL(/listing/);
+  await page.getByRole("link", { name: "گفت‌وگو با سازنده" }).click();
+  await page.getByRole("button", { name: /A02/ }).click();
+  const message = "ABC" + "123456".repeat(30) + " تهران";
+  await page.getByLabel("متن پیام").fill(message);
+  await page.getByRole("button", { name: "ارسال", exact: true }).click();
+  await expect(page.locator(".bubble")).toContainText(message);
+  await page.goto("/login/?intent=inbox");
+  await page.getByRole("button", { name: /A01/ }).click();
+  await page.locator(".threadRow").click();
+  for (const width of [320, 1440]) {
+    await page.setViewportSize({ width, height: 740 });
+    await expect(page.locator(".bubble")).toContainText(message);
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+    ).toBeLessThanOrEqual(width);
+  }
+});
+
+test("account hub responsive identity and personal actions", async ({
+  page,
+}) => {
+  await page.goto("/account/");
+  await expect(page.locator(".account-hub")).toBeVisible();
+  await page.getByRole("link", { name: "انتخاب حساب", exact: true }).click();
+  await page.getByRole("button", { name: /A01/ }).click();
+  for (const width of [320, 390, 768, 1440]) {
+    await page.setViewportSize({ width, height: 820 });
+    await expect(page.locator(".account-hero")).toContainText("نازنین");
+    await expect(
+      page.getByRole("link", { name: "ویرایش پروفایل", exact: true }),
+    ).toBeVisible();
+    await expect(
+      page.getByRole("link", { name: "آگهی‌ها و پیش‌نویس‌ها", exact: true }),
+    ).toBeVisible();
+    expect(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= innerWidth,
+      ),
+    ).toBeTruthy();
+  }
+  await page.getByRole("button", { name: "خروج", exact: true }).click();
+  await expect(
+    page.getByRole("link", { name: "انتخاب حساب", exact: true }),
+  ).toBeVisible();
+});
+test("inbox responsive conversation preview and clear composer", async ({
+  page,
+}) => {
+  await page.goto("/login/?intent=inbox");
+  await page.getByRole("button", { name: /A02/ }).click();
+  await expect(page.locator(".inbox-empty")).toBeVisible();
+  await page.goto("/inbox/?listing=L21");
+  await page.getByLabel("متن پیام").fill("سلام، موجود است؟");
+  await page.getByRole("button", { name: "ارسال", exact: true }).click();
+  await expect(page.locator(".bubble")).toHaveCount(1);
+  await page.goto("/inbox/");
+  await expect(page.locator(".threadRow .thread-preview")).toContainText(
+    "سلام، موجود است؟",
+  );
+  await page.locator(".threadRow").click();
+  for (const width of [320, 390, 768, 1440]) {
+    await page.setViewportSize({ width, height: 820 });
+    await expect(page.locator(".conversation-context")).toBeVisible();
+    await expect(page.getByLabel("متن پیام")).toBeVisible();
+    expect(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= innerWidth,
+      ),
+    ).toBeTruthy();
+  }
+});
+
+test("multi-city filters combine two cities, keep search and other filters, and dismiss edits", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 820 });
+  const ids = async () =>
+    page
+      .locator(".products article > a[id]")
+      .evaluateAll((es) => es.map((e) => e.id).sort());
+  await page.goto("/browse/?city=تهران&gift=1&sort=asc");
+  await expect(page.locator(".catalog-head")).toBeVisible();
+  const tehran = await ids();
+  await page.goto("/browse/?city=اصفهان&gift=1&sort=asc");
+  await expect(page.locator(".catalog-head")).toBeVisible();
+  const isfahan = await ids();
+  await page.goto("/browse/?gift=1&sort=asc");
+  const trigger = page.getByRole("button", { name: /انتخاب شهر عرضه/ });
+  await trigger.click();
+  const dialog = page.getByRole("dialog", { name: "انتخاب شهر" });
+  const search = dialog.getByRole("searchbox");
+  await search.fill("تهران");
+  await dialog.getByRole("checkbox", { name: "تهران", exact: true }).check();
+  await search.fill("اصفهان");
+  await dialog.getByRole("checkbox", { name: "اصفهان", exact: true }).check();
+  await expect(
+    dialog.getByRole("button", { name: "حذف تهران", exact: true }),
+  ).toBeVisible();
+  await expect(
+    dialog.getByRole("button", { name: "حذف اصفهان", exact: true }),
+  ).toBeVisible();
+  await dialog.getByRole("button", { name: "تأیید شهر" }).click();
+  await expect
+    .poll(() => new URL(page.url()).searchParams.getAll("city"))
+    .toEqual(["اصفهان", "تهران"]);
+  expect(new URL(page.url()).searchParams.get("gift")).toBe("1");
+  expect(new URL(page.url()).searchParams.get("sort")).toBe("asc");
+  await expect.poll(ids).toEqual([...new Set([...tehran, ...isfahan])].sort());
+  await expect(trigger).toContainText("۲ شهر");
+  await trigger.click();
+  await dialog.getByRole("button", { name: "حذف تهران", exact: true }).click();
+  await page.keyboard.press("Escape");
+  await expect(trigger).toContainText("۲ شهر");
+  await trigger.click();
+  await dialog.getByRole("button", { name: "حذف تهران", exact: true }).click();
+  await dialog.getByRole("button", { name: "تأیید شهر" }).click();
+  await expect
+    .poll(() => new URL(page.url()).searchParams.getAll("city"))
+    .toEqual(["اصفهان"]);
+  await trigger.click();
+  await dialog.getByRole("searchbox").fill("تهران");
+  await dialog.getByRole("checkbox", { name: "تهران", exact: true }).check();
+  await dialog.getByRole("button", { name: "تأیید شهر" }).click();
+  await page.getByRole("textbox", { name: "جست‌وجوی محصولات" }).fill("کیف");
+  await page.getByRole("button", { name: "جست‌وجو", exact: true }).click();
+  await expect
+    .poll(() => new URL(page.url()).searchParams.get("q"))
+    .toBe("کیف");
+  expect(new URL(page.url()).searchParams.getAll("city")).toEqual([
+    "اصفهان",
+    "تهران",
+  ]);
+  await trigger.click();
+  await dialog
+    .getByRole("button", { name: "پاک‌کردن همه", exact: true })
+    .click();
+  await dialog.getByRole("button", { name: "تأیید شهر" }).click();
+  await expect
+    .poll(() => new URL(page.url()).searchParams.has("city"))
+    .toBe(false);
+  expect(new URL(page.url()).searchParams.get("q")).toBe("کیف");
+});
+
+test("saved: find, filter, clear, remove and 320px", async ({ page }) => {
+  for (const id of ["L05", "L21", "L36"]) {
+    await page.goto("/listing/?id=" + id);
+    await page.locator(".detail .save").click();
+    await expect(page.locator(".detail .save")).toHaveAttribute(
+      "aria-pressed",
+      "true",
+    );
+  }
+  await page.goto("/saved/");
+  await expect(page.locator(".saved-hub .products article")).toHaveCount(3);
+  const search = page.getByRole("searchbox", {
+    name: "جست‌وجو در ذخیره‌شده‌ها",
+  });
+  await search.fill("دفتر");
+  await expect(page.locator("#card-L21")).toBeVisible();
+  await expect(page.locator("#card-L05")).toHaveCount(0);
+  await search.fill("نام محصول وجود ندارد 987");
+  await expect(
+    page.getByText("آگهی مطابق این فیلترها پیدا نشد."),
+  ).toBeVisible();
+  await page.getByRole("button", { name: "نمایش همه ذخیره‌شده‌ها" }).click();
+  const status = page.getByRole("group", { name: "وضعیت آگهی" });
+  await status.getByRole("button", { name: /موقتاً ناموجود/ }).click();
+  await expect(page.locator("#card-L36")).toBeVisible();
+  await expect(page.locator(".saved-hub .products article")).toHaveCount(1);
+  await status.getByRole("button", { name: /^همه/ }).click();
+  const cat = page.getByRole("group", { name: "دسته‌بندی ذخیره‌شده‌ها" });
+  await cat
+    .getByRole("combobox", { name: "دسته‌بندی ذخیره‌شده‌ها" })
+    .selectOption({ label: "کیک، شیرینی و نان" });
+  await expect(page.locator("#card-L05")).toBeVisible();
+  await expect(page.locator("#card-L21")).toHaveCount(0);
+  await page.getByRole("button", { name: "پاک‌کردن فیلترها" }).click();
+  await page.setViewportSize({ width: 320, height: 900 });
+  await page.evaluate(() => {
+    document.documentElement.style.fontSize = "200%";
+  });
+  expect(
+    await page
+      .locator(".saved-hub")
+      .evaluate((el) => el.scrollWidth <= el.clientWidth + 1),
+  ).toBeTruthy();
+  await page.evaluate(() => {
+    document.documentElement.style.fontSize = "";
+  });
+  await page
+    .locator(".saved-hub .products article", { has: page.locator("#card-L36") })
+    .getByRole("button", { name: "حذف از ذخیره‌ها" })
+    .click();
+  await expect(page.locator("#card-L36")).toHaveCount(0);
+  await page.reload();
+  await expect(page.locator(".saved-hub .products article")).toHaveCount(2);
+});
+
+test("dashboard tasks are account-specific and link to the correct request", async ({
+  page,
+}) => {
+  await page.goto("/listing/?id=L05");
+  await page.getByRole("link", { name: "درخواست سفارش" }).click();
+  await page.getByRole("button", { name: /A01/ }).click();
+  await page.getByLabel("مقدار").fill("۲");
+  await page.getByRole("button", { name: "مرور درخواست" }).click();
+  await page.getByRole("button", { name: "ثبت درخواست سفارش" }).click();
+  await expect(page.locator(".order")).toBeVisible();
+  await page.goto("/account/");
+  const metrics = page.locator(".dashboard-metric");
+  await expect(metrics.filter({ hasText: "درخواست ارسالی باز" })).toContainText(
+    "۱",
+  );
+  await expect(
+    metrics.filter({ hasText: "درخواست دریافتی باز" }),
+  ).toContainText("۰");
+  await expect(page.locator(".dashboard-order")).toHaveCount(1);
+  await page.goto("/login/?intent=account");
+  await page.getByRole("button", { name: /A02/ }).click();
+  await expect(
+    metrics.filter({ hasText: "درخواست دریافتی باز" }),
+  ).toContainText("۱");
+  await expect(metrics.filter({ hasText: "درخواست ارسالی باز" })).toContainText(
+    "۰",
+  );
+  await expect(
+    page
+      .locator(".dashboard-task")
+      .filter({ hasText: "درخواست‌های دریافتی باز" }),
+  ).toBeVisible();
+  await expect(page.locator(".dashboard-order")).toHaveCount(1);
+  await page.setViewportSize({ width: 320, height: 820 });
+  await page.evaluate(() => (document.documentElement.style.fontSize = "200%"));
+  expect(
+    await page.evaluate(() => document.documentElement.scrollWidth),
+  ).toBeLessThanOrEqual(320);
+  await page.locator(".dashboard-order").click();
+  await expect(page.locator(".order")).toBeFocused();
+  await page.goto("/login/?intent=account");
+  await page.getByRole("button", { name: /A03/ }).click();
+  await expect(page.locator(".dashboard-order")).toHaveCount(0);
+  await expect(
+    metrics.filter({ hasText: "درخواست دریافتی باز" }),
+  ).toContainText("۰");
+  await expect(metrics.filter({ hasText: "درخواست ارسالی باز" })).toContainText(
+    "۰",
+  );
+});
+
+test("inbox search filters and role-aware quick replies", async ({ page }) => {
+  await page.goto("/login/?intent=inbox");
+  await page.getByRole("button", { name: /A02/ }).click();
+  await expect(page).toHaveURL(/inbox\/$/);
+  for (const [id, message] of [
+    ["L21", "جلد آبی سفارشی"],
+    ["L09", "زمان آماده سازی"],
+  ]) {
+    await page.goto("/inbox/?listing=" + id);
+    await page.getByLabel("متن پیام").fill(message);
+    await page.getByRole("button", { name: "ارسال", exact: true }).click();
+    await expect(page.locator(".bubble")).toHaveCount(1);
+  }
+  await page.goto("/inbox/");
+  await expect(page.locator(".threadRow")).toHaveCount(2);
+  const search = page.getByRole("searchbox", { name: "جست‌وجوی گفتگوها" });
+  await search.fill("جلد آبی");
+  await expect(page.locator(".threadRow")).toHaveCount(1);
+  await expect(page.locator(".threadRow")).toContainText("جلد آبی سفارشی");
+  await search.fill("نمونه پیدا نشد ۹۸۷");
+  await expect(page.locator(".inbox-filter-empty")).toBeVisible();
+  await page.getByRole("button", { name: "نمایش همهٔ گفتگوها" }).click();
+  await expect(page.locator(".threadRow")).toHaveCount(2);
+  await page.goto("/inbox/?filter=unread");
+  await expect(page.locator(".threadRow")).toHaveCount(0);
+  await page.goto("/login/?intent=inbox");
+  await page.getByRole("button", { name: /A01/ }).click();
+  await expect(page).toHaveURL(/inbox\/$/);
+  await page.goto("/inbox/?filter=unread");
+  await expect(page.locator(".threadRow")).toHaveCount(1);
+  await page.locator(".threadRow").click();
+  await expect(page.locator(".bubble")).toHaveCount(1);
+  await page.getByRole("button", { name: "سلام و خوشامدگویی" }).click();
+  await expect(page.getByLabel("متن پیام")).toHaveValue(/سلام/);
+  await expect(page.locator(".bubble")).toHaveCount(1);
+});
+
+test("shared scroll surfaces and modern choice controls stay on theme", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/browse/");
+  const select = page.locator("#catalog-sort");
+  await expect(select).toBeVisible();
+  await page
+    .locator('.filters details[data-filter-group="features"] > summary')
+    .first()
+    .click();
+  const choice = page
+    .locator(
+      '.filters details[data-filter-group="features"] input[type="checkbox"]',
+    )
+    .first();
+  await expect(choice).toBeVisible();
+  expect(await choice.evaluate((e) => getComputedStyle(e).appearance)).toBe(
+    "none",
+  );
+  expect(await choice.evaluate((e) => getComputedStyle(e).borderRadius)).toBe(
+    "999px",
+  );
+  await choice.check();
+  await expect(choice).toBeChecked();
+  await choice.uncheck();
+  await expect(choice).not.toBeChecked();
+  await select.click();
+  const panel = page.getByRole("listbox", { name: "ترتیب محصولات" });
+  await expect(panel).toBeVisible();
+  const triggerBounds = (await select.boundingBox())!;
+  const panelBounds = (await panel.boundingBox())!;
+  expect(Math.abs(triggerBounds.x - panelBounds.x)).toBeLessThanOrEqual(1);
+  expect(Math.abs(triggerBounds.width - panelBounds.width)).toBeLessThanOrEqual(1);
+  expect(panelBounds.y - triggerBounds.y - triggerBounds.height).toBeGreaterThanOrEqual(0);
+  expect(panelBounds.y - triggerBounds.y - triggerBounds.height).toBeLessThanOrEqual(8);
+  await page.keyboard.press("Escape");
+  await expect(panel).toHaveCount(0);
+  await expect(select).toBeFocused();
+  const globalTrack = await page
+    .locator("body")
+    .evaluate(
+      (e) => getComputedStyle(e, "::-webkit-scrollbar-track").backgroundColor,
+    );
+  expect(globalTrack).toBe("rgba(0, 0, 0, 0)");
+});
+
+test("active personal navigation has the same pill on account saved and inbox", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/login/?intent=account");
+  await page.getByRole("button", { name: /A01/ }).click();
+  const nav = page.locator(".toolbar a[aria-current=page]");
+  await expect(nav).toHaveCount(1);
+  const style = () =>
+    nav.evaluate((e) => ({
+      bg: getComputedStyle(e).backgroundColor,
+      radius: getComputedStyle(e).borderRadius,
+    }));
+  const account = await style();
+  expect(account.bg).not.toBe("rgba(0, 0, 0, 0)");
+  expect(
+    await page
+      .locator(".dashboard-metric")
+      .first()
+      .evaluate((e) => getComputedStyle(e).textAlign),
+  ).toBe("center");
+  for (const path of ["/saved/", "/inbox/"]) {
+    await page.goto(path);
+    await expect(nav).toHaveCount(1);
+    expect(await style()).toEqual(account);
+  }
+});
+
+test("one account separates buying and selling messages without hiding other work", async ({
+  page,
+}) => {
+  await page.goto("/login/?intent=inbox");
+  await page.getByRole("button", { name: /A02/ }).click();
+  await expect(page).toHaveURL(/inbox\/$/);
+  for (const id of ["L21", "L09"]) {
+    await page.goto("/inbox/?listing=" + id);
+    await page.getByLabel("متن پیام").fill("پیام مشتری");
+    await page.getByRole("button", { name: "ارسال", exact: true }).click();
+    await expect(page.locator(".bubble")).toHaveCount(1);
+  }
+  await page.goto("/login/?intent=inbox");
+  await page.getByRole("button", { name: /A01/ }).click();
+  await expect(page).toHaveURL(/inbox\/$/);
+  await page.goto("/inbox/?listing=L05");
+  await page.getByLabel("متن پیام").fill("پیام خریدار");
+  await page.getByRole("button", { name: "ارسال", exact: true }).click();
+  await expect(page.locator(".bubble")).toHaveCount(1);
+  await page.goto("/inbox/");
+  await expect(page.locator(".threadRow")).toHaveCount(2);
+  const roles = page.getByRole("group", { name: "نقش در گفتگو" });
+  await roles.getByRole("button", { name: /^خرید/ }).click();
+  await expect(page.locator(".threadRow")).toHaveCount(1);
+  await expect(page.locator(".threadRow")).toContainText("پیام خریدار");
+  await roles.getByRole("button", { name: /^فروش/ }).click();
+  await expect(page.locator(".threadRow")).toHaveCount(1);
+  await expect(page.locator(".threadRow")).toContainText("پیام مشتری");
+  await roles.getByRole("button", { name: /^همه/ }).click();
+  await expect(page.locator(".threadRow")).toHaveCount(2);
+  await page.goto("/account/");
+  const buy = page.getByRole("region", { name: "خریدهای من" });
+  const sell = page.getByRole("region", { name: "مدیریت فروش" });
+  await expect(
+    buy.getByRole("link", { name: "گفت‌وگوهای خرید" }),
+  ).toBeVisible();
+  await expect(
+    sell.getByRole("link", { name: "گفت‌وگوهای فروش" }),
+  ).toBeVisible();
+  await sell.getByRole("link", { name: "گفت‌وگوهای فروش" }).click();
+  await expect(roles.getByRole("button", { name: /^فروش/ })).toHaveAttribute(
+    "aria-pressed",
+    "true",
+  );
+  await expect(page.locator(".threadRow")).toHaveCount(1);
+  await page.setViewportSize({ width: 320, height: 820 });
+  await page.evaluate(() => (document.documentElement.style.fontSize = "200%"));
+  expect(
+    await page.evaluate(() => document.documentElement.scrollWidth),
+  ).toBeLessThanOrEqual(320);
+});
+
+test("product card separates the maker from supply city without changing the image", async ({
+  page,
+}) => {
+  await page.goto("/browse/");
+  const card = page.locator(".products article").first();
+  const city = card.locator(".maker-city");
+  await expect(city).toBeVisible();
+  await expect(city).toHaveCSS("border-inline-start-width", "1px");
+  await expect(city).toHaveCSS("border-inline-start-style", "solid");
+  await page.setViewportSize({ width: 320, height: 820 });
+  await expect(city).toBeVisible();
+  expect(
+    await page.evaluate(() => document.documentElement.scrollWidth),
+  ).toBeLessThanOrEqual(320);
+});
+
+test("maker profile keeps the return button separate from the profile card", async ({
+  page,
+}) => {
+  for (const width of [320, 390, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto("/maker/?id=M01");
+    const back = page.locator("main > button.link");
+    const profile = page.locator(".maker-profile");
+    await expect(profile).toBeVisible();
+    await expect(back).toBeVisible();
+    const b = await back.boundingBox();
+    const p = await profile.boundingBox();
+    expect(p!.y - (b!.y + b!.height)).toBeGreaterThanOrEqual(12);
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+    ).toBeLessThanOrEqual(width);
+  }
+});
+
+test("filter groups are collapsible and price range and type are one group", async ({
+  page,
+}) => {
+  await page.goto("/browse/");
+  const filters = page.locator(".sidebar .filters");
+  const price = filters.locator('details[data-filter-group="price"]');
+  const features = filters.locator('details[data-filter-group="features"]');
+  await expect(price).toHaveCount(1);
+  await expect(price).not.toHaveAttribute("open", "");
+  await expect(features).not.toHaveAttribute("open", "");
+  await price.locator("summary").click();
+  await expect(price.getByLabel("حداقل مبلغ")).toBeVisible();
+  await price.getByLabel("حداقل مبلغ").fill("۱۰۰۰");
+  await price.getByLabel("شروع از مبلغ مشخص", { exact: true }).check();
+  await price.locator("summary").click();
+  await expect(price.getByLabel("حداقل مبلغ")).not.toBeVisible();
+  await price.locator("summary").click();
+  await expect(price.getByLabel("حداقل مبلغ")).toHaveValue("۱۰۰۰");
+  await expect(
+    price.getByLabel("شروع از مبلغ مشخص", { exact: true }),
+  ).toBeChecked();
+  await features.locator("summary").click();
+  await features.getByLabel("مناسب هدیه").check();
+  await features.locator("summary").click();
+  await filters.getByRole("button", { name: "نمایش نتایج" }).click();
+  await expect
+    .poll(() => new URL(page.url()).searchParams.get("price"))
+    .toBe("from");
+  expect(new URL(page.url()).searchParams.get("min")).toBe("1000");
+  expect(new URL(page.url()).searchParams.get("gift")).toBe("1");
+  await page.setViewportSize({ width: 390, height: 820 });
+  await page.getByRole("button", { name: "فیلترها", exact: true }).click();
+  const dialog = page.getByRole("dialog", { name: "فیلترها" });
+  await expect(
+    dialog.locator('details[data-filter-group="price"]'),
+  ).toHaveAttribute("open", "");
+  await expect(
+    dialog.getByLabel("شروع از مبلغ مشخص", { exact: true }),
+  ).toBeChecked();
+  expect(
+    await page.evaluate(() => document.documentElement.scrollWidth),
+  ).toBeLessThanOrEqual(390);
+});
+
+test("all categories leads to a dedicated directory and every subcategory is reachable", async ({
+  page,
+}) => {
+  await page.goto("/");
+  const link = page.getByRole("link", { name: /همه دسته‌ها/ });
+  await expect(link).toHaveAttribute("href", "/categories/");
+  await link.click();
+  await expect(page).toHaveURL(/categories\/$/);
+  const directory = page.locator(".category-directory");
+  await expect(directory.locator(".category-directory-card")).toHaveCount(9);
+  await expect(directory.locator(".category-child-link")).toHaveCount(47);
+  await directory
+    .getByRole("link", { name: "دفتر و کارت", exact: true })
+    .click();
+  await expect
+    .poll(() => new URL(page.url()).searchParams.get("leaf"))
+    .toBe("art.stationery");
+  expect(new URL(page.url()).searchParams.get("category")).toBe("art");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText(
+    "دفتر و کارت",
+  );
+  await page.goto("/categories/");
+  await page.setViewportSize({ width: 320, height: 820 });
+  await page.evaluate(() => (document.documentElement.style.fontSize = "200%"));
+  expect(
+    await page.evaluate(() => document.documentElement.scrollWidth),
+  ).toBeLessThanOrEqual(320);
+});
+
+test("category carousel moves smoothly without visible controls, with keyboard access", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/");
+  const rail = page.locator(".categories");
+  await rail.scrollIntoViewIfNeeded();
+  await expect(rail).toHaveCSS("scrollbar-width", "none");
+  const pause = page.getByRole("button", { name: "توقف حرکت دسته‌ها" });
+  expect((await pause.boundingBox())!.width).toBeLessThanOrEqual(1);
+  const pos = () =>
+    rail.evaluate((e) => {
+      const track = e.querySelector<HTMLElement>(".category-track");
+      const transform = track ? getComputedStyle(track).transform : "none";
+      return (
+        Math.abs(e.scrollLeft) +
+        (transform === "none" ? 0 : new DOMMatrixReadOnly(transform).m41)
+      );
+    });
+  const initial = await pos();
+  await expect.poll(pos, { timeout: 9000 }).toBeGreaterThan(initial + 10);
+  await pause.focus();
+  await pause.press("Space");
+  await expect(
+    page.getByRole("button", { name: "شروع حرکت دسته‌ها" }),
+  ).toBeFocused();
+  const stopped = await pos();
+  await page.waitForTimeout(4200);
+  expect(await pos()).toBe(stopped);
+  await rail.focus();
+  await rail.press("ArrowLeft");
+  await expect.poll(pos).toBeGreaterThan(stopped);
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.reload();
+  await rail.scrollIntoViewIfNeeded();
+  await expect(
+    page.getByRole("button", { name: "توقف حرکت دسته‌ها" }),
+  ).toHaveCount(0);
+  await rail.focus();
+  await rail.press("ArrowLeft");
+  await expect.poll(pos).toBeGreaterThan(0);
+});
+
+test("hero rotates its accent copy without moving actions and keeps buttons equal", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/");
+  const phrase = page.locator(".hero-phrase[data-active=true]");
+  await expect(phrase).toBeVisible();
+  // Exclude the pre-existing initial entrance animation, not the timed rotation.
+  await page.locator(".hero-copy").evaluate(async (el) => {
+    await document.fonts.ready;
+    await Promise.all(
+      el
+        .getAnimations()
+        .filter((a) => Number.isFinite(a.effect?.getTiming().iterations))
+        .map((a) => a.finished.catch(() => {})),
+    );
+  });
+  const first = await phrase.getAttribute("data-phrase");
+  const pos = () => page.locator(".hero-copy .actions").boundingBox();
+  const initial = await pos();
+  const buttons = await page
+    .locator(".hero-copy .actions > a,.hero-copy .actions > button")
+    .evaluateAll((es) =>
+      es.map((e) => ({
+        width: e.getBoundingClientRect().width,
+        height: e.getBoundingClientRect().height,
+      })),
+    );
+  expect(buttons).toHaveLength(2);
+  expect(Math.abs(buttons[0].width - buttons[1].width)).toBeLessThanOrEqual(1);
+  expect(Math.abs(buttons[0].height - buttons[1].height)).toBeLessThanOrEqual(
+    1,
+  );
+  await expect
+    .poll(() => phrase.getAttribute("data-phrase"), { timeout: 11000 })
+    .not.toBe(first);
+  expect(Math.abs((await pos())!.y - initial!.y)).toBeLessThanOrEqual(1);
+  const pause = page.getByRole("button", { name: "توقف تغییر متن" });
+  expect((await pause.boundingBox())!.width).toBeLessThanOrEqual(1);
+  await pause.focus();
+  await pause.press("Space");
+  await expect(
+    page.getByRole("button", { name: "شروع تغییر متن" }),
+  ).toBeVisible();
+  await page.setViewportSize({ width: 320, height: 820 });
+  expect(
+    await page.evaluate(() => document.documentElement.scrollWidth),
+  ).toBeLessThanOrEqual(320);
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.reload();
+  await expect(
+    page.getByRole("button", { name: "توقف تغییر متن" }),
+  ).toHaveCount(0);
+});
+
+test("searchable category dropdown filters Persian options and preserves staged selection", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/browse/");
+  const picker = page.locator(".sidebar .search-select").first();
+  const trigger = picker.getByRole("button", { name: /انتخاب دسته/ });
+  await trigger.click();
+  const search = picker.getByRole("combobox", { name: "جست‌وجوی دسته" });
+  await expect(search).toBeFocused();
+  await search.fill("كيک");
+  const options = picker.getByRole("listbox");
+  await expect(options.getByRole("option")).toHaveCount(1);
+  await expect(options.getByRole("option")).toContainText("کیک");
+  await search.press("Enter");
+  await expect(trigger).toContainText("کیک");
+  await trigger.click();
+  await search.fill("ناموجود ۱۲۳");
+  await expect(picker.getByText("گزینه‌ای پیدا نشد")).toBeVisible();
+  await search.press("Escape");
+  await expect(trigger).toBeFocused();
+  await expect(trigger).toContainText("کیک");
+  await page
+    .locator(".sidebar")
+    .getByRole("button", { name: "نمایش نتایج" })
+    .click();
+  await expect
+    .poll(() => new URL(page.url()).searchParams.get("category"))
+    .toBe("cake");
+  await page.setViewportSize({ width: 320, height: 820 });
+  await page.getByRole("button", { name: "فیلترها", exact: true }).click();
+  const panel = page.getByRole("dialog", { name: "فیلترها" });
+  await panel.getByRole("button", { name: /انتخاب دسته/ }).click();
+  await panel.getByRole("combobox", { name: "جست‌وجوی دسته" }).fill("گیاه");
+  await expect(panel.getByRole("option", { name: /گل، گیاه/ })).toBeVisible();
+  expect(
+    await page.evaluate(() => document.documentElement.scrollWidth),
+  ).toBeLessThanOrEqual(320);
+  await panel.getByRole("combobox", { name: "جست‌وجوی دسته" }).press("Escape");
+  await expect(panel).toBeVisible();
+});
+
+test("category orbit has no reversal or seam and exposes only real category links", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/");
+  const rail = page.locator(".category-rail");
+  await rail.scrollIntoViewIfNeeded();
+  await expect(rail.locator(".category-track")).toBeVisible();
+  await expect(rail).toHaveCSS("mask-image", /linear-gradient/);
+  await expect(rail.getByRole("link")).toHaveCount(9);
+  await expect
+    .poll(() =>
+      rail
+        .locator(".category-track")
+        .evaluate((el) => el.getAnimations().length),
+    )
+    .toBe(1);
+  const result = await rail.evaluate(async (el) => {
+    const track = el.querySelector<HTMLElement>(".category-track")!;
+    const animation = track.getAnimations()[0]!;
+    animation.pause();
+    const duration = Number(animation.effect!.getTiming().duration);
+    const a = track.children[0] as HTMLElement;
+    const b = track.children[9] as HTMLElement;
+    function x(t: number, node: HTMLElement) {
+      animation.currentTime = t;
+      return node.getBoundingClientRect().x;
+    }
+    const early = x(100, a),
+      later = x(500, a);
+    const before = x(duration - 10, b),
+      after = x(duration + 10, a);
+    animation.play();
+    return { early, later, before, after, duration };
+  });
+  expect(result.later).toBeGreaterThan(result.early);
+  expect(Math.abs(result.before - result.after)).toBeLessThan(2);
+  await expect(page.locator(".hero h1")).not.toContainText(/[،.]/);
+});
+
+test("catalog controls form one aligned toolbar and keep the result count clear", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/browse/");
+  const categories = page.getByRole("link", {
+    name: "همه دسته‌ها",
+    exact: true,
+  });
+  const toggle = page.getByRole("button", { name: "بستن فیلترها" });
+  const a = await categories.boundingBox();
+  const b = await toggle.boundingBox();
+  expect(Math.abs(a!.y - b!.y)).toBeLessThanOrEqual(2);
+  await expect(page.locator(".catalog-head").getByRole("status")).toContainText(
+    "۷۱ محصول",
+  );
+  const sidebar = page.locator(".sidebar");
+  const font = (s: string) =>
+    sidebar
+      .locator(s)
+      .first()
+      .evaluate((e) => getComputedStyle(e).fontSize);
+  expect(await font(".search-select-label")).toBe(
+    await font(".filter-group summary"),
+  );
+  expect(await font(".filter-city-field > span")).toBe(
+    await font(".filter-group summary"),
+  );
+  await page.setViewportSize({ width: 320, height: 820 });
+  await expect(
+    page.getByRole("button", { name: "فیلترها", exact: true }),
+  ).toBeVisible();
+  expect(
+    await page.evaluate(() => document.documentElement.scrollWidth),
+  ).toBeLessThanOrEqual(320);
+});
+
+test("popular sort counts real active detail visits and survives reload", async ({
+  page,
+}) => {
+  await page.goto("/listing/?id=L21");
+  await expect(page.locator(".detail")).toBeVisible();
+  await page.goto("/listing/?id=L21");
+  await expect(page.locator(".detail")).toBeVisible();
+  await page.goto("/listing/?id=L05");
+  await expect(page.locator(".detail")).toBeVisible();
+  await page.goto("/browse/");
+  const sort = page.locator("#catalog-sort");
+  await sort.click();
+  await page.getByRole("listbox", { name: "ترتیب محصولات" }).locator('[role="option"][data-value="popular"]').click();
+  await expect(
+    page.locator(".products article").first().locator("a[id]"),
+  ).toHaveAttribute("id", "card-L21");
+  await expect(sort).toHaveAttribute("aria-description", /آمار همین مرورگر/);
+  await expect(page.locator(".catalog-rank-note")).toHaveCount(0);
+  await page.reload();
+  await expect(
+    page.locator(".products article").first().locator("a[id]"),
+  ).toHaveAttribute("id", "card-L21");
+});
+test("confirmed-order sort reflects acceptance without disclosing anyone's request", async ({
+  page,
+}) => {
+  const url = "/listing/?id=L21";
+  await page.goto(url);
+  await page.getByRole("link", { name: "درخواست سفارش" }).click();
+  await page.getByRole("button", { name: /A02/ }).click();
+  await page.getByLabel("مقدار").fill("۱");
+  await page.getByRole("button", { name: "مرور درخواست" }).click();
+  await page.getByRole("button", { name: "ثبت درخواست سفارش" }).click();
+  await expect(page.getByText("در انتظار بررسی")).toBeVisible();
+  await page.getByText("تغییر حساب").click();
+  await page.getByRole("button", { name: /A01/ }).click();
+  await page.getByRole("button", { name: "پذیرش درخواست" }).click();
+  await page.getByRole("dialog").getByText("تأیید").click();
+  await expect(page.getByText("پذیرفته‌شده", { exact: true })).toBeVisible();
+  await page.goto("/login/?intent=account");
+  await page.getByRole("button", { name: /A03/ }).click();
+  await expect(page).toHaveURL(/account/);
+  await page.goto("/browse/?sort=ordered");
+  await expect(
+    page.locator(".products article").first().locator("a[id]"),
+  ).toHaveAttribute("id", "card-L21");
+  await expect(page.locator("#catalog-sort")).toHaveAttribute("aria-description", /فروش واقعی/);
+  await expect(page.locator(".catalog-rank-note")).toHaveCount(0);
+});
+
+test("hero mosaic changes one actual category at a time while retaining clickable links", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/");
+  const mosaic = page.locator(".mosaic");
+  const cards = mosaic.getByRole("link");
+  await expect(cards).toHaveCount(3);
+  const urls = () =>
+    cards.evaluateAll((es) => es.map((e) => e.getAttribute("href")));
+  const before = await urls();
+  await expect.poll(urls, { timeout: 11000 }).not.toEqual(before);
+  const after = await urls();
+  expect(after.filter((v, i) => v !== before[i])).toHaveLength(1);
+  const changed = after.findIndex((v, i) => v !== before[i]);
+  await expect(
+    cards.nth(changed).locator('img:not([aria-hidden="true"])'),
+  ).toBeVisible();
+  await cards.nth(changed).hover();
+  const stable = await urls();
+  await page.waitForTimeout(7500);
+  expect(await urls()).toEqual(stable);
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.reload();
+  await expect(cards).toHaveCount(3);
+  expect(await urls()).toEqual(before);
+});
+
+test("both hero lines fade full phrases independently without layout shifts", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/");
+  const accent = page.locator('.hero-phrase[data-active="true"]');
+  const lead = page.locator('.hero-phrase[data-line="lead"]');
+  await expect(lead).toBeVisible();
+  const first = await accent.getAttribute("data-phrase");
+  const firstLead = await lead.getAttribute("data-phrase");
+  await expect(accent).toHaveText(first!);
+  await expect(lead).toHaveText(firstLead!);
+  await expect(accent).toHaveAttribute("data-phase", "out", { timeout: 8000 });
+  await expect
+    .poll(() => accent.evaluate((e) => +getComputedStyle(e).opacity))
+    .toBeLessThan(0.9);
+  await expect(accent).toHaveText(first!);
+  await expect(lead).toHaveText(firstLead!);
+  await expect(accent).not.toHaveAttribute("data-phrase", first!, {
+    timeout: 3000,
+  });
+  await expect(lead).not.toHaveAttribute("data-phrase", firstLead!, {
+    timeout: 10000,
+  });
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.reload();
+  await expect(accent).toHaveText(first!);
+  await expect(lead).toHaveText(firstLead!);
+  await expect(accent).toHaveCSS("opacity", "1");
+});
+
+test("mosaic image dissolve is gradual and old label stays until new image arrives", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/");
+  const card = page.locator(".mosaic a").first();
+  const before = await card.getAttribute("href");
+  const incoming = card.locator(".mosaic-layer.incoming");
+  await expect(incoming).toBeVisible({ timeout: 12000 });
+  const previous = card.locator(".mosaic-layer.current");
+  const caption = card.locator(".mosaic-caption-label");
+  const oldText = await caption.textContent();
+  await expect(previous).toHaveCSS("opacity", "1");
+  await expect(card).toHaveAttribute("href", before!);
+  await expect
+    .poll(() => incoming.evaluate((e) => Number(getComputedStyle(e).opacity)), {
+      timeout: 2000,
+    })
+    .toBeGreaterThan(0.1);
+  const opacity = await incoming.evaluate((e) =>
+    Number(getComputedStyle(e).opacity),
+  );
+  expect(opacity).toBeLessThan(0.95);
+  await expect
+    .poll(() => caption.evaluate((e) => +getComputedStyle(e).opacity), {
+      timeout: 2000,
+    })
+    .toBeLessThan(0.75);
+  await expect(caption).toHaveText(oldText!);
+  await expect(card).not.toHaveAttribute("href", before!, { timeout: 5000 });
+  await expect(caption).not.toHaveText(oldText!);
+  await expect
+    .poll(() => caption.evaluate((e) => +getComputedStyle(e).opacity), {
+      timeout: 2500,
+    })
+    .toBeCloseTo(1, 2);
+  await expect(card.locator(".mosaic-layer.current")).toHaveCSS("opacity", "1");
+});
+
+test("section links are readable action chips rather than bare underlined text", async ({
+  page,
+}) => {
+  await page.goto("/");
+  const all = page.getByRole("link", { name: /همه دسته‌ها/ });
+  await expect(all).toHaveCSS("text-decoration-line", "none");
+  await expect(all).toHaveCSS("border-radius", "999px");
+  const box = await all.boundingBox();
+  expect(box!.height).toBeGreaterThanOrEqual(44);
+  await all.click();
+  await expect(page).toHaveURL(/categories\/$/);
+});
+
+test("hero aligns opposite edges and secondary section actions share one style", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  for (const width of [320, 390, 768, 1440, 1920]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto("/");
+    await page.evaluate(() => document.fonts.ready);
+    const lead = page.locator('.hero-phrase[data-line="lead"]');
+    const accent = page.locator('.hero-phrase[data-line="accent"]');
+    const title = await page.locator(".hero-heading-motion h1").boundingBox();
+    const right = await lead.boundingBox();
+    const left = await accent.boundingBox();
+    expect(
+      Math.abs(title!.x + title!.width - right!.x - right!.width),
+    ).toBeLessThanOrEqual(1);
+    expect(Math.abs(title!.x - left!.x)).toBeLessThanOrEqual(1);
+    const style = (selector: string) =>
+      page.locator(selector).evaluate((el) => {
+        const css = getComputedStyle(el);
+        return [
+          css.minHeight,
+          css.borderRadius,
+          css.backgroundColor,
+          css.color,
+          css.borderColor,
+          css.fontSize,
+          css.fontWeight,
+          css.padding,
+          getComputedStyle(el.querySelector("svg")!).width,
+        ];
+      });
+    const category = await style(".category-rail-header .section-link");
+    expect(await style(".maker-expand")).toEqual(category);
+    expect(await style('a[href="/browse/?panel=1"]')).toEqual(category);
+    await page.goto("/browse/");
+    const filter = page.locator(".catalog-tools .filter-bar button:visible");
+    await expect(filter).toHaveCount(1);
+    await expect(filter).toHaveClass(/section-link/);
+    await expect(page.locator(".catalog-categories-link")).toHaveCSS(
+      "background-color",
+      category[2],
+    );
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+    ).toBeLessThanOrEqual(width);
+  }
+});
+
+test("home has a centered catalog CTA, clear seller invitation and complete public footer", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  for (const width of [320, 390, 768, 1440, 1920]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto("/");
+    const cta = page.getByRole("link", { name: "دیدن همه محصولات" });
+    await expect(cta).toHaveAttribute("href", "/browse/");
+    const row = await page.locator(".more-products-action").boundingBox();
+    const box = await cta.boundingBox();
+    expect(
+      Math.abs(row!.x + row!.width / 2 - box!.x - box!.width / 2),
+    ).toBeLessThanOrEqual(1);
+    expect(box!.height).toBeGreaterThanOrEqual(54);
+    await expect(
+      page.locator(".home-seller-cta").getByRole("link", { name: "ثبت آگهی" }),
+    ).toHaveAttribute("href", /login\/\?intent=publish/);
+    const footer = page.locator("footer.market-footer");
+    await footer.scrollIntoViewIfNeeded();
+    await expect(
+      footer.getByRole("link", { name: "دسته‌بندی محصولات" }),
+    ).toHaveAttribute("href", "/categories/");
+    await expect(
+      footer.getByRole("link", { name: "مرور بازار" }),
+    ).toHaveAttribute("href", "/browse/");
+    await expect(
+      footer.getByRole("link", { name: "ایجاد آگهی" }),
+    ).toHaveAttribute("href", "/publish/");
+    await page.evaluate(() =>
+      window.scrollTo(0, document.documentElement.scrollHeight),
+    );
+    const bottom = await page.locator(".market-footer-bottom").boundingBox();
+    if (width < 1024) {
+      const nav = await page.locator(".mobile").boundingBox();
+      expect(bottom!.y + bottom!.height).toBeLessThanOrEqual(nav!.y + 1);
+    }
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+    ).toBeLessThanOrEqual(width);
+    await cta.click();
+    await expect(page).toHaveURL(/browse\/$/);
+    await expect(page.locator("footer.market-footer")).toBeVisible();
+    await page.goto("/account/");
+    await expect(page.locator("footer.market-footer")).toHaveCount(0);
+  }
+});
+
+test("maker cards distinguish identity, actual product count, sample and price at narrow and wide sizes", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  for (const width of [320, 390, 768, 1440, 1920]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto("/");
+    await page.goto("/makers/");
+    const card = page.locator(".maker-spot").filter({ hasText: "نخ و نقش" });
+    await expect(card.locator(".spot-identity h3")).toHaveText("نخ و نقش");
+    await expect(card.locator(".spot-city")).toHaveText("اصفهان");
+    await expect(card.locator(".spot-count")).toHaveText("۴ محصول");
+    await expect(card.locator(".spot-product-label")).toHaveText(
+      "از محصولات این سازنده",
+    );
+    await expect(card.locator(".spot-product-title")).not.toBeEmpty();
+    await expect(card.locator(".spot-price")).toContainText("تومان");
+    expect(
+      await card
+        .locator(".spot-info")
+        .evaluate((e) => e.scrollWidth - e.clientWidth),
+    ).toBeLessThanOrEqual(1);
+    if (width <= 480) {
+      const photo = await card.locator(".spot-photo").boundingBox();
+      const info = await card.locator(".spot-info").boundingBox();
+      expect(info!.y).toBeGreaterThan(photo!.y + photo!.height);
+    }
+    await card.getByRole("link", { name: "مشاهده محصولات نخ و نقش" }).click();
+    await expect(page.locator(".maker-profile-meta")).toContainText(
+      "۴ محصول فعال",
+    );
+    await expect(page.locator(".products article")).toHaveCount(4);
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+    ).toBeLessThanOrEqual(width);
+  }
+});
+
+test("filter labels, values and disclosure headings use identical computed typography and geometry", async ({
+  page,
+}) => {
+  for (const width of [320, 390, 768, 1440, 1920]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto("/browse/");
+    if (width < 1024)
+      await page.getByRole("button", { name: "فیلترها", exact: true }).click();
+    const panel = page.locator(".filters:visible");
+    await expect(panel).toHaveCount(1);
+    const records = await panel.evaluate((f) =>
+      [
+        ...f.querySelectorAll(
+          ".search-select-label,.search-select-trigger,.search-select-trigger > span,.filter-city-field > span,.filter-city-field button,.filter-group > summary,.filter-group > summary > span",
+        ),
+      ]
+        .filter((e) => e.getBoundingClientRect().width > 0)
+        .map((e) => {
+          const c = getComputedStyle(e);
+          return [
+            c.fontFamily,
+            c.fontSize,
+            c.fontWeight,
+            c.lineHeight,
+            c.color,
+          ];
+        }),
+    );
+    expect(records.length).toBeGreaterThanOrEqual(10);
+    expect(new Set(records.map((r) => JSON.stringify(r))).size).toBe(1);
+    const height = await panel
+      .locator(".search-select-trigger")
+      .first()
+      .boundingBox();
+    for (const el of await panel
+      .locator(".filter-city-field button,.filter-group")
+      .all()) {
+      const box = await el.boundingBox();
+      expect(Math.abs(box!.height - height!.height)).toBeLessThanOrEqual(1);
+    }
+    await panel.locator(".filter-group").first().locator("summary").click();
+    await expect(panel.locator(".filter-group").first()).toHaveAttribute(
+      "open",
+      "",
+    );
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+    ).toBeLessThanOrEqual(width);
+  }
+});
+
+test("support FAQ and local tickets are reachable, persistent and account isolated", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 900 });
+  await page.goto("/");
+  await page
+    .locator("footer")
+    .getByRole("link", { name: "راهنما و پشتیبانی" })
+    .click();
+  await expect(
+    page.getByRole("heading", { name: "راهنما و پشتیبانی" }),
+  ).toBeVisible();
+  await page.locator(".support-faq-list summary").first().click();
+  await expect(
+    page.locator(".support-faq-list details").first(),
+  ).toHaveAttribute("open", "");
+  await page.getByRole("link", { name: "ورود به حساب" }).click();
+  await page.getByRole("button", { name: /A01/ }).click();
+  await expect(page).toHaveURL(/account\/$/);
+  await expect(page.getByRole("button", {name:"خروج"})).toBeVisible();
+  await page.goto("/support/");
+  await page
+    .getByRole("combobox", { name: "موضوع", exact: true })
+    .selectOption("مشکل فنی");
+  await page.getByLabel("عنوان", { exact: true }).fill("ایراد ذخیره محصول");
+  await page
+    .getByLabel("توضیح مشکل", { exact: true })
+    .fill("در هنگام ثبت آگهی مشکلی مشاهده شد.");
+  await page.getByRole("button", { name: "ذخیره درخواست" }).click();
+  await expect(page.locator(".support-status")).toContainText(
+    "درخواست در همین مرورگر ذخیره شد",
+  );
+  await page.reload();
+  await expect(page.locator(".support-ticket")).toHaveCount(1);
+  await expect(
+    page.getByText("ایراد ذخیره محصول", { exact: true }),
+  ).toBeVisible();
+  await page.goto("/login/");
+  await page.getByRole("button", { name: /A02/ }).click();
+  await expect(page).toHaveURL(/account\/$/);
+  await expect(page.getByRole("button", {name:"خروج"})).toBeVisible();
+  await page.goto("/support/");
+  await expect(page.getByRole("combobox", { name: "موضوع", exact: true })).toBeVisible();
+  await expect(page.locator(".support-ticket")).toHaveCount(0);
+  expect(
+    await page.evaluate(() => document.documentElement.scrollWidth),
+  ).toBeLessThanOrEqual(390);
+});
+
+test("public pages remove redundant demo branding and hero shows six phrases per line", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/");
+  await expect(page.locator("header")).not.toContainText(/نسخه[ٔ‌ ]*نمایشی/);
+  await expect(page.locator("footer")).not.toContainText(/نسخه[ٔ‌ ]*نمایشی/);
+  await expect(
+    page.locator(".hero-phrase-stack.lead .hero-phrase-measure"),
+  ).toHaveCount(6);
+  await expect(
+    page.locator(".hero-phrase-stack.accent .hero-phrase-measure"),
+  ).toHaveCount(6);
+  await expect(page.locator(".mosaic-layer.incoming").first()).toBeAttached({
+    timeout: 5000,
+  });
+  const description = page.locator(".hero-copy > p");
+  await expect(description).toHaveCSS("text-align", "center");
+  const card = await page.locator(".hero-copy").boundingBox();
+  const actions = await page.locator(".hero-copy .actions").boundingBox();
+  expect(
+    Math.abs(card!.x + card!.width / 2 - actions!.x - actions!.width / 2),
+  ).toBeLessThanOrEqual(1);
+});
+
+async function chooseListingLeaf(page: import("@playwright/test").Page, value: string) { await page.locator("#leaf").click(); await page.locator('.listing-editor [role="option"][data-value="'+value+'"]').click(); }
+
+async function chooseListingCity(page: import("@playwright/test").Page, value: string) {
+  await page.locator("#city").click();
+  const d = page.getByRole("dialog", { name: "انتخاب شهر" });
+  await d.getByRole("searchbox").fill(value);
+  await d.getByRole("radio", { name: value, exact: true }).check();
+  await d.getByRole("button", { name: "تأیید شهر", exact: true }).click();
+  await expect(page.locator("#city")).toHaveAttribute("data-value", value);
+}
+
+test("expanded maker photos, new catalog images and brand mark are rendered", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+  await expect(page.locator(".toolbar .brand img")).toHaveAttribute("src","/brand-mark.svg");
+  await expect.poll(()=>page.locator(".toolbar .brand img").evaluate((e:HTMLImageElement)=>e.naturalWidth)).toBeGreaterThan(0);
+  await page.getByRole("link",{name:"همه سازنده‌ها"}).click();
+  await expect(page.locator(".makers-directory .maker-spot")).toHaveCount(18);
+  await expect(page.locator('.makers-directory img[src="/photos/maker-M10.webp"]').first()).toBeVisible();
+  await page.getByRole("searchbox",{name:"جست‌وجوی سازنده‌ها"}).fill("نام غیرقابل تطبیق ۸۹۷");
+  await expect(page.getByText("سازنده‌ای پیدا نشد")).toBeVisible();
+  await page.goto("/listing/?id=L37");
+  const image=page.locator('img[src="/photos/9.webp"]').first();
+  await expect(image).toBeVisible();
+  await expect.poll(()=>image.evaluate((e:HTMLImageElement)=>e.naturalWidth)).toBeGreaterThan(0);
+  await expect(page.locator('img[src="/photos/maker-M10.webp"]').first()).toBeVisible();
+});
+test("sample conversations and requests are visible only to their two example accounts", async ({page}) => {
+  for (const id of ["A10","A11"]) {
+    await page.goto("/login/?intent=inbox");
+    await page.getByRole("button",{name:new RegExp(id)}).click();
+    await expect(page).toHaveURL(/inbox\/$/);
+    await expect(page.locator(".threadRow")).toHaveCount(4);
+    await expect(page.locator(".inbox-open-badge")).toHaveCount(2);
+    await page.locator(".threadRow").first().click();
+    await expect(page.locator(".bubble").first()).toBeVisible();
+    for(const role of ["sent","received"]){
+      await page.goto("/requests/?view="+role);
+      const rows=page.locator(".threadRow");
+      await expect(rows).toHaveCount(1);
+      await expect(rows).toContainText("در انتظار بررسی");
+      await rows.click();
+      await expect(page.locator(".order")).toBeVisible();
+    }
+  }
+  await page.goto("/login/?intent=inbox");
+  await page.getByRole("button",{name:/A01/}).click();
+  await expect(page).toHaveURL(/inbox\/$/);
+  await expect(page.locator(".threadRow")).toHaveCount(0);
+  for(const role of ["sent","received"]){
+    await page.goto("/requests/?view="+role);
+    await expect(page.locator(".threadRow")).toHaveCount(0);
+  }
+});
+
+test("mobile header hides saved link, hero description and keeps saved access", async ({page}) => {
+  await page.setViewportSize({width:390,height:844});
+  await page.goto("/");
+  await expect(page.locator(".toolbar .header-saved-link")).toBeHidden();
+  await expect(page.locator(".hero-copy>p")).toBeHidden();
+  await expect(page.locator(".market-footer .footer-mobile-saved")).toBeVisible();
+  await page.setViewportSize({width:1440,height:900});
+  await expect(page.locator(".toolbar .header-saved-link")).toBeVisible();
+  await expect(page.locator(".hero-copy>p")).toBeVisible();
+});
+test("maker directory search has only one visible focus ring", async ({page}) => {
+  await page.goto("/makers/");
+  const input = page.getByRole("searchbox",{name:"جست‌وجوی سازنده‌ها"});
+  await input.focus();
+  await expect(input).toHaveCSS("box-shadow","none");
+  await expect(input).toHaveCSS("outline-style","none");
+  await expect(page.locator(".makers-directory-search")).toHaveCSS("outline-style","solid");
+});
+
+
+test("home support card is reachable on narrow and wide screens", async ({ page }) => {
+  for (const width of [320, 1440]) {
+    await page.setViewportSize({ width, height: 820 });
+    await page.goto("/");
+    const support = page.locator(".home-support-cta");
+    await expect(support.getByRole("heading", {name:"نیاز به راهنمایی داری؟"})).toBeVisible();
+    await support.getByRole("link",{name:"راهنما و پشتیبانی"}).click();
+    await expect(page).toHaveURL(/support\//);
+  }
+});
+
+test("numeric amount and order fields display Persian digits for Latin or Arabic input", async ({page}) => {
+  await page.goto("/login/");
+  await page.getByRole("button",{name:/A02/}).click();
+  await expect(page).toHaveURL(/account\//);
+  await page.goto("/edit/?id=L05");
+  await page.getByRole("button",{name:"ادامه",exact:true}).click();
+  const amount = page.locator("#amount");
+  await expect(amount).toHaveValue("۲۸۰۰۰۰");
+  await amount.fill("250000");
+  await expect(amount).toHaveValue("۲۵۰۰۰۰");
+  await amount.fill("٢٦٠٠٠٠");
+  await expect(amount).toHaveValue("۲۶۰۰۰۰");
+  await page.goto("/request/?listing=L21");
+  const qty=page.locator("#quantity"), date=page.locator("#date");
+  await qty.fill("2");
+  await expect(qty).toHaveValue("۲");
+  await date.fill("1406/01/15");
+  await expect(date).toHaveValue("۱۴۰۶/۰۱/۱۵");
+});
+
+
+test("catalog toolbar keeps desktop controls on one row and mobile controls edge aligned", async ({page}) => {
+  await page.emulateMedia({reducedMotion:"reduce"});
+  for (const width of [1795,1440,1024,900,390,360,320]) {
+    await page.setViewportSize({width,height:880});
+    await page.goto("/browse/");
+    const filter = page.locator(".catalog-tools .filter-bar button:visible");
+    const category = page.locator(".catalog-categories-link");
+    const sort = page.locator("#catalog-sort");
+    await expect(filter).toHaveCount(1);
+    await expect(sort).toBeVisible();
+    const check = async () => {
+      const [f,c,o] = [await filter.boundingBox(),await category.boundingBox(),await sort.boundingBox()];
+      expect(f).not.toBeNull(); expect(c).not.toBeNull(); expect(o).not.toBeNull();
+      expect(Math.abs(f!.y-c!.y)).toBeLessThanOrEqual(1);
+      expect(f!.x).toBeGreaterThan(c!.x);
+      if(width>=1024){
+        expect(Math.abs(f!.y-o!.y)).toBeLessThanOrEqual(1);
+        expect(c!.x).toBeGreaterThan(o!.x);
+        expect(Math.abs(f!.height-o!.height)).toBeLessThanOrEqual(1);
+        expect(Math.abs(c!.height-o!.height)).toBeLessThanOrEqual(1);
+      } else {
+        expect(Math.abs(f!.width-c!.width)).toBeLessThanOrEqual(1);
+        expect(Math.abs(o!.x-c!.x)).toBeLessThanOrEqual(1);
+        expect(Math.abs(o!.x+o!.width-f!.x-f!.width)).toBeLessThanOrEqual(1);
+        expect(o!.y).toBeGreaterThanOrEqual(Math.max(f!.y+f!.height,c!.y+c!.height));
+      }
+    };
+    await check();
+    if(width===320){
+      await page.evaluate(()=>document.documentElement.style.fontSize="200%");
+      await check();
+    }
+  }
+});

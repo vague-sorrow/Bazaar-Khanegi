@@ -1,0 +1,55 @@
+npm notice run e2e
+npm notice run playwright test -g DEMO-03|restore scroll --repeat-each=12 --output=test-results/history-before
+
+Running 24 tests using 2 workers
+
+(node:20184) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:33988) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  1 tests\e2e\app.spec.ts:90:1 › mobile panel, DEMO-03, keyboard and back (3.5s)
+  ok  2 tests\e2e\app.spec.ts:90:1 › mobile panel, DEMO-03, keyboard and back (3.9s)
+  ok  3 tests\e2e\app.spec.ts:123:1 › restore scroll and focus after returning from detail (1.9s)
+  ok  4 tests\e2e\app.spec.ts:123:1 › restore scroll and focus after returning from detail (2.0s)
+(node:31864) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:39216) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  5 tests\e2e\app.spec.ts:90:1 › mobile panel, DEMO-03, keyboard and back (5.1s)
+  ok  6 tests\e2e\app.spec.ts:90:1 › mobile panel, DEMO-03, keyboard and back (5.3s)
+  ok  7 tests\e2e\app.spec.ts:123:1 › restore scroll and focus after returning from detail (2.7s)
+  ok  8 tests\e2e\app.spec.ts:123:1 › restore scroll and focus after returning from detail (2.2s)
+(node:37928) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:39776) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  9 tests\e2e\app.spec.ts:90:1 › mobile panel, DEMO-03, keyboard and back (3.7s)
+  ok 11 tests\e2e\app.spec.ts:123:1 › restore scroll and focus after returning from detail (2.4s)
+  ok 10 tests\e2e\app.spec.ts:90:1 › mobile panel, DEMO-03, keyboard and back (4.7s)
+  ok 12 tests\e2e\app.spec.ts:123:1 › restore scroll and focus after returning from detail (2.6s)
+(node:40276) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:40688) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 13 tests\e2e\app.spec.ts:90:1 › mobile panel, DEMO-03, keyboard and back (3.4s)
+  ok 15 tests\e2e\app.spec.ts:123:1 › restore scroll and focus after returning from detail (2.4s)
+  ok 14 tests\e2e\app.spec.ts:90:1 › mobile panel, DEMO-03, keyboard and back (4.2s)
+  ok 16 tests\e2e\app.spec.ts:123:1 › restore scroll and focus after returning from detail (2.6s)
+(node:40156) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:14312) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 17 tests\e2e\app.spec.ts:90:1 › mobile panel, DEMO-03, keyboard and back (3.2s)
+  ok 18 tests\e2e\app.spec.ts:90:1 › mobile panel, DEMO-03, keyboard and back (3.3s)
+  ok 19 tests\e2e\app.spec.ts:123:1 › restore scroll and focus after returning from detail (2.1s)
+  ok 20 tests\e2e\app.spec.ts:123:1 › restore scroll and focus after returning from detail (2.9s)
+(node:20728) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:40704) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 21 tests\e2e\app.spec.ts:90:1 › mobile panel, DEMO-03, keyboard and back (3.6s)
+  ok 22 tests\e2e\app.spec.ts:90:1 › mobile panel, DEMO-03, keyboard and back (3.3s)
+  ok 23 tests\e2e\app.spec.ts:123:1 › restore scroll and focus after returning from detail (2.1s)
+  ok 24 tests\e2e\app.spec.ts:123:1 › restore scroll and focus after returning from detail (2.2s)
+
+  24 passed (1.1m)

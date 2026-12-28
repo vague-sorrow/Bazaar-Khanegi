@@ -1,0 +1,200 @@
+/* An anchored sort menu. Its panel is a sibling of the trigger, not an
+   OS picker, so RTL boundaries stay aligned at all viewport widths. */
+.catalog-toolbar .catalog-sort {
+  position: relative;
+  flex: 0 0 auto;
+  width: min(100%, 225px);
+  min-width: 0;
+  z-index: 5;
+}
+.catalog-toolbar .catalog-sort-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 11px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--paper);
+  color: var(--ink);
+  text-align: start;
+  font-size: 0.86rem;
+  font-weight: 650;
+}
+.catalog-sort-trigger .catalog-sort-label {
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 500;
+  flex: none;
+}
+.catalog-sort-trigger .catalog-sort-value {
+  flex: 1 1 auto;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+.catalog-sort-trigger > svg {
+  color: var(--brick);
+  flex: none;
+  transition: rotate var(--ease);
+}
+.catalog-sort-trigger[aria-expanded="true"] > svg {
+  rotate: 180deg;
+}
+.catalog-toolbar .catalog-sort .catalog-sort-panel {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-start: calc(100% + 5px);
+  z-index: 8;
+  max-block-size: min(310px, 50dvh);
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 6px;
+  display: grid;
+  gap: 3px;
+  box-sizing: border-box;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  background: var(--paper);
+  box-shadow: 0 12px 30px #35271f24;
+  scrollbar-color: var(--scroll-thumb, var(--border)) transparent;
+  scrollbar-width: thin;
+}
+.catalog-sort-panel [role="option"] {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  min-height: 42px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--ink);
+  font-size: 0.85rem;
+  font-weight: 500;
+  padding: 7px 8px;
+  text-align: start;
+}
+.catalog-sort-panel [role="option"][aria-selected="true"] {
+  background: var(--selected);
+  color: var(--brick);
+  font-weight: 650;
+}
+.catalog-sort-panel [role="option"]:focus-visible {
+  border-color: var(--brick);
+  outline: 2px solid var(--brick);
+  outline-offset: -2px;
+}
+.catalog-sort-panel [role="option"] > svg {
+  color: var(--brick);
+  flex: none;
+}
+@media (max-width: 767px) {
+  .catalog-toolbar .catalog-sort {
+    width: min(100%, 225px);
+    justify-self: center;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .catalog-sort-trigger > svg {
+    transition: none;
+  }
+}
+@media (forced-colors: active) {
+  .catalog-sort-panel [role="option"][aria-selected="true"] {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+  .catalog-sort-panel [role="option"]:focus-visible {
+    outline-color: Highlight;
+  }
+}
+
+/* Treat the three catalog controls as a single ordered toolbar on desktop;
+   on smaller screens use one coherent edge-to-edge 2 + 1 control group. */
+@media (min-width: 1024px) {
+  .catalog-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .catalog-toolbar > .catalog-tools {
+    display: flex;
+    flex: 0 0 auto;
+    width: max-content;
+    max-width: 100%;
+    margin-inline-start: auto;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 10px;
+  }
+  .catalog-toolbar > .catalog-tools > .filter-bar {
+    display: flex;
+    flex: 0 1 auto;
+    width: auto;
+    min-width: 0;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 10px;
+  }
+  .catalog-toolbar > .catalog-tools > .filter-bar > .section-link {
+    flex: 0 1 auto;
+    width: auto;
+    min-width: 0;
+    min-height: 48px;
+    white-space: normal;
+  }
+  .catalog-toolbar > .catalog-tools > .catalog-sort {
+    flex: 0 1 225px;
+    width: 225px;
+  }
+  .catalog-toolbar .catalog-sort-trigger {
+    min-height: 48px;
+  }
+}
+@media (max-width: 1023px) {
+  .catalog-toolbar {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    width: 100%;
+    gap: 10px;
+  }
+  .catalog-toolbar > .catalog-tools {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    width: 100%;
+    max-width: 100%;
+    gap: 8px;
+    justify-items: stretch;
+  }
+  .catalog-toolbar > .catalog-tools > .filter-bar {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+    min-width: 0;
+    gap: 8px;
+    justify-items: stretch;
+    align-items: stretch;
+  }
+  .catalog-toolbar > .catalog-tools > .filter-bar > .section-link {
+    width: 100%;
+    min-width: 0;
+    min-height: 48px;
+    justify-content: center;
+    padding-inline: 6px;
+    white-space: normal;
+  }
+  .catalog-toolbar > .catalog-tools > .catalog-sort {
+    width: 100%;
+    max-width: 100%;
+    justify-self: stretch;
+  }
+  .catalog-toolbar .catalog-sort-trigger {
+    min-height: 48px;
+  }
+}

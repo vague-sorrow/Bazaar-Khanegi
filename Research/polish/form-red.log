@@ -1,0 +1,70 @@
+npm notice run e2e
+npm notice run playwright test -g readable category|bilingual order --output=test-results/form-red
+
+Running 2 tests using 1 worker
+
+(node:12068) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 tests\e2e\app.spec.ts:1233:1 › polish: readable category, local filename and profile upload at 200% (5.6s)
+(node:39836) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  2 tests\e2e\app.spec.ts:1256:1 › polish: bilingual order note follows its first word in review (6.0s)
+
+
+  1) tests\e2e\app.spec.ts:1233:1 › polish: readable category, local filename and profile upload at 200% 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator:  locator('#leaf option:checked')
+    Expected: "دفتر و کارت"
+    Received: "هنر و لوازم‌تحریر دست‌ساز / دفتر و کارت"
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveText" locator('#leaf option:checked') with timeout 5000ms
+      - waiting for locator('#leaf option:checked')
+        14 × locator resolved to <option value="art.stationery">هنر و لوازم‌تحریر دست‌ساز / دفتر و کارت</option>
+           - unexpected value "هنر و لوازم‌تحریر دست‌ساز / دفتر و کارت"
+
+
+      1237 |  await page.locator("#leaf").selectOption("art.stationery");
+      1238 |  await page.evaluate(()=>document.documentElement.style.fontSize="200%");
+    > 1239 |  await expect(page.locator("#leaf option:checked")).toHaveText("دفتر و کارت");
+           |                                                     ^
+      1240 |  await expect(page.locator("#leaf-path")).toContainText("هنر و لوازم‌تحریر دست‌ساز / دفتر و کارت");
+      1241 |  const name="camera-"+ "123456789".repeat(7)+".webp";
+      1242 |  const file={name,mimeType:"image/webp",buffer:await readFile("public/photos/0-sm.webp")};
+        at D:\Starcoach-Marketplace\tests\e2e\app.spec.ts:1239:53
+
+    Error Context: test-results\form-red\app-polish-readable-catego-3aec2--and-profile-upload-at-200-\error-context.md
+
+  2) tests\e2e\app.spec.ts:1256:1 › polish: bilingual order note follows its first word in review ──
+
+    Error: expect(locator).toHaveCSS(expected) failed
+
+    Locator:  getByLabel(/یادداشت/)
+    Expected: "ltr"
+    Received: "rtl"
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveCSS" getByLabel(/یادداشت/) with timeout 5000ms
+      - waiting for getByLabel(/یادداشت/)
+        14 × locator resolved to <textarea>ABC 123 تهران</textarea>
+           - unexpected value "rtl"
+
+
+      1261 |  const note=page.getByLabel(/یادداشت/);
+      1262 |  await note.fill("ABC 123 تهران");
+    > 1263 |  await expect(note).toHaveCSS("direction","ltr");
+           |                     ^
+      1264 |  await page.getByRole("button",{name:"مرور درخواست"}).click();
+      1265 |  await expect(page.locator("bdi").filter({hasText:"ABC 123 تهران"})).toHaveCSS("direction","ltr");
+      1266 | });
+        at D:\Starcoach-Marketplace\tests\e2e\app.spec.ts:1263:21
+
+    Error Context: test-results\form-red\app-polish-bilingual-order-6c298-ws-its-first-word-in-review\error-context.md
+
+  2 failed
+    tests\e2e\app.spec.ts:1233:1 › polish: readable category, local filename and profile upload at 200% 
+    tests\e2e\app.spec.ts:1256:1 › polish: bilingual order note follows its first word in review ───

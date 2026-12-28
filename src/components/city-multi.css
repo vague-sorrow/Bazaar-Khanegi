@@ -1,0 +1,78 @@
+/* Scope multi-city controls to the picker; keep its existing palette and modal geometry. */
+.city-multi-dialog .city-multi-selection {
+  display: grid;
+  gap: 4px;
+}
+.city-multi-dialog .city-multi-summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.city-multi-dialog .city-reset {
+  min-height: 44px;
+  padding: 4px 10px;
+  border: none;
+  background: transparent;
+  color: var(--brick);
+  font-size: 0.82rem;
+  text-decoration: underline;
+}
+.city-multi-dialog .city-selected-chips {
+  display: flex;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 5px;
+  overflow: auto;
+  max-block-size: min(16dvh, 96px);
+  padding: 3px 4px 4px;
+  flex: none;
+}
+.city-multi-dialog .city-selected-chips button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+  min-height: 44px;
+  max-inline-size: 100%;
+  padding: 5px 10px;
+  background: var(--selected);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  color: var(--brick);
+  font-size: 0.82rem;
+  line-height: 1.4;
+}
+.city-multi-dialog .city-selected-chips button span {
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.city-multi-dialog .city-selected-chips button svg {
+  flex: none;
+}
+.city-multi-dialog .city-option input {
+  flex: none;
+}
+@container (max-width: 22em) {
+  .city-multi-dialog .city-multi-summary {
+    flex-wrap: nowrap;
+  }
+  .city-multi-dialog .city-multi-selection strong {
+    white-space: nowrap;
+  }
+  .city-multi-dialog .city-reset {
+    font-size: 0.68rem;
+    padding-inline: 4px;
+    white-space: nowrap;
+  }
+  .city-multi-dialog .city-selected-chips {
+    flex-wrap: nowrap;
+    max-block-size: 52px;
+  }
+  .city-multi-dialog .city-selected-chips button {
+    flex: none;
+    padding: 3px 6px;
+    font-size: 0.68rem;
+  }
+}

@@ -1,0 +1,302 @@
+/* Help centre — same theme, no changes to other pages. */
+.support-page {
+  width: min(100%, 1120px);
+  margin: 0 auto;
+  padding-block: 12px 36px;
+}
+.support-hero {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: clamp(18px, 4vw, 36px);
+  background: linear-gradient(125deg, var(--sand), var(--paper));
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  margin-bottom: 20px;
+}
+.support-hero-icon {
+  width: 64px;
+  height: 64px;
+  border-radius: 20px;
+  display: grid;
+  place-items: center;
+  background: var(--paper);
+  color: var(--brick);
+  border: 1px solid var(--line);
+  flex: none;
+}
+.support-hero-icon svg {
+  width: 34px;
+  height: 34px;
+}
+.support-hero h1 {
+  margin: 0 0 8px;
+  line-height: 1.4;
+}
+.support-hero p,
+.support-muted {
+  color: var(--muted);
+  margin: 0;
+  line-height: 1.8;
+}
+.support-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+  gap: 18px;
+  align-items: start;
+}
+.support-right {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+}
+.support-panel {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: clamp(16px, 2.5vw, 26px);
+  min-width: 0;
+  margin: 0;
+}
+.support-panel h2 {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0 0 7px;
+  line-height: 1.5;
+}
+.support-panel h2 svg {
+  color: var(--brick);
+  width: 22px;
+  height: 22px;
+  flex: none;
+}
+.support-faq-list {
+  display: grid;
+  gap: 10px;
+  margin-top: 18px;
+}
+.support-faq-list > details,
+.support-ticket {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--paper);
+}
+.support-faq-list summary,
+.support-ticket summary {
+  cursor: pointer;
+  padding: 12px 14px;
+  min-height: 48px;
+  font-weight: 650;
+  border: 0;
+  background: var(--sand);
+  color: var(--ink);
+  border-radius: 13px;
+}
+.support-faq-list details[open] summary,
+.support-ticket[open] summary {
+  border-radius: 13px 13px 0 0;
+  border-bottom: 1px solid var(--line);
+}
+.support-faq-list details p {
+  margin: 12px 14px 4px;
+  line-height: 1.9;
+  color: var(--muted);
+}
+.support-faq-list details a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 14px 12px;
+  min-height: 44px;
+  color: var(--brick);
+  font-weight: 650;
+  text-decoration: none;
+}
+.support-faq-list details a svg {
+  width: 16px;
+  height: 16px;
+}
+.support-compose form {
+  display: grid;
+  gap: 12px;
+  margin-top: 18px;
+}
+.support-field {
+  display: grid;
+  gap: 6px;
+  color: var(--ink);
+  font-size: 0.94rem;
+  line-height: 1.6;
+  font-weight: 650;
+}
+.support-field :is(input, select, textarea) {
+  width: 100%;
+  min-height: 48px;
+  border: 1px solid var(--control-border, var(--line));
+  border-radius: 14px;
+  padding: 10px 12px;
+  color: var(--ink);
+  background: var(--paper);
+  font-family: inherit;
+  font-size: 0.94rem;
+  line-height: 1.6;
+  font-weight: 450;
+}
+.support-field textarea {
+  min-height: 115px;
+  resize: vertical;
+}
+.support-count {
+  text-align: end;
+  color: var(--muted);
+  margin-top: -7px;
+}
+.support-warning,
+.support-local {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  padding: 12px;
+  border-radius: 14px;
+  color: var(--muted);
+  background: var(--sand);
+  border: 1px solid var(--line);
+  font-size: 0.86rem;
+  line-height: 1.8;
+  margin: 0;
+}
+.support-warning svg,
+.support-local svg {
+  width: 20px;
+  height: 20px;
+  color: var(--brick);
+  flex: none;
+  margin-top: 2px;
+}
+.support-local p {
+  margin: 4px 0 0;
+}
+.support-local strong {
+  color: var(--ink);
+}
+.support-submit {
+  min-height: 48px;
+  width: 100%;
+}
+.support-status,
+.support-error {
+  margin: 0;
+  padding: 10px;
+  border-radius: 12px;
+  line-height: 1.7;
+}
+.support-status {
+  background: var(--sand);
+  color: var(--ink);
+}
+.support-error {
+  border: 1px solid var(--brick);
+  color: var(--brick);
+}
+.support-history h2 {
+  justify-content: space-between;
+}
+.support-number,
+.support-tag {
+  background: var(--sand);
+  color: var(--brick);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 3px 10px;
+  font-size: 0.78rem;
+  font-weight: 650;
+  white-space: nowrap;
+}
+.support-empty {
+  padding: 14px;
+  border-radius: 14px;
+  border: 1px dashed var(--line);
+  color: var(--muted);
+  margin: 14px 0 0;
+  line-height: 1.8;
+}
+.support-entries {
+  display: grid;
+  gap: 9px;
+  margin-top: 14px;
+}
+.support-ticket summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.support-ticket summary > span:first-child {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.support-ticket summary strong,
+.support-ticket summary small {
+  display: block;
+}
+.support-ticket summary small {
+  color: var(--muted);
+  font-weight: 450;
+  margin-top: 5px;
+}
+.support-ticket .support-tag {
+  background: var(--paper);
+}
+.support-note {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  padding: 12px 14px 0;
+  margin: 0;
+  color: var(--ink);
+  line-height: 1.8;
+}
+.support-code {
+  display: block;
+  padding: 8px 14px 14px;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+.support-guest p {
+  color: var(--muted);
+  line-height: 1.8;
+  margin: 10px 0 18px;
+}
+.support-guest a {
+  width: 100%;
+}
+@media (max-width: 767px) {
+  .support-page {
+    padding-top: 0;
+  }
+  .support-layout {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .support-hero {
+    gap: 12px;
+    align-items: flex-start;
+  }
+  .support-hero-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+  }
+  .support-hero-icon svg {
+    width: 26px;
+    height: 26px;
+  }
+  .support-hero h1 {
+    font-size: 1.4rem;
+  }
+  .support-ticket .support-tag {
+    white-space: normal;
+  }
+}
