@@ -9,11 +9,12 @@ import {
   ClipboardList,
 } from "lucide-react";
 import { useEffect, useState, useRef } from "react";
-import { useRouter, useSearchParams } from "next/navigation";
-import Link from "next/link";
+import { useSearchParams } from "next/navigation";
+import { useMarketRouter as useRouter } from "@/components/navigation-feedback";
+import Link from "@/components/navigation-feedback";
 import { useMarket } from "../providers";
 import { SignIn } from "@/features/listings/controls";
-import { Summary, Limit, cardUrl } from "@/features/inbox/shared";
+import { Summary, cardUrl } from "@/features/inbox/shared";
 import { Photo } from "@/components/photo";
 import { Price, Terms } from "@/components/product-card";
 import { units, labels } from "@/domain/categories";
@@ -199,6 +200,7 @@ function Form({ l }: { l: Listing }) {
               اصلاح
             </button>
             <PrimaryButton
+              pending={busy}
               disabled={busy || !!pending}
               onClick={() =>
                 act({ type: "request", id: l.id, version: l.version, ...v })
@@ -211,7 +213,7 @@ function Form({ l }: { l: Listing }) {
       ) : (
         <>
           <div className="entry headProduct request-product">
-            <Photo photo={l.photos[0]} small width="96" height="96" alt="" />
+            <Photo photo={l.photos[0]} listingId={l.id} small width="96" height="96" alt="" />
             <div className="request-product-info">
               <h2>{l.title}</h2>
               <p>{maker.name}</p>
@@ -355,7 +357,6 @@ function Form({ l }: { l: Listing }) {
         </>
       )}
       <div className="request-footer">
-        <Limit maker={l.makerId} />
         <div>
           <Link
             href={"/listing/?id=" + l.id}

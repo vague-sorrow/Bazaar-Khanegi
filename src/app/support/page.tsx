@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useState, type FormEvent } from "react";
-import Link from "next/link";
+import Link from "@/components/navigation-feedback";
 import { useMarket } from "@/app/providers";
 import {
   LifeBuoy,

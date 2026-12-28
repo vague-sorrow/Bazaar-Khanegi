@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import { ClipboardList, Check, MessageCircle, X } from "lucide-react";
 import { Dialog } from "@/components/dialog";
 import { useMarket } from "@/app/providers";
 import type { Card, Decision } from "@/domain/types";
@@ -39,28 +40,46 @@ export function RequestCard({
   const stale = choice && c.version !== choice.version;
   const ask = choice?.to === "coordination";
   return (
-    <div className="order" tabIndex={-1} id={"card-" + c.id}>
-      <div className="row">
-        <strong>درخواست سفارش</strong>
+    <div className="order request-order-card" tabIndex={-1} id={"card-" + c.id}>
+      <div className="row request-order-heading">
+        <strong>
+          <ClipboardList size={20} aria-hidden="true" />
+          درخواست سفارش
+        </strong>
         <b className={"state " + c.status}>{statuses[c.status]}</b>
       </div>
       <Summary s={c.snapshot} />
-      <div className="actions">
-        {isOpen(c.status) &&
-          buttons.map((to) => (
-            <button
-              key={to}
-              disabled={busy || !!pending}
-              className={to === "accepted" ? "primary" : ""}
-              onClick={() => choose({ to, version: c.version })}
-            >
-              {actions[to]}
-            </button>
-          ))}
-        {c.status === "coordination" && (
-          <button onClick={reply}>پیام مرتبط</button>
-        )}
-      </div>
+      {isOpen(c.status) && (
+        <div className="actions request-order-actions">
+          {isOpen(c.status) &&
+            buttons.map((to) => (
+              <button
+                key={to}
+                disabled={busy || !!pending}
+                className={
+                  to === "accepted"
+                    ? "primary"
+                    : to === "coordination"
+                      ? "request-action-secondary"
+                      : "request-action-danger"
+                }
+                onClick={() => choose({ to, version: c.version })}
+              >
+                {to === "accepted" ? (
+                  <Check size={17} aria-hidden="true" />
+                ) : to === "coordination" ? (
+                  <MessageCircle size={17} aria-hidden="true" />
+                ) : (
+                  <X size={17} aria-hidden="true" />
+                )}
+                {actions[to]}
+              </button>
+            ))}
+          {c.status === "coordination" && (
+            <button onClick={reply}>پیام مرتبط</button>
+          )}
+        </div>
+      )}
       {choice && (
         <Dialog title={actions[choice.to]} close={close}>
           <p>

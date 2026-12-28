@@ -1,53 +1,112 @@
+<p align="center"><img src="Design/Showcase/repository-cover.jpg" width="100%" alt="Bazaar Khanegi | Desktop + Mobile"></p>
+
+<h1 align="center">بازار خانگی · Bazaar Khanegi</h1>
+<p align="center"><strong>از خانه‌های خلاق، برای انتخاب‌های متفاوت</strong></p>
+<p align="center">مارکت‌پلیس فارسی محصولات خانگی؛ کشف محصول، آشنایی با سازنده و سفارش مستقیم</p>
 <p align="center">
-  <img src="public/brand-mark.svg" width="96" height="96" alt="لوگوی بازار خانگی">
+  <img alt="Next.js" src="https://img.shields.io/badge/Next.js-App_Router-292524?style=flat-square">
+  <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-Strict-87402D?style=flat-square">
+  <img alt="Responsive RTL" src="https://img.shields.io/badge/Responsive-RTL-64785B?style=flat-square">
+  <img alt="Local first" src="https://img.shields.io/badge/Local_first-IndexedDB-B69B81?style=flat-square">
 </p>
-<h1 align="center">بازار خانگی</h1>
-<p align="center">از خانه‌های خلاق تا دست‌های شما؛ کشف محصولات خانگی و ارتباط مستقیم با سازنده.</p>
 <p align="center">
-  <img alt="Next.js" src="https://img.shields.io/badge/Next.js-16.5.3-292524">
-  <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-Strict-9D5641">
-  <img alt="Domain tests" src="https://img.shields.io/badge/Domain_tests-51_passed-64785B">
-  <img alt="Browser tests" src="https://img.shields.io/badge/Browser_tests-92_passed-64785B">
+  <a href="Specs/Product-Spec.md">اسپک محصول</a> ·
+  <a href="Specs/Design-Spec.md">طراحی</a> ·
+  <a href="QA/Acceptance-Coverage.md">آزمون‌ها</a> ·
+  <a href="Prompts/">پرامپت‌ها</a> ·
+  <a href="Design/Showcase/">گالری</a>
 </p>
 
-بازار خانگی یک وب‌اپ فارسی و واکنش‌گرا برای کسب‌وکارهای کوچک و خانگی است. خریدار می‌تواند محصولات دست‌ساز یا سفارشی را کشف کند، با سازنده آشنا شود و درباره خرید یا سفارش مستقیماً گفت‌وگو کند. سازنده نیز بدون نیاز به ساخت فروشگاه پیچیده محصولاتش را معرفی و درخواست‌ها را مدیریت می‌کند. طراحی ضمن توجه به خوانایی و کاربران کم‌تجربه، بر تصاویر، رنگ‌های شنی و آجری، و ناوبری ساده متمرکز است.
+---
 
-## نگاهی به محیط برنامه
+## معرفی محصول
 
-<p align="center"><img src="Design/Showcase/home-desktop.jpg" width="100%" alt="صفحه اصلی بازار خانگی در دسکتاپ"></p>
-<p align="center"><img src="Design/Showcase/browse.jpg" width="100%" alt="کشف محصولات بازار خانگی با جست‌وجو و فیلتر"></p>
-<p align="center"><img src="Design/Showcase/account.jpg" width="67%" alt="داشبورد یکپارچه خرید و فروش"><img src="Design/Showcase/home-mobile.jpg" width="30%" alt="صفحه اصلی در موبایل"></p>
+بازار خانگی فضایی برای معرفی و کشف محصولاتی است که در خانه یا کارگاه‌های کوچک ساخته می‌شوند؛ از خوراکی و شیرینی تا صنایع‌دستی، پوشاک و محصولات سفارشی. خریدار می‌تواند بدون پیچیدگی فروشگاه‌های اینترنتی با سازنده آشنا شود، محصولات را مقایسه کند و درخواست سفارش بفرستد. سازنده نیز با یک حساب، آگهی‌هایش را ثبت و مدیریت می‌کند و به درخواست‌ها پاسخ می‌دهد.
 
-تصاویر از اجرای واقعی برنامه با داده‌های نمونه ثبت شده‌اند. تصاویر تاریخیِ شواهد آزمون در پوشه Research برای نمایش وب کم‌حجم شده‌اند؛ فایل‌های اصلی بازبینی محلی حفظ شده‌اند. [نمای گفتگوها](Design/Showcase/conversations.jpg)، [نمای موبایل مرور محصولات](Design/Showcase/browse-mobile.jpg) و [نمونه مدیریت درخواست‌ها](Design/Showcase/requests.jpg) نیز در دسترس‌اند.
+<table>
+<tr>
+<td align="center" width="25%"><strong>۷۲</strong><br>آگهی نمونه</td>
+<td align="center" width="25%"><strong>۱۸</strong><br>سازنده</td>
+<td align="center" width="25%"><strong>۹ / ۴۷</strong><br>دسته / زیردسته</td>
+<td align="center" width="25%"><strong>۳۱ / ۱۴۸۱</strong><br>استان / شهر</td>
+</tr>
+</table>
 
-## امکانات
+## نمایش دسکتاپ · Desktop
 
-- **کشف و جست‌وجو:** ۹ دسته و ۴۷ زیردستهٔ محصول، فیلتر چند شهر از ۳۱ استان، وضعیت عرضه، قیمت، روش تحویل و مرتب‌سازی.
-- **محصول و سازنده:** ۷۲ آگهی نمونه (۷۱ فعال)، ۱۸ سازنده، گالری تصاویر، صفحهٔ مستقل تمام سازنده‌ها و صفحهٔ اختصاصی هر سازنده.
-- **حساب یکپارچه:** یک حساب برای خرید و فروش؛ ثبت‌نام و ورود محلی، داشبورد، ویرایش پروفایل، فهرست ذخیره‌ها و آگهی‌های من.
-- **گفت‌وگو و سفارش:** ارتباط با سازنده، ثبت و پیگیری درخواست، پذیرش یا رد، فیلتر پیام‌ها، گردش کار خریدار و فروشنده.
-- **ثبت آگهی:** فرم مرحله‌ای با اعتبارسنجی، انتخاب دسته و شهر، ذخیره و ادامه پیش‌نویس، پیش‌نمایش، انتشار، ویرایش، توقف عرضه و حذف.
-- **راهنما و پشتیبانی:** پرسش‌های متداول و ثبت درخواست محلی.
-- **طراحی:** فارسی و راست‌چین، واکنش‌گرا، کامپوننت‌های مشترک هماهنگ با پالت و پشتیبانی از کاهش حرکت.
+<p align="center"><a href="Design/Showcase/home-desktop.jpg"><img src="Design/Showcase/home-desktop.jpg" alt="صفحه اصلی بازار خانگی با چیدمان ادیتوریال" width="100%"></a><br><sub>صفحه اصلی · کشف سریع، هویت سازنده و محصولات تصویری</sub></p>
 
-## ساختار و مستندات
+<table>
+<tr>
+<td align="center" width="50%"><a href="Design/Showcase/browse.jpg"><img src="Design/Showcase/browse.jpg" alt="مرور و فیلتر محصولات" width="100%"></a><br><strong>مرور و فیلتر محصولات</strong></td>
+<td align="center" width="50%"><a href="Design/Showcase/listing-desktop.jpg"><img src="Design/Showcase/listing-desktop.jpg" alt="جزئیات آگهی" width="100%"></a><br><strong>جزئیات آگهی</strong></td>
+</tr>
+<tr>
+<td align="center" width="50%"><a href="Design/Showcase/maker-desktop.jpg"><img src="Design/Showcase/maker-desktop.jpg" alt="پروفایل سازنده" width="100%"></a><br><strong>پروفایل سازنده</strong></td>
+<td align="center" width="50%"><a href="Design/Showcase/account.jpg"><img src="Design/Showcase/account.jpg" alt="داشبورد حساب" width="100%"></a><br><strong>داشبورد حساب</strong></td>
+</tr>
+<tr>
+<td align="center" width="50%"><a href="Design/Showcase/conversations.jpg"><img src="Design/Showcase/conversations.jpg" alt="صندوق گفتگو" width="100%"></a><br><strong>صندوق گفتگو</strong></td>
+<td align="center" width="50%"><a href="Design/Showcase/requests.jpg"><img src="Design/Showcase/requests.jpg" alt="درخواست‌های سفارش" width="100%"></a><br><strong>درخواست‌های سفارش</strong></td>
+</tr>
+<tr>
+<td align="center" width="50%"><a href="Design/Showcase/publish-desktop.jpg"><img src="Design/Showcase/publish-desktop.jpg" alt="ثبت آگهی سه‌مرحله‌ای" width="100%"></a><br><strong>ثبت آگهی سه‌مرحله‌ای</strong></td>
+<td align="center" width="50%"><a href="Design/Showcase/support-desktop.jpg"><img src="Design/Showcase/support-desktop.jpg" alt="مرکز راهنما و پشتیبانی" width="100%"></a><br><strong>مرکز راهنما و پشتیبانی</strong></td>
+</tr>
 
-| مسیر | توضیح |
+<tr>
+<td align="center" width="50%"><a href="Design/Showcase/categories-desktop.jpg"><img src="Design/Showcase/categories-desktop.jpg" alt="دسته‌بندی و جست‌وجوی زیردسته" width="100%"></a><br><strong>دسته‌بندی و جست‌وجوی زیردسته</strong></td>
+<td align="center" width="50%"><a href="Design/Showcase/makers-directory-desktop.jpg"><img src="Design/Showcase/makers-directory-desktop.jpg" alt="همه سازندگان و جست‌وجو" width="100%"></a><br><strong>همه سازندگان و جست‌وجو</strong></td>
+</tr>
+</table>
+
+## نمایش موبایل · Mobile
+
+<table>
+<tr>
+<td align="center" width="33%"><a href="Design/Showcase/home-mobile.jpg"><img src="Design/Showcase/home-mobile.jpg" alt="خانه" width="100%"></a><br><strong>خانه</strong></td>
+<td align="center" width="33%"><a href="Design/Showcase/browse-mobile.jpg"><img src="Design/Showcase/browse-mobile.jpg" alt="کشف محصولات" width="100%"></a><br><strong>کشف محصولات</strong></td>
+<td align="center" width="33%"><a href="Design/Showcase/listing-mobile.jpg"><img src="Design/Showcase/listing-mobile.jpg" alt="جزئیات آگهی" width="100%"></a><br><strong>جزئیات آگهی</strong></td>
+</tr>
+<tr>
+<td align="center" width="33%"><a href="Design/Showcase/account-mobile.jpg"><img src="Design/Showcase/account-mobile.jpg" alt="حساب من" width="100%"></a><br><strong>حساب من</strong></td>
+<td align="center" width="33%"><a href="Design/Showcase/conversations-mobile.jpg"><img src="Design/Showcase/conversations-mobile.jpg" alt="گفت‌وگوها" width="100%"></a><br><strong>گفت‌وگوها</strong></td>
+<td align="center" width="33%"><a href="Design/Showcase/requests-mobile.jpg"><img src="Design/Showcase/requests-mobile.jpg" alt="درخواست‌ها" width="100%"></a><br><strong>درخواست‌ها</strong></td>
+</tr>
+<tr>
+<td align="center" width="33%"><a href="Design/Showcase/publish-mobile.jpg"><img src="Design/Showcase/publish-mobile.jpg" alt="ثبت آگهی" width="100%"></a><br><strong>ثبت آگهی</strong></td>
+<td align="center" width="33%"><a href="Design/Showcase/maker-mobile.jpg"><img src="Design/Showcase/maker-mobile.jpg" alt="سازنده" width="100%"></a><br><strong>سازنده</strong></td>
+<td align="center" width="33%"><a href="Design/Showcase/support-mobile.jpg"><img src="Design/Showcase/support-mobile.jpg" alt="پشتیبانی" width="100%"></a><br><strong>پشتیبانی</strong></td>
+</tr>
+
+<tr>
+<td align="center" width="33%"><a href="Design/Showcase/categories-mobile.jpg"><img src="Design/Showcase/categories-mobile.jpg" alt="دسته‌بندی‌ها" width="100%"></a><br><strong>دسته‌بندی‌ها</strong></td>
+<td align="center" width="33%"><a href="Design/Showcase/makers-directory-mobile.jpg"><img src="Design/Showcase/makers-directory-mobile.jpg" alt="همه سازندگان" width="100%"></a><br><strong>همه سازندگان</strong></td>
+<td align="center" width="33%"><a href="Design/Showcase/loader-mobile.jpg"><img src="Design/Showcase/loader-mobile.jpg" alt="بارگذاری هنگام تأخیر" width="100%"></a><br><strong>بارگذاری هنگام تأخیر</strong></td>
+</tr>
+</table>
+
+
+<p align="center"><strong>جزئیات درخواست سفارش در دسکتاپ و موبایل</strong><br><a href="Design/Showcase/request-card-desktop.jpg"><img src="Design/Showcase/request-card-desktop.jpg" width="48%" alt="کارت درخواست دسکتاپ"></a> <a href="Design/Showcase/request-card-mobile.jpg"><img src="Design/Showcase/request-card-mobile.jpg" width="28%" alt="کارت درخواست موبایل"></a></p>
+
+<p align="center"><a href="Design/Showcase/loader-desktop.jpg"><img src="Design/Showcase/loader-desktop.jpg" alt="لودر برندمحور با پس‌زمینه محو" width="70%"></a><br><sub>لودر شیشه‌ای فقط هنگام تأخیر؛ برای مشاهده، تأخیر در مرورگر شبیه‌سازی شده است.</sub></p>
+
+تصاویر هر دو نسخه از اجرای واقعی رابط در مرورگر با داده‌های نمونه ثبت شده‌اند؛ آگهی‌ها، اسامی و پرتره‌ها نمونه‌اند و به فروش واقعی اشاره ندارند.
+
+## امکانات اصلی
+
+| تجربه خریدار | تجربه سازنده |
 |---|---|
-| [src/app](src/app/) | مسیرها و صفحات Next.js |
-| [src/domain](src/domain/) | مدل دامنه، منطق آگهی، سفارش و جست‌وجو |
-| [src/features](src/features/) | جریان‌های کاربر و ماژول‌های ویژگی |
-| [src/components](src/components/) | اجزای رابط مشترک |
-| [tests](tests/) | آزمون‌های دامنه و مرورگری |
-| [Specs](Specs/) | مشخصات محصول، طراحی و فنی؛ معیارهای پذیرش |
-| [Prompts](Prompts/) | پرامپت‌های پروژه، طراحی و پیاده‌سازی |
-| [Research](Research/) | پژوهش رقبا، بازبینی‌ها و شواهد فنی |
+| جست‌وجو، دسته‌بندی و فیلتر چندشهر | ثبت آگهی مرحله‌ای با ذخیره پیش‌نویس و پیش‌نمایش |
+| مشاهده جزئیات، گالری و پروفایل سازنده | مدیریت تصاویر، تغییر ترتیب و انتخاب کاور |
+| ذخیره محصولات و گفت‌وگوی مستقیم | ویرایش، توقف و فعال‌سازی عرضه |
+| ثبت و پیگیری درخواست سفارش | پذیرش، رد و هماهنگی درخواست‌های دریافتی |
 
-[اسپک محصول](Specs/Product-Spec.md) · [اسپک طراحی](Specs/Design-Spec.md) · [اسپک فنی](Specs/Technical-Spec.md) · [ماتریس پذیرش](QA/Acceptance-Coverage.md) · [پرامپت‌ها](Prompts/)
+یک حساب برای هر دو نقش، راهنما و پشتیبانی محلی، طراحی واکنش‌گرا، تایپوگرافی فارسی، تعامل‌های ملایم و دسترس‌پذیری نیز در نظر گرفته شده‌اند.
 
-## اجرای محلی
+## اجرا در محیط محلی
 
-محیط آزمون: Node 24.18.0، npm 12.0.2، Next 16.5.3، React 19.3.1 و TypeScript 5.9.3. وابستگی‌ها با package-lock.json تثبیت شده‌اند.
+پیش‌نیاز: Node.js 24، npm و Python برای سرو خروجی ایستا.
 
 ```powershell
 npm ci
@@ -55,9 +114,32 @@ npm run build
 python -m http.server 52481 --bind 127.0.0.1 --directory out
 ```
 
-[باز کردن نسخهٔ محلی](http://127.0.0.1:52481/) به اجرای دستور آخر نیاز دارد. برای توسعه از `npm run dev` استفاده کنید. فایل HTML را با file:// باز نکنید.
+پس از اجرای سرور، [بازار خانگی](http://127.0.0.1:52481/) را باز کنید. برای توسعه از `npm run dev` استفاده کنید. فایل HTML را مستقیماً با file:// باز نکنید.
 
-## آزمون و کیفیت
+### تجربه سریع
+
+- برای مشاهده چهار گفت‌وگوی نمونه و درخواست‌های ارسالی / دریافتی، از حساب‌های **A10** یا **A11** استفاده کنید.
+- برای نمایش نخستین ثبت آگهی و ایجاد پروفایل سازنده، حساب **A03** انتخاب مناسبی است.
+- برای آزمایش درخواست و پاسخ دوطرفه، بین حساب‌های **A01** و **A02** جابه‌جا شوید.
+
+## ساختار مهندسی و مستندات
+
+| بخش | محتوا |
+|---|---|
+| [Specs/](Specs/) | دامنه، محصول، طراحی، فنی و قراردادهای سیستم |
+| [Plans/](Plans/) | برنامه‌های پیاده‌سازی و ارتقای تجربه کاربری |
+| [QA/](QA/) | معیارهای پذیرش، آزمون‌ها و گزارش‌های اعتبارسنجی |
+| [Research/](Research/) | بنچمارک بازار، تحقیقات و مسیر طراحی |
+| [Prompts/](Prompts/) | پرامپت‌ها و تصمیم‌های جلسات پروژه |
+| [src/](src/) | Next.js App Router، دامنه، ماژول‌های ویژگی و کنترل‌ها |
+| [tests/](tests/) | آزمون‌های دامنه و سناریوهای مرورگری |
+| [GLOSSARY.md](GLOSSARY.md) | واژه‌نامهٔ دامنه |
+
+**فناوری‌ها:** Next.js، React، TypeScript، IndexedDB، Playwright، فونت Vazirmatn و Lucide.
+
+### آزمون و کیفیت
+
+**وضعیت نسخه:** ۵۲ آزمون دامنه + ۱۰۰ سناریوی مرورگر، هر ۱۵۲ آزمون موفق؛ ساخت و TypeScript نیز موفق بوده‌اند.
 
 ```powershell
 npm test
@@ -66,11 +148,13 @@ npm run build
 npm run e2e
 ```
 
-پوشش اجرای نهایی: **۵۱ آزمون دامنه و ۹۲ آزمون مرورگری**؛ بررسی TypeScript و ساخت خروجی ایستا نیز بخشی از روند اعتبارسنجی هستند. Playwright از Chrome نصب‌شده و سرور محلی موقت برای سرو پوشهٔ out استفاده می‌کند؛ ابتدا build بگیرید. جزئیات پوشش و محدودیت‌ها در [ماتریس پذیرش](QA/Acceptance-Coverage.md) و [گزارش آزمون](QA/Implementation-Verification.md) ثبت شده است.
+محدودهٔ آزمون‌ها، نتیجهٔ آخرین اجرای ثبت‌شده و محدودیت‌های واقعی در [ماتریس پذیرش](QA/Acceptance-Coverage.md) و [گزارش اجرا](QA/Implementation-Verification.md) آمده‌اند. [منشأ دارایی‌های تصویری و مجوزها](Research/Asset-Provenance.md) و [Licenses/](Licenses/) نیز در دسترس‌اند.
 
-## حدود نسخهٔ حاضر
+> **حدود نسخه:** بازار خانگی یک نسخهٔ محلی و Local-first است. ورود و ثبت‌نام، پیام‌ها، آگهی‌ها و درخواست‌ها در همان مرورگر و مبدأ ذخیره می‌شوند. پرداخت، پیامک، ارسال پیام بین دستگاه‌ها یا سرویس پشتیبانی واقعی در این نسخه وجود ندارد. نمونه‌های محصول و سازندگان ساختگی‌اند. اطلاعات حساس وارد نکنید و برای حفظ داده‌های آزمون، داده سایت را پاک نکنید.
 
-داده‌ها در IndexedDB همان مرورگر و مبدأ محلی نگهداری می‌شوند. ثبت‌نام، ورود، آگهی‌ها، درخواست سفارش و پیام‌ها بین دستگاه‌ها همگام نمی‌شوند و به سامانهٔ واقعی پرداخت، پیامک یا پشتیبانی متصل نیستند. نام‌ها، پرتره‌ها و محصولات نمونه ساختگی‌اند. دادهٔ حساس وارد نکنید؛ پاک‌کردن داده‌های سایت موجب حذف سوابق خواهد شد.
+
+<details>
+<summary><strong>راهنمای تکمیلی دمو، جریان‌ها و شواهد آزمون</strong></summary>
 
 ## مرور دمو
 
@@ -129,3 +213,5 @@ npm run e2e
 - [گفت‌وگوها](http://127.0.0.1:52481/inbox/): جست‌وجو، فیلتر خوانده‌نشده و درخواست باز، پاسخ سریع قابل ویرایش و اتصال مستقیم درخواست به گفتگو.
 - [ذخیره‌شده‌ها](http://127.0.0.1:52481/saved/): جست‌وجو، فیلتر وضعیت و دسته‌بندی، حذف از فهرست و حالت خالی.
 - [پژوهش تجربه و طراحی](Research/Personal-Workspace-Benchmark.md) · [مستند انتخاب چند شهر](Research/Multi-City-Review.md) · [مستند تم کنترل‌ها](Research/Controls-Expansion.md) · [معیارهای پذیرش](Plans/Personal-Workspace-Plan.md). پنل باز انتخاب‌گر در Chrome سازگار با appearance:base-select به‌شکل اختصاصی است و مرورگرهای فاقد این قابلیت انتخاب‌گر بومی و استایل بستهٔ هماهنگ دارند.
+
+</details>

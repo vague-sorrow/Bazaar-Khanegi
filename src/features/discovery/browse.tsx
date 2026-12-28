@@ -7,11 +7,12 @@ import {
   useLayoutEffect,
   type ReactNode,
 } from "react";
-import Link from "next/link";
+import Link from "@/components/navigation-feedback";
 import { useSearchParams } from "next/navigation";
 import { categories } from "@/domain/categories";
 import { choices, criteria, search, sorts, titles } from "@/domain/catalog";
 import { fa, persianDigits } from "@/domain/format";
+import { MoneyInput } from "@/components/money-input";
 import { Products } from "@/components/product-card";
 import { useMarket } from "@/app/providers";
 import { Dialog } from "@/components/dialog";
@@ -118,8 +119,8 @@ function CatalogSort({
           }
         }}
       >
-        <span className="catalog-sort-label">ترتیب</span>
-        <span className="catalog-sort-value">{sorts[value]}</span>
+        <span className="catalog-sort-label">ترتیب:</span>
+        <span className="catalog-sort-value">{value === "ordered" ? "سفارش تأییدشده" : sorts[value]}</span>
         <ChevronDown aria-hidden="true" size={17} />
       </button>
       {open && (
@@ -330,11 +331,10 @@ function Filters({
               {["min", "max"].map((k) => (
                 <label key={k}>
                   {filterTitles[k]}
-                  <input
+                  <MoneyInput
                     id={prefix + k}
-                    inputMode="numeric"
-                    value={persianDigits(p.get(k) || "")}
-                    onChange={(e) => update(k, persianDigits(e.target.value))}
+                    value={p.get(k) || ""}
+                    onValueChange={(value) => update(k, value)}
                     aria-invalid={!!errors[k]}
                     aria-describedby={
                       errors[k] ? prefix + k + "-error" : undefined
@@ -350,13 +350,14 @@ function Filters({
               <div className="filter-price-method">
                 <strong>شیوه تعیین مبلغ</strong>
                 {Object.entries(priceFilterLabels).map(([v, label]) => (
-                  <label key={v}>
+                  <label key={v} className="market-toggle">
                     <input
                       type="checkbox"
                       checked={p.has("price", v)}
                       onChange={() => update("price", v, true)}
                     />
-                    {label}
+                    <span className="market-toggle-track filter-switch-track" aria-hidden="true" />
+                    <span className="market-toggle-label filter-switch-label">{label}</span>
                   </label>
                 ))}
               </div>
@@ -391,13 +392,14 @@ function Filters({
               active={count(...flags)}
             >
               {flags.map((k) => (
-                <label key={k}>
+                <label key={k} className="market-toggle">
                   <input
                     type="checkbox"
                     checked={p.has(k)}
                     onChange={() => update(k, "1", true)}
                   />
-                  {titles[k]}
+                  <span className="market-toggle-track" aria-hidden="true"/>
+                  <span className="market-toggle-label">{titles[k]}</span>
                 </label>
               ))}
             </FilterGroup>
@@ -414,13 +416,14 @@ function Filters({
                   active={count(k)}
                 >
                   {Object.entries(opts).map(([v, label]) => (
-                    <label key={v}>
+                    <label key={v} className="market-toggle">
                       <input
                         type="checkbox"
                         checked={p.has(k, v)}
                         onChange={() => update(k, v, true)}
                       />
-                      {label}
+                      <span className="market-toggle-track" aria-hidden="true"/>
+                      <span className="market-toggle-label">{label}</span>
                     </label>
                   ))}
                   {k === "allergens" && (
@@ -577,7 +580,7 @@ export default function Browse() {
               />
             ))}
           {[...params.keys()].some((k) => k !== "sort" && k !== "q") && (
-            <button className="link" onClick={() => clear()}>
+            <button className="link filter-reset-link" onClick={() => clear()}>
               پاک‌کردن فیلترها
             </button>
           )}

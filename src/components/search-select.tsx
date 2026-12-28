@@ -30,7 +30,8 @@ export function SearchSelect({
   const id = useId();
   const root = useRef<HTMLDivElement>(null),
     trigger = useRef<HTMLButtonElement>(null),
-    input = useRef<HTMLInputElement>(null);
+    input = useRef<HTMLInputElement>(null),
+    optionsRef = useRef<HTMLDivElement>(null);
   const [open, setOpen] = useState(false),
     [query, setQuery] = useState(""),
     [active, setActive] = useState(0);
@@ -56,12 +57,22 @@ export function SearchSelect({
   useLayoutEffect(() => {
     if (open) input.current?.focus({ preventScroll: true });
   }, [open]);
+  // Keep keyboard navigation visible without letting pointer hover or
+  // wheel-driven movement reposition the list (or the surrounding page).
+  function revealOption(i: number) {
+    const list = optionsRef.current;
+    const option = document.getElementById(id + "-option-" + i);
+    if (!list || !option) return;
+    const bounds = list.getBoundingClientRect();
+    const item = option.getBoundingClientRect();
+    if (item.top < bounds.top) list.scrollTop += item.top - bounds.top;
+    else if (item.bottom > bounds.bottom)
+      list.scrollTop += item.bottom - bounds.bottom;
+  }
   useLayoutEffect(() => {
-    if (open)
-      document
-        .getElementById(id + "-option-" + index)
-        ?.scrollIntoView({ block: "nearest" });
-  }, [open, index, id]);
+    if (open) revealOption(index);
+    // Only opening or filtering should reposition the list here.
+  }, [open, query, id]);
   useEffect(() => {
     if (!open) return;
     const outside = (e: PointerEvent) => {
@@ -141,15 +152,12 @@ export function SearchSelect({
                   if (filtered[index]) choose(filtered[index][0]);
                 } else if (e.key === "ArrowDown" || e.key === "ArrowUp") {
                   e.preventDefault();
-                  setActive((i) =>
-                    Math.max(
-                      0,
-                      Math.min(
-                        filtered.length - 1,
-                        i + (e.key === "ArrowDown" ? 1 : -1),
-                      ),
-                    ),
+                  const next = Math.max(
+                    0,
+                    Math.min(filtered.length - 1, index + (e.key === "ArrowDown" ? 1 : -1)),
                   );
+                  setActive(next);
+                  revealOption(next);
                 } else if (e.key === "Tab") {
                   close();
                 }
@@ -172,6 +180,7 @@ export function SearchSelect({
             )}
           </div>
           <div
+            ref={optionsRef}
             id={id + "-options"}
             role="listbox"
             aria-labelledby={id + "-label"}

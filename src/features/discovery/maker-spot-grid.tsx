@@ -1,5 +1,5 @@
 "use client";
-import Link from "next/link";
+import Link from "@/components/navigation-feedback";
 import { ChevronLeft, MapPin } from "lucide-react";
 import { Photo, makerPortrait } from "@/components/photo";
 import { fa } from "@/domain/format";
@@ -42,7 +42,7 @@ export function MakerSpotGrid({
                 aria-label={"مشاهده " + product.title}
               >
                 <Photo
-                  photo={product.photos[0]}
+                  photo={product.photos[0]} listingId={product.id}
                   small
                   width="160"
                   height="160"

@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
-import Link from "next/link";
+import Link from "@/components/navigation-feedback";
+import { ActivityFeedback } from "@/components/navigation-feedback";
 import { ArrowRight, UserRound, UserRoundPen, Store, Save, ShieldCheck } from "lucide-react";
 import { Photo, makerPortrait } from "@/components/photo";
 import "./profile.css";
@@ -113,6 +114,7 @@ function Form() {
         className="stage profile-stage"
         disabled={processing || busy || data.pending.some((p) => p.action.type === "profile")}
       >
+        <ActivityFeedback active={processing} label="در حال آماده‌سازی تصویر…"/>
         <section className="profile-card">
           <div className="profile-card-heading">
             <span><UserRound size={20} aria-hidden="true" /></span>

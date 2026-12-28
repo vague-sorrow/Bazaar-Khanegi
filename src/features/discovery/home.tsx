@@ -11,7 +11,7 @@ import {
 } from "lucide-react";
 import { search } from "@/domain/catalog";
 import { useMarket } from "@/app/providers";
-import Link from "next/link";
+import Link from "@/components/navigation-feedback";
 import { Products } from "@/components/product-card";
 import { Future } from "@/components/shell";
 import { HeroHeading, CategoryRail, HeroMosaic } from "./home-motion";
@@ -100,34 +100,44 @@ export default function Home() {
           </Link>
         </div>
       </section>
-      <section className="home-seller-cta" aria-labelledby="home-seller-title">
-        <div className="home-seller-copy">
-          <div className="home-seller-icon">
-            <Store aria-hidden="true" />
+      <div className="home-action-cards">
+        <section
+          className="home-seller-cta"
+          aria-labelledby="home-seller-title"
+        >
+          <div className="home-seller-copy">
+            <div className="home-seller-icon">
+              <Store aria-hidden="true" />
+            </div>
+            <div>
+              <h2 id="home-seller-title">تو هم سازنده‌ای؟</h2>
+              <p>
+                محصولات خانگی‌ات را معرفی کن و مستقیم با مشتری‌ها در ارتباط باش.
+              </p>
+            </div>
           </div>
-          <div>
-            <h2 id="home-seller-title">تو هم سازنده‌ای؟</h2>
-            <p>
-              محصولات خانگی‌ات را معرفی کن و مستقیم با مشتری‌ها در ارتباط باش.
-            </p>
+          <Future primary intent="publish">
+            ثبت آگهی <ArrowLeft aria-hidden="true" />
+          </Future>
+        </section>
+        <section
+          className="home-support-cta"
+          aria-labelledby="home-support-title"
+        >
+          <div className="home-support-copy">
+            <span className="home-support-icon">
+              <LifeBuoy aria-hidden="true" />
+            </span>
+            <div>
+              <h2 id="home-support-title">نیاز به راهنمایی داری؟</h2>
+              <p>پاسخ سؤال‌هایت را پیدا کن یا درخواست پشتیبانی ثبت کن.</p>
+            </div>
           </div>
-        </div>
-        <Future primary intent="publish">
-          ثبت آگهی <ArrowLeft aria-hidden="true" />
-        </Future>
-      </section>
-      <section className="home-support-cta" aria-labelledby="home-support-title">
-        <div className="home-support-copy">
-          <span className="home-support-icon"><LifeBuoy aria-hidden="true" /></span>
-          <div>
-            <h2 id="home-support-title">نیاز به راهنمایی داری؟</h2>
-            <p>پاسخ سؤال‌هایت را پیدا کن یا درخواست پشتیبانی ثبت کن.</p>
-          </div>
-        </div>
-        <Link href="/support/" className="section-link home-support-link">
-          راهنما و پشتیبانی <ArrowLeft aria-hidden="true" />
-        </Link>
-      </section>
+          <Link href="/support/" className="section-link home-support-link">
+            راهنما و پشتیبانی <ArrowLeft aria-hidden="true" />
+          </Link>
+        </section>
+      </div>
     </>
   );
 }

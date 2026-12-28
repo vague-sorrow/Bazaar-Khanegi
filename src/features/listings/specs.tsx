@@ -3,7 +3,7 @@ import { deliveries, prices, supply, light } from "@/domain/catalog";
 import { axes, category, keys } from "@/domain/draft";
 import type { Attributes, Draft } from "@/domain/types";
 import { fields, ListingCityField } from "./controls";
-import { NotebookPen, Tags, Truck, ListChecks } from "lucide-react";
+import { NotebookPen, Tags, Truck, ListChecks, Info } from "lucide-react";
 export function Specs({
   draft,
   update,
@@ -113,8 +113,10 @@ export function Specs({
             </p>
           </div>
         </div>
-        {field("title", "عنوان *")}
-        {field("description", "توضیحات *", "long")}
+        <div className="editor-main-info-grid">
+          {field("title", "عنوان *")}
+          {field("description", "توضیحات *", "long")}
+        </div>
       </div>
       <div className="editor-group">
         <div className="editor-group-heading">
@@ -153,15 +155,7 @@ export function Specs({
               f.prepUnit === "day" ? "۱ تا ۳۶۵ روز" : "۱ تا ۸۷۶۰ ساعت",
             )}
         </div>
-        <div className="editor-city-row">
-          <ListingCityField
-            id="city"
-            label="شهر عرضه *"
-            value={f.city || ""}
-            onChange={(city) => update({ ...draft, fields: { ...f, city } })}
-            error={errors.city}
-          />
-        </div>
+
       </div>
       <div className="editor-group">
         <div className="editor-group-heading">
@@ -171,23 +165,30 @@ export function Specs({
             <p>امکاناتی که مشتری هنگام سفارش دارد</p>
           </div>
         </div>
-        <fieldset>
-          <legend>روش تحویل *</legend>
-          <div className="actions">
-            {Object.entries(deliveries).map(([k, t]) => field(k, t, "check"))}
+        <div className="editor-delivery-layout">
+          <div className="editor-city-row">
+            <ListingCityField
+              id="city"
+              label="شهر عرضه *"
+              value={f.city || ""}
+              onChange={(city) => update({ ...draft, fields: { ...f, city } })}
+              error={errors.city}
+            />
           </div>
-        </fieldset>
-        {field(
-          "personal",
-          "امکان شخصی‌سازی" + (f.supply === "custom" ? " *" : ""),
-          {
-            "": "انتخاب کنید",
-            yes: "دارد",
-            no: "ندارد",
-          },
-        )}
-        {f.personal === "yes" &&
-          field("personalization", "گزینه‌ها و محدودیت‌ها *", "long")}
+          {field(
+            "personal",
+            "امکان شخصی‌سازی" + (f.supply === "custom" ? " *" : ""),
+            { "": "انتخاب کنید", yes: "دارد", no: "ندارد" },
+          )}
+          <fieldset className="editor-delivery-methods">
+            <legend>روش تحویل *</legend>
+            <div className="actions">
+              {Object.entries(deliveries).map(([k, t]) => field(k, t, "check"))}
+            </div>
+          </fieldset>
+          {f.personal === "yes" &&
+            <div className="editor-delivery-detail">{field("personalization", "گزینه‌ها و محدودیت‌ها *", "long")}</div>}
+        </div>
       </div>
       <div className="editor-group">
         <div className="editor-group-heading">
@@ -202,13 +203,17 @@ export function Specs({
           متفاوت آگهی جدا ثبت کنید.
         </p>
         {c.one.length > 0 && (
-          <p className="editor-required-group">
-            <strong>حداقل یکی از این موارد الزامی است *</strong>{" · "}
-            {c.one.map((k) => labels[k as keyof Attributes]).join("، ")}
-          </p>
+          <div className="editor-required-group" role="note">
+            <span className="editor-required-label"><Info size={17} aria-hidden="true"/><strong>حداقل یکی از این موارد الزامی است *</strong></span>
+            <span className="editor-required-options">
+              {c.one.map(k => <span key={k}>{labels[k as keyof Attributes]}</span>)}
+            </span>
+          </div>
         )}
-        {keys(f).map(attr)}
-        {field("gift", "مناسب هدیه", "check")}
+        <div className="editor-attributes-grid">
+          {keys(f).map(k => <div key={k} className={"editor-attribute" + (["dimensions","weight","volume","allergens"].includes(k) ? " editor-attribute-wide" : "")}>{attr(k)}</div>)}
+          {field("gift", "مناسب هدیه", "check")}
+        </div>
       </div>
     </>
   );

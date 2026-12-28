@@ -1,6 +1,7 @@
 "use client";
 import { createContext, useContext, useEffect, useState, useRef } from "react";
 import { usePathname } from "next/navigation";
+import { ActivityFeedback, LoadingCard } from "@/components/navigation-feedback";
 import { initialize } from "@/storage/market-db";
 import type {
   MarketState,
@@ -34,10 +35,8 @@ const Market = createContext<Value | null>(null);
 export const useMarket = () => useContext(Market)!;
 export function Loading() {
   return (
-    <main role="status">
-      بازار خانگی
-      <br />
-      در حال خواندن اطلاعات…
+    <main role="status" className="market-initial-loading">
+      <LoadingCard label="در حال خواندن اطلاعات…"/>
     </main>
   );
 }
@@ -350,6 +349,7 @@ export function Provider({ children }: { children: React.ReactNode }) {
       <div role="status" className="notice">
         {status}
       </div>
+      <ActivityFeedback active={busy && !error} label="در حال انجام عملیات…"/>
       {children}
     </Market.Provider>
   );

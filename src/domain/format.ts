@@ -2,6 +2,16 @@ import type { Price, Unit } from "./types.ts";
 export const fa = (n: number) => n.toLocaleString("fa-IR");
 export const persianDigits = (s: string) =>
   s.replace(/[0-9٠-٩]/g, c => String.fromCharCode(0x06f0 + (c.charCodeAt(0) % 16)));
+// Money is displayed with Persian thousands separators; raw draft/filter values remain digits.
+export function moneyDigits(raw: string, strict = false) {
+  const s = persianDigits(raw);
+  if (strict) return s.replace(/[^۰-۹]/g, "");
+  return /^[۰-۹,٬]*$/.test(s) ? s.replace(/[,٬]/g, "") : s;
+}
+export function moneyDisplay(raw: string) {
+  const s = moneyDigits(raw);
+  return /^[۰-۹]*$/.test(s) ? s.replace(/([۰-۹])(?=(?:[۰-۹]{3})+$)/g, "$1٬") : s;
+}
 export const normalize = (s: string) =>
   s
     .replace(/[۰-۹٠-٩]/g, (c) => String(c.charCodeAt(0) % 16))

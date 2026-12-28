@@ -2,15 +2,23 @@
 import { useEffect, useState } from "react";
 import { useMarket } from "@/app/providers";
 export function makerPortrait(photo: string | undefined, makerId?: string): string | undefined {
-  return photo || (makerId && /^M1[0-8]$/.test(makerId) ? "maker-" + makerId : undefined);
+  return photo || (makerId && /^M(?:0[1-9]|1[0-8])$/.test(makerId) ? "maker-" + makerId : undefined);
+}
+export function sampleProductPhoto(photo: string | number, listingId?: string) {
+  if (typeof photo !== "number" || !listingId || !/^L(?:0[1-9]|[1-6][0-9]|7[0-2])$/.test(listingId)) return photo;
+  const n=Number(listingId.slice(1))-1;
+  const group=Math.floor(n/4), variant=n%4;
+  return photo===group && variant ? 18+(variant-1)*18+group : photo;
 }
 export function Photo({
   photo,
+  listingId,
   small,
   local,
   ...props
 }: React.ComponentProps<"img"> & {
   photo: string | number;
+  listingId?: string;
   small?: boolean;
   local?: Blob;
 }) {
@@ -26,10 +34,11 @@ export function Photo({
     set(src);
     return () => URL.revokeObjectURL(src);
   }, [photo, local, !!blob]);
+  const displayed=sampleProductPhoto(photo, listingId);
   return (
     <img
       {...props}
-      src={typeof photo === "number" ? "/photos/" + photo + (small ? "-sm" : "") + ".webp" : /^maker-M1[0-8]$/.test(photo) ? "/photos/" + photo + ".webp" : url}
+      src={typeof displayed === "number" ? "/photos/" + displayed + (small ? "-sm" : "") + ".webp" : /^maker-M(?:0[1-9]|1[0-8])$/.test(displayed) ? "/photos/" + displayed + ".webp" : url}
     />
   );
 }

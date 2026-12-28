@@ -1,13 +1,13 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { useRouter } from "next/navigation";
-import Link from "next/link";
+import { useMarketRouter as useRouter } from "@/components/navigation-feedback";
+import Link from "@/components/navigation-feedback";
 import { useMarket } from "@/app/providers";
-import { SendHorizontal, MessageCircle, PackageCheck } from "lucide-react";
+import { SendHorizontal, MessageCircle, PackageCheck, ChevronLeft } from "lucide-react";
 import { Photo } from "@/components/photo";
 import type { Thread } from "@/domain/types";
 import { isOpen } from "@/domain/request";
-import { Limit, activity, cardUrl, peer } from "./shared";
+import { activity, cardUrl, peer } from "./shared";
 import { RequestCard } from "./card";
 function useRead(thread: string | undefined, ids: number[]) {
   const { markSeen, busy } = useMarket(),
@@ -121,15 +121,14 @@ export function Conversation({
     <>
       <div className="entry headProduct conversation-context">
         {l ? (
-          <Photo photo={l.photos[0]} small width="76" height="76" alt="" />
+          <Photo photo={l.photos[0]} listingId={l.id} small width="76" height="76" alt="" />
         ) : (
           <i aria-label="بدون تصویر">—</i>
         )}
-        <div>
-          <span className="conversation-label">گفت‌وگو دربارهٔ محصول</span>
+        <div className="conversation-identity">
           <h2>{t ? peer(t, data).name : maker.name}</h2>
           {l ? (
-            <Link href={"/listing/?id=" + l.id}>{l.title}</Link>
+            <Link className="conversation-product-link" href={"/listing/?id=" + l.id}><span>{l.title}</span><ChevronLeft size={16} aria-hidden="true"/></Link>
           ) : (
             <span>{t!.title} · آگهی حذف شده است</span>
           )}
@@ -214,7 +213,6 @@ export function Conversation({
         })}
       </div>
       <div className="compose conversation-compose">
-        <Limit maker={maker.id} />
         {!ref && (
           <p className="inbox-quick-caption">
             پاسخ سریع <span>قبل از ارسال می‌توانید آن را تغییر دهید.</span>

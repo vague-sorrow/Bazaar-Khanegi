@@ -198,3 +198,6 @@
     min-height: 48px;
   }
 }
+
+.catalog-sort-trigger .catalog-sort-label { font-size:.86rem; font-weight:650; color:var(--ink); }
+.catalog-sort-trigger .catalog-sort-value { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; overflow-wrap:normal; }

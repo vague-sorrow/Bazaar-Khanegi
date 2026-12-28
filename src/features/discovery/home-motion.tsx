@@ -8,7 +8,7 @@ import {
 } from "react";
 import { ChevronLeft, Pause, Play } from "lucide-react";
 import { categories } from "@/domain/categories";
-import Link from "next/link";
+import Link from "@/components/navigation-feedback";
 import "./home-motion.css";
 
 function useMotionState(ref: RefObject<HTMLElement | null>) {
@@ -161,11 +161,23 @@ export function CategoryRail() {
   const [paused, setPaused] = useState(false);
   const [hovered, setHovered] = useState(false);
   const [focused, setFocused] = useState(false);
+  const [interacting, setInteracting] = useState(false);
+  const interactionTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  function pauseForInteraction() {
+    setInteracting(true);
+    if (interactionTimer.current) clearTimeout(interactionTimer.current);
+    interactionTimer.current = setTimeout(() => setInteracting(false), 1100);
+  }
+  useEffect(() => {
+    const resetHover = () => { setHovered(false); setInteracting(false); };
+    window.addEventListener("blur", resetHover);
+    return () => { window.removeEventListener("blur", resetHover); if (interactionTimer.current) clearTimeout(interactionTimer.current); };
+  }, []);
   const trackRef = useRef<HTMLDivElement>(null);
   useLayoutEffect(() => {
     const rail = ref.current,
       track = trackRef.current;
-    if (!rail || !track || paused || reduced || hovered || focused || !visible)
+    if (!rail || !track || paused || reduced || hovered || focused || interacting || !visible)
       return;
     let animation: Animation | null = null;
     let period = 0;
@@ -217,7 +229,7 @@ export function CategoryRail() {
       observer.disconnect();
       stop();
     };
-  }, [paused, reduced, hovered, focused, visible]);
+  }, [paused, reduced, hovered, focused, interacting, visible]);
   function manualKey(e: React.KeyboardEvent<HTMLDivElement>) {
     if (
       e.target !== e.currentTarget ||
@@ -225,7 +237,7 @@ export function CategoryRail() {
     )
       return;
     e.preventDefault();
-    setPaused(true);
+    pauseForInteraction();
     ref.current?.scrollBy({
       left: e.key === "ArrowLeft" ? -180 : 180,
       behavior: reduced ? "instant" : "smooth",
@@ -256,13 +268,14 @@ export function CategoryRail() {
         role="region"
         aria-label="دسته‌های محصولات"
         onKeyDown={manualKey}
-        onWheel={() => setPaused(true)}
+        onWheel={pauseForInteraction}
         onMouseEnter={() => setHovered(true)}
         onMouseLeave={() => setHovered(false)}
         onFocusCapture={(e) => {
-          setFocused(true);
           const target = e.target;
-          if (target instanceof HTMLAnchorElement)
+          const keyboardFocus = target instanceof HTMLElement && target.matches(":focus-visible");
+          setFocused(keyboardFocus);
+          if (keyboardFocus && target instanceof HTMLAnchorElement)
             requestAnimationFrame(() =>
               target.scrollIntoView({ block: "nearest", inline: "nearest" }),
             );
@@ -271,7 +284,8 @@ export function CategoryRail() {
           if (!e.currentTarget.contains(e.relatedTarget as Node))
             setFocused(false);
         }}
-        onPointerDown={() => setPaused(true)}
+        onPointerDown={pauseForInteraction}
+        onPointerCancel={() => { setHovered(false); setInteracting(false); }}
       >
         <div className="category-track" ref={trackRef}>
           {[false, ...(reduced ? [] : [true])].map((duplicate) =>

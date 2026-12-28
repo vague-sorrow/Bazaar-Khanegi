@@ -14,7 +14,7 @@ import {
 } from "lucide-react";
 import { useSearchParams } from "next/navigation";
 import { useState } from "react";
-import Link from "next/link";
+import Link from "@/components/navigation-feedback";
 import { useMarket } from "../providers";
 import { SignIn } from "@/features/listings/controls";
 import { Photo } from "@/components/photo";
@@ -166,31 +166,33 @@ function InboxContent() {
           </button>
         ))}
       </div>
-      <label className="inbox-search-label" htmlFor="inbox-search">
-        جست‌وجوی گفتگوها
-      </label>
-      <div className="inbox-search-field">
-        <Search size={20} aria-hidden="true" />
-        <input
-          id="inbox-search"
-          type="search"
-          value={query}
-          onChange={(e) => setQuery(e.target.value)}
-          placeholder="نام، محصول یا متن پیام"
-          dir="auto"
-        />
-        {query && (
-          <button
-            type="button"
-            aria-label="پاک کردن جست‌وجو"
-            onClick={() => {
-              setQuery("");
-              document.getElementById("inbox-search")?.focus();
-            }}
-          >
-            <X size={18} aria-hidden="true" />
-          </button>
-        )}
+      <div className="inbox-search-group">
+        <label className="inbox-search-label" htmlFor="inbox-search">
+          جست‌وجوی گفتگوها
+        </label>
+        <div className="inbox-search-field">
+          <Search size={20} aria-hidden="true" />
+          <input
+            id="inbox-search"
+            type="search"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder="نام، محصول یا متن پیام"
+            dir="auto"
+          />
+          {query && (
+            <button
+              type="button"
+              aria-label="پاک کردن جست‌وجو"
+              onClick={() => {
+                setQuery("");
+                document.getElementById("inbox-search")?.focus();
+              }}
+            >
+              <X size={18} aria-hidden="true" />
+            </button>
+          )}
+        </div>
       </div>
       <div className="inbox-filters" role="group" aria-label="فیلتر گفتگوها">
         {(["all", "unread", "open"] as ThreadFilter[]).map((key) => (
@@ -205,7 +207,7 @@ function InboxContent() {
           </button>
         ))}
       </div>
-      <p className="inbox-results-count" role="status">
+      <p className="inbox-sr-only" role="status">
         {fa(visibleRows.length)} گفتگو نمایش داده می‌شود
       </p>
     </div>
@@ -376,7 +378,6 @@ function InboxContent() {
       <div className="inbox-heading">
         <div>
           <h1>گفت‌وگوها</h1>
-          <p>پیام‌ها و درخواست‌های خرید و فروش، یک‌جا و مرتب.</p>
         </div>
         <Link className="section-link inbox-orders" href="/requests/">
           <ClipboardList size={19} aria-hidden="true" /> درخواست‌های من

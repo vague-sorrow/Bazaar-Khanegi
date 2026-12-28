@@ -20,8 +20,9 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { Photo, makerPortrait } from "@/components/photo";
-import Link from "next/link";
-import { useRouter, useSearchParams } from "next/navigation";
+import Link from "@/components/navigation-feedback";
+import { useSearchParams } from "next/navigation";
+import { useMarketRouter as useRouter } from "@/components/navigation-feedback";
 import { useMarket } from "@/app/providers";
 import { accounts } from "@/domain/seed";
 import { Back } from "@/components/shell";

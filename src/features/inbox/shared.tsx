@@ -1,78 +1,136 @@
 "use client";
 import { makerPortrait } from "@/components/photo";
-import Link from "next/link";
+import Link from "@/components/navigation-feedback";
 import { useMarket } from "@/app/providers";
 import { Price, Terms } from "@/components/product-card";
 import { calendar } from "@/domain/draft";
 import { fa, normalize } from "@/domain/format";
 import { deliveries, titles } from "@/domain/catalog";
 import { units } from "@/domain/categories";
+import {
+  Package,
+  UserRound,
+  Store,
+  Truck,
+  SlidersHorizontal,
+  CalendarDays,
+  MessageSquareText,
+  Info,
+} from "lucide-react";
 import type { Card, Snapshot, Thread, ChatEvent } from "@/domain/types";
 export const cardUrl = (c: Card) =>
   "/inbox/?thread=" + c.threadId + "&request=" + c.id;
-export function Limit({ maker }: { maker: string }) {
-  const { data } = useMarket();
-  return !data.choices.some((a) => a.makerId === maker) 
-    ? <small><strong>این سازنده حساب پاسخ‌گویی در این مرورگر ندارد.</strong></small>
-    : null;
-}
 export function Summary({ s }: { s: Snapshot }) {
+  const quantity =
+    fa(Number(normalize(s.quantity).replace(/[,٬]/g, "").replace("٫", "."))) +
+    " " +
+    units[s.unit];
+  const hasOptions = Object.keys(s.options).length > 0;
   return (
-    <div className="summary">
-      <div>
-        محصول <b>{s.title}</b>
-      </div>
-      <div>
-        سازنده <b>{s.maker}</b>
-      </div>
-      <div>
-        خریدار <b>{s.buyer}</b>
-      </div>
-      <Terms item={s} />
-      <Price item={s} />
-      <div>
-        مقدار{" "}
-        <b>
-          {fa(
-            Number(
-              normalize(s.quantity).replace(/[,٬]/g, "").replace("٫", "."),
-            ),
-          )}{" "}
-          {units[s.unit]}
-        </b>
-      </div>
-      <div>
-        تحویل <b>{deliveries[s.delivery]}</b>
-      </div>
-      {Object.entries(s.options).map(([k, v]) => (
-        <div key={k}>
-          {titles[k]} <bdi>{v}</bdi>
+    <div className="summary request-summary">
+      <div className="request-summary-product">
+        <span className="request-summary-icon">
+          <Package size={22} aria-hidden="true" />
+        </span>
+        <div>
+          <strong>{s.title}</strong>
         </div>
-      ))}
-      {s.personal && (
-        <p>
-          شخصی‌سازی · <bdi>{s.personal}</bdi>
-        </p>
+      </div>
+      <dl className="request-summary-facts">
+        <div>
+          <dt>
+            <Store size={15} aria-hidden="true" />
+            سازنده
+          </dt>
+          <dd>{s.maker}</dd>
+        </div>
+        <div>
+          <dt>
+            <UserRound size={15} aria-hidden="true" />
+            خریدار
+          </dt>
+          <dd>{s.buyer}</dd>
+        </div>
+        <div>
+          <dt>
+            <Package size={15} aria-hidden="true" />
+            مقدار
+          </dt>
+          <dd>{quantity}</dd>
+        </div>
+        <div>
+          <dt>
+            <Truck size={15} aria-hidden="true" />
+            روش تحویل
+          </dt>
+          <dd>{deliveries[s.delivery]}</dd>
+        </div>
+      </dl>
+      <div className="request-summary-unit">
+        <div>
+          <span>قیمت واحد</span>
+          <Price item={s} />
+        </div>
+        <Terms item={s} />
+      </div>
+      {(hasOptions || s.personal || s.note || s.date) && (
+        <div className="request-summary-extras">
+          {hasOptions && (
+            <dl className="request-summary-options">
+              {Object.entries(s.options).map(([k, v]) => (
+                <div key={k}>
+                  <dt>{titles[k]}</dt>
+                  <dd>
+                    <bdi>{v}</bdi>
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          )}
+          {s.personal && (
+            <div className="request-summary-note">
+              <span>
+                <SlidersHorizontal size={16} aria-hidden="true" />
+                شخصی‌سازی
+              </span>
+              <bdi>{s.personal}</bdi>
+            </div>
+          )}
+          {s.note && (
+            <div className="request-summary-note">
+              <span>
+                <MessageSquareText size={16} aria-hidden="true" />
+                یادداشت
+              </span>
+              <bdi>{s.note}</bdi>
+            </div>
+          )}
+          {s.date && (
+            <div className="request-summary-note">
+              <span>
+                <CalendarDays size={16} aria-hidden="true" />
+                تاریخ مطلوب
+              </span>
+              <bdi>{calendar.format(new Date(s.date))}</bdi>
+            </div>
+          )}
+        </div>
       )}
-      {s.note && (
-        <p>
-          یادداشت · <bdi>{s.note}</bdi>
-        </p>
-      )}
-      {s.date && (
-        <p>
-          تاریخ مطلوب · <bdi>{calendar.format(new Date(s.date))}</bdi>
-        </p>
-      )}
-      <strong>
-        {s.total === null
-          ? "نیازمند هماهنگی با سازنده"
-          : (s.price.kind === "from" ? "حداقل برآورد" : "مبلغ کالا") +
-            " · " +
-            fa(s.total) +
-            " تومان"}
-      </strong>
-      <small>بدون هزینه ارسال · مبلغ نهایی نیست</small>
+      <div className="request-summary-total">
+        <strong>
+          {s.total === null ? (
+            "نیازمند هماهنگی با سازنده"
+          ) : (
+            <>
+              <span>
+                {s.price.kind === "from" ? "حداقل برآورد" : "مبلغ کالا"} ·{" "}
+              </span>
+              <b>{fa(s.total)} تومان</b>
+            </>
+          )}
+        </strong>
+        <small className="request-total-note"><Info size={15} aria-hidden="true"/><span>هزینه ارسال در این مبلغ لحاظ نشده است. مبلغ نهایی را با سازنده هماهنگ کنید.</span></small>
+      </div>
     </div>
   );
 }

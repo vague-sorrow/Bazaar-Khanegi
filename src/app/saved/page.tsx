@@ -10,7 +10,7 @@ import {
   PackageX,
   Bookmark,
 } from "lucide-react";
-import Link from "next/link";
+import Link from "@/components/navigation-feedback";
 import { EmptyState } from "@/components/controls";
 import { useMarket } from "../providers";
 import { Products, Save } from "@/components/product-card";

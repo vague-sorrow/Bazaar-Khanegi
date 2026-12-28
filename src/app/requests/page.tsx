@@ -6,10 +6,14 @@ import {
   ClipboardList,
   MessageCircle,
   PackageCheck,
+  Package,
+  Truck,
+  UserRound,
+  CalendarDays,
 } from "lucide-react";
 import { Photo } from "@/components/photo";
-import { fa } from "@/domain/format";
-import Link from "next/link";
+import { fa, normalize } from "@/domain/format";
+import Link from "@/components/navigation-feedback";
 import { useSearchParams } from "next/navigation";
 import { useMarket } from "../providers";
 import { SignIn } from "@/features/listings/controls";
@@ -147,7 +151,7 @@ export default function Requests() {
                   <div className="requests-thumbnail">
                     {photo ? (
                       <Photo
-                        photo={photo}
+                        photo={photo} listingId={c.snapshot.listingId}
                         alt=""
                         small
                         width="64"
@@ -159,21 +163,52 @@ export default function Requests() {
                   </div>
                   <div className="requests-row-copy">
                     <strong>{c.snapshot.title}</strong>
-                    <div>
-                      {received ? "خریدار" : "سازنده"}:{" "}
-                      {received ? c.snapshot.buyer : c.snapshot.maker}
+                    <div className="requests-row-person">
+                      <UserRound size={16} aria-hidden="true" />
+                      <span>
+                        {received ? "خریدار" : "سازنده"}:{" "}
+                        <b>{received ? c.snapshot.buyer : c.snapshot.maker}</b>
+                      </span>
                     </div>
-                    <div>
-                      {c.snapshot.quantity} {units[c.snapshot.unit]} ·{" "}
-                      {deliveries[c.snapshot.delivery]}
+                    <div className="requests-row-meta">
+                      <span>
+                        <Package size={15} aria-hidden="true" />
+                        {fa(
+                          Number(
+                            normalize(c.snapshot.quantity)
+                              .replace(/[,٬]/g, "")
+                              .replace("٫", "."),
+                          ),
+                        )}{" "}
+                        {units[c.snapshot.unit]}
+                      </span>
+                      <span>
+                        <Truck size={16} aria-hidden="true" />
+                        {deliveries[c.snapshot.delivery]}
+                      </span>
                     </div>
                     <time dateTime={c.time}>
+                      <CalendarDays size={14} aria-hidden="true" />
                       {new Date(c.time).toLocaleString("fa-IR")}
                     </time>
                   </div>
                   <div className="requests-row-status">
                     <b className={"state " + c.status}>{statuses[c.status]}</b>
-                    <span>
+                    <div className="requests-card-total">
+                      {c.snapshot.total === null ? (
+                        <span>قیمت توافقی</span>
+                      ) : (
+                        <>
+                          <small>
+                            {c.snapshot.price.kind === "from"
+                              ? "حداقل برآورد"
+                              : "مبلغ کالا"}
+                          </small>
+                          <strong>{fa(c.snapshot.total)} تومان</strong>
+                        </>
+                      )}
+                    </div>
+                    <span className="requests-card-cta">
                       مشاهده درخواست{" "}
                       <ChevronLeft size={16} aria-hidden="true" />
                     </span>

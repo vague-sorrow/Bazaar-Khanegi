@@ -1,6 +1,11 @@
 "use client";
 import {
   ImagePlus,
+  GripVertical,
+  ArrowLeft,
+  ArrowRight,
+  Trash2,
+  Star,
   TriangleAlert,
   ChevronLeft,
   ChevronDown,
@@ -11,9 +16,10 @@ import { cityLabel, cityLocation, cityValues } from "@/domain/locations";
 import { useEffect, useRef, useState } from "react";
 import { prepare } from "@/domain/photos";
 import { fa, persianDigits } from "@/domain/format";
+import { MoneyInput } from "@/components/money-input";
 import { Photo } from "@/components/photo";
 import { useMarket } from "@/app/providers";
-import Link from "next/link";
+import Link from "@/components/navigation-feedback";
 export function SignIn({ intent }: { intent: string }) {
   return (
     <section className="panel">
@@ -124,6 +130,7 @@ export function ListingCityField({
 }
 export type Files = Map<string, Blob>;
 type ImagesProps = {
+  listingId?: string;
   photos: (number | string)[];
   files: Files;
   label?: string;
@@ -133,6 +140,7 @@ type ImagesProps = {
 export function Images({
   photos,
   files,
+  listingId,
   label,
   onChange,
   processing,
@@ -147,6 +155,9 @@ export function Images({
     };
   }, []);
   const limit = label ? 1 : 6;
+  const fileInput = useRef<HTMLInputElement>(null);
+  const dragIndex = useRef<number | null>(null);
+  const [dragOver, setDragOver] = useState<number | null>(null);
   async function upload(batch: File[]) {
     processing(true);
     const names: string[] = [];
@@ -200,6 +211,7 @@ export function Images({
     }
   }
   function move(i: number, to: number) {
+    if (i < 0 || i >= photos.length || i === to) return;
     const next = [...photos],
       item = next.splice(i, 1)[0];
     if (to >= 0) next.splice(to, 0, item);
@@ -207,8 +219,8 @@ export function Images({
     onChange(next, files);
   }
   return (
-    <div className="images">
-      <strong>{label ?? "عکس محصول · " + fa(photos.length) + " از ۶"}</strong>
+    <div className={"images" + (label ? "" : " product-photo-gallery")}>
+      {label ? <strong>{label}</strong> : <div className="photo-selection-count"><span>تصاویر انتخاب‌شده</span><div aria-hidden="true" className="photo-count-segments">{Array.from({length:6},(_,i)=><i key={i} data-filled={i<photos.length}/>)}</div><strong role="status">{fa(photos.length)} از ۶</strong></div>}
       <p>
         {label ? "یک عکس اختیاری" : "۱ تا ۶ عکس"} JPEG، PNG یا WebP. هر عکس
         حداکثر ۵ MiB و ۱۶ میلیون پیکسل.
@@ -217,6 +229,7 @@ export function Images({
         <ImagePlus aria-hidden="true" />
         {label ? "انتخاب عکس" : "افزودن عکس"}
         <input
+          ref={fileInput}
           id={label ? undefined : "photos"}
           aria-label={label ?? "افزودن عکس"}
           type="file"
@@ -242,11 +255,12 @@ export function Images({
           {m}
         </p>
       ))}
+      {label ? (
       <div className="photoGrid">
         {photos.map((x, i) => (
           <div key={i}>
             <Photo
-              photo={x}
+              photo={x} listingId={listingId}
               local={typeof x === "string" ? files.get(x) : undefined}
               width="152"
               height="120"
@@ -290,6 +304,73 @@ export function Images({
           </div>
         ))}
       </div>
+      ) : (
+        <div className="photoGrid photo-slots" aria-label="شش جایگاه عکس محصول">
+          {Array.from({ length: limit }, (_, i) => {
+            const x = photos[i];
+            if (x === undefined) return (
+              <button
+                type="button"
+                className="photo-slot photo-slot-empty"
+                key={"empty-" + i}
+                aria-label={"افزودن عکس در جایگاه " + fa(i + 1)}
+                onClick={() => fileInput.current?.click()}
+              >
+                <span className="photo-slot-index">{fa(i + 1)}</span>
+                <span className="photo-slot-add"><ImagePlus size={28} aria-hidden="true" /></span>
+                <strong>{i === 0 ? "عکس اصلی" : "افزودن عکس"}</strong>
+              </button>
+            );
+            return (
+              <div
+                key={String(x) + "-" + i}
+                data-photo-key={String(x)}
+                className="photo-slot photo-slot-filled"
+                data-drag-over={dragOver === i}
+                draggable
+                onDragStart={(e) => {
+                  dragIndex.current = i;
+                  e.dataTransfer.effectAllowed = "move";
+                  e.dataTransfer.setData("text/plain", String(i));
+                }}
+                onDragOver={(e) => {
+                  if (dragIndex.current === null) return;
+                  e.preventDefault();
+                  e.dataTransfer.dropEffect = "move";
+                  setDragOver(i);
+                }}
+                onDragLeave={() => setDragOver(null)}
+                onDrop={(e) => {
+                  e.preventDefault();
+                  const from = dragIndex.current;
+                  dragIndex.current = null;
+                  setDragOver(null);
+                  if (from !== null && !e.currentTarget.closest("fieldset:disabled")) move(from, i);
+                }}
+                onDragEnd={() => { dragIndex.current = null; setDragOver(null); }}
+              >
+                <div className="photo-slot-preview">
+                  <Photo photo={x} listingId={listingId} local={typeof x === "string" ? files.get(x) : undefined}
+                    width="152" height="120" alt={"عکس " + fa(i + 1)} />
+                  <span className="photo-slot-index">{fa(i + 1)}</span>
+
+                  <span className="photo-grip" aria-hidden="true"><GripVertical size={19}/></span>
+                </div>
+                {i !== 0 ? (
+                  <button type="button" className="photo-cover-action" aria-label={"کاور کردن عکس " + fa(i + 1)} onClick={() => move(i, 0)}>
+                    <Star size={16} aria-hidden="true"/> انتخاب عکس اصلی
+                  </button>
+                ) : <b className="photo-cover-action">عکس اصلی آگهی</b>}
+                <div className="actions photo-slot-actions">
+                  {i > 0 && <button type="button" aria-label={"انتقال عکس " + fa(i + 1) + " به قبل"} title="انتقال به قبل" onClick={() => move(i,i-1)}><ArrowRight size={18} aria-hidden="true"/></button>}
+                  {i < photos.length - 1 && <button type="button" aria-label={"انتقال عکس " + fa(i + 1) + " به بعد"} title="انتقال به بعد" onClick={() => move(i,i+1)}><ArrowLeft size={18} aria-hidden="true"/></button>}
+                  <button type="button" className="photo-remove" aria-label={"حذف عکس " + fa(i+1)} title="حذف عکس" onClick={() => move(i,-1)}><Trash2 size={18} aria-hidden="true"/></button>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      )}
     </div>
   );
 }
@@ -351,15 +432,18 @@ export function fields(
     const value = values[id] ?? "";
     const numberField = ["amount", "prep", "weight", "volume", "servings", "count", "shelf", "age", "length", "width", "height", "readyDate"].includes(id);
     return (
-      <label key={id} className={options === "check" ? "tick" : "field"}>
-        {label}
+      <label key={id} className={options === "check" ? "tick market-toggle" : "field"}>
+        {options === "check" ? <span className="market-toggle-label">{label}</span> : label}
         {options === "check" ? (
+          <>
           <input
             {...props}
             type="checkbox"
             checked={value === "yes"}
             onChange={(e) => change(e.target.checked ? "yes" : "")}
           />
+          <span className="market-toggle-track" aria-hidden="true"/>
+          </>
         ) : options === "long" ? (
           <textarea
             {...props}
@@ -382,6 +466,8 @@ export function fields(
               </option>
             ))}
           </select>
+        ) : id === "amount" ? (
+          <MoneyInput {...props} value={value} onValueChange={change} strict />
         ) : (
           <input
             {...props}

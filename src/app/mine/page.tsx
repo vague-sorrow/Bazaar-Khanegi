@@ -1,12 +1,12 @@
 "use client";
-import Link from "next/link";
+import Link from "@/components/navigation-feedback";
 import { useMarket } from "../providers";
 import { Photo } from "@/components/photo";
 import { Price } from "@/components/product-card";
 import { SignIn, Result } from "@/features/listings/controls";
 import { Back } from "@/components/shell";
 import { fa } from "@/domain/format";
-import { FileText, Package, Plus, Pencil, Pause, Play, Trash2 } from "lucide-react";
+import { FileText, Package, Plus, Pencil, Pause, Play, Trash2, Info, ArrowLeft } from "lucide-react";
 import "./mine.css";
 
 export default function Mine() {
@@ -38,15 +38,14 @@ export default function Mine() {
       <section className="mine-section" aria-labelledby="mine-drafts-title">
         <div className="mine-section-head">
           <h2 id="mine-drafts-title"><FileText aria-hidden="true" /> پیش‌نویس‌ها <span className="mine-count">{fa(data.drafts.length)}</span></h2>
-          <span className="mine-section-note">کارهای ناتمام</span>
         </div>
-        {!data.drafts.length && <p className="mine-empty"><FileText aria-hidden="true" /> هنوز پیش‌نویسی ندارید.</p>}
+        {!data.drafts.length && <p className="mine-empty">هنوز پیش‌نویسی ندارید.</p>}
         <div className="mine-grid">
           {data.drafts.map((d) => (
             <div className="entry mine-entry" key={d.id}>
               <div className="mine-entry-main">
                 {d.photos.length > 0 ? (
-                  <Photo photo={d.photos[0]} small width="110" height="88" alt="" />
+                  <Photo photo={d.photos[0]} listingId={d.listingId} small width="110" height="88" alt="" />
                 ) : <span className="mine-placeholder"><FileText aria-hidden="true" /></span>}
                 <div className="mine-entry-copy">
                   <h3>{d.fields.title || "بدون عنوان"}</h3>
@@ -72,16 +71,15 @@ export default function Mine() {
       <section className="mine-section" aria-labelledby="mine-published-title">
         <div className="mine-section-head">
           <h2 id="mine-published-title"><Package aria-hidden="true" /> منتشرشده <span className="mine-count">{fa(own.length)}</span></h2>
-          <span className="mine-section-note">مدیریت وضعیت عرضه</span>
         </div>
-        {!own.length && <div className="mine-empty mine-empty-products"><Package aria-hidden="true" /><div><strong>هنوز آگهی منتشر نکرده‌اید.</strong><span>با ثبت اولین محصول، فروشگاه خانگی خودتان را راه بیندازید.</span></div><Link className="btn primary" href="/publish/">ثبت آگهی جدید</Link></div>}
+        {!own.length && <div className="mine-empty mine-empty-products"><div><strong>هنوز آگهی منتشر نکرده‌اید.</strong><span>با ثبت اولین محصول، فروشگاه خانگی خودتان را راه بیندازید.</span></div><Link className="btn primary" href="/publish/">ثبت آگهی جدید</Link></div>}
         <div className="mine-grid">
           {own.map((l) => {
             const d = data.drafts.find((d) => d.listingId === l.id), active = l.status === "active";
             return (
               <div className="entry mine-entry" key={l.id} id={l.id}>
                 <div className="mine-entry-main">
-                  <Photo photo={l.photos[0]} width="110" height="88" alt="" small />
+                  <Photo photo={l.photos[0]} listingId={l.id} width="110" height="88" alt="" small />
                   <div className="mine-entry-copy">
                     <h3><Link href={"/listing/?id=" + l.id}>{l.title}</Link></h3>
                     <div className="mine-meta"><span>{l.city}</span><span className={"mine-status " + (active ? "mine-status-active" : "mine-status-paused")}>{active ? "فعال" : "موقتاً ناموجود"}</span></div>
@@ -94,7 +92,7 @@ export default function Mine() {
                     {active ? <Pause aria-hidden="true" /> : <Play aria-hidden="true" />} {active ? "توقف عرضه" : "فعال‌سازی مجدد"}
                   </button>
                   {data.blocked.includes(l.id) ? (
-                    <p className="mine-blocked" role="alert">تا تعیین تکلیف همه درخواست‌های باز، حذف ممکن نیست. <Link href={"/requests/?view=received&listing=" + l.id}>بررسی درخواست‌های باز</Link></p>
+                    <div className="mine-blocked" role="status"><span className="mine-blocked-icon"><Info size={19} aria-hidden="true"/></span><div className="mine-blocked-copy"><strong>درخواست باز دارید</strong><span>برای حذف آگهی، ابتدا درخواست‌ها را تعیین تکلیف کنید.</span></div><Link href={"/requests/?view=received&listing=" + l.id} className="mine-blocked-link">بررسی درخواست‌های باز <ArrowLeft size={15} aria-hidden="true"/></Link></div>
                   ) : (
                     <button className="mine-danger" disabled={busy} onClick={() => {
                       if (confirm("آگهی «" + l.title + "» و پیش‌نویس ویرایش آن برای همیشه حذف شوند؟ این کار برگشت‌پذیر نیست."))

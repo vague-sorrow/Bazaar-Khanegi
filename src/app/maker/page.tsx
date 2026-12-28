@@ -1,6 +1,6 @@
 "use client";
 import { Photo, makerPortrait } from "@/components/photo";
-import Link from "next/link";
+import Link from "@/components/navigation-feedback";
 import { useSearchParams } from "next/navigation";
 import { useMarket } from "../providers";
 import { Products } from "@/components/product-card";

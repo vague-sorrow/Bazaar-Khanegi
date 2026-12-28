@@ -251,24 +251,210 @@
   }
 }
 
-.inbox-search-field input:focus,.inbox-search-field input:focus-visible{outline:none!important;box-shadow:none!important;border:0!important}
-.inbox-filters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
-.inbox-filters button{width:100%;padding-inline:7px;font-size:.78rem;min-height:44px;border-radius:14px;line-height:1.5}
-.inbox-filters button[aria-pressed="true"]{padding-inline:6px;border-width:2px}
-@media(max-width:767px){.inbox-hub .inbox-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.inbox-hub .inbox-heading>div{flex:1 1 100px;min-width:0}.inbox-hub .inbox-heading .inbox-orders{min-height:44px;padding-inline:10px;font-size:.8rem}.inbox-controls{gap:9px}.inbox-search-field{min-height:48px}.inbox-role-tabs button{min-height:44px}}
-@media(max-width:350px){.inbox-filters{grid-template-columns:repeat(3,minmax(0,1fr))}.inbox-filters button{font-size:.72rem}}
+.inbox-search-field input:focus,
+.inbox-search-field input:focus-visible {
+  outline: none !important;
+  box-shadow: none !important;
+  border: 0 !important;
+}
+.inbox-filters {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+.inbox-filters button {
+  width: 100%;
+  padding-inline: 7px;
+  font-size: 0.78rem;
+  min-height: 44px;
+  border-radius: 14px;
+  line-height: 1.5;
+}
+.inbox-filters button[aria-pressed="true"] {
+  padding-inline: 6px;
+  border-width: 2px;
+}
+@media (max-width: 767px) {
+  .inbox-hub .inbox-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .inbox-hub .inbox-heading > div {
+    flex: 1 1 100px;
+    min-width: 0;
+  }
+  .inbox-hub .inbox-heading .inbox-orders {
+    min-height: 44px;
+    padding-inline: 10px;
+    font-size: 0.8rem;
+  }
+  .inbox-controls {
+    gap: 9px;
+  }
+  .inbox-search-field {
+    min-height: 48px;
+  }
+  .inbox-role-tabs button {
+    min-height: 44px;
+  }
+}
+@media (max-width: 350px) {
+  .inbox-filters {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .inbox-filters button {
+    font-size: 0.72rem;
+  }
+}
 
 /* Keep every status label and its count together on narrow screens. */
-@media(max-width:767px){
- .inbox-filters{grid-template-columns:repeat(3,minmax(max-content,1fr));gap:4px;overflow-x:auto;scrollbar-width:thin;scrollbar-color:var(--line) transparent;padding-block:2px}
- .inbox-filters button,.inbox-filters button[aria-pressed="true"]{white-space:nowrap;flex-wrap:nowrap;gap:3px;padding-inline:4px;font-size:.73rem;min-width:max-content}
- .inbox-filters b{flex:none;font-size:.74em}
+@media (max-width: 767px) {
+  .inbox-filters {
+    grid-template-columns: repeat(3, minmax(max-content, 1fr));
+    gap: 4px;
+    overflow-x: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--line) transparent;
+    padding-block: 2px;
+  }
+  .inbox-filters button,
+  .inbox-filters button[aria-pressed="true"] {
+    white-space: nowrap;
+    flex-wrap: nowrap;
+    gap: 3px;
+    padding-inline: 4px;
+    font-size: 0.73rem;
+    min-width: max-content;
+  }
+  .inbox-filters b {
+    flex: none;
+    font-size: 0.74em;
+  }
 }
 
-@media(max-width:767px){
- .inbox-controls{grid-template-columns:minmax(0,1fr);width:100%;max-width:100%;min-width:0}
- .inbox-filters{display:flex;flex-wrap:nowrap;width:100%;max-width:100%;min-width:0;overflow-x:auto;overscroll-behavior-inline:contain}
- .inbox-filters button{flex:1 0 auto;width:auto;min-width:max-content}
+@media (max-width: 767px) {
+  .inbox-controls {
+    grid-template-columns: minmax(0, 1fr);
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+  }
+  .inbox-filters {
+    display: flex;
+    flex-wrap: nowrap;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+  }
+  .inbox-filters button {
+    flex: 1 0 auto;
+    width: auto;
+    min-width: max-content;
+  }
 }
 
-@media(max-width:767px){.inbox-filters{position:relative;contain:inline-size}.inbox-filters button{position:relative}.inbox-filters .inbox-sr-only{inset-inline-start:0;top:0}}
+@media (max-width: 767px) {
+  .inbox-filters {
+    position: relative;
+    contain: inline-size;
+  }
+  .inbox-filters button {
+    position: relative;
+  }
+  .inbox-filters .inbox-sr-only {
+    inset-inline-start: 0;
+    top: 0;
+  }
+}
+
+/* Three distinct control groups with generous, stable spacing. */
+.inbox-controls {
+  position: relative;
+  gap: 18px;
+  padding: 20px 24px 22px;
+}
+.inbox-search-group {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+.inbox-role-tabs {
+  gap: 6px;
+  padding: 5px;
+  border-radius: 20px;
+}
+.inbox-role-tabs button {
+  min-height: 46px;
+  border-radius: 15px;
+  transition:
+    background 0.18s ease,
+    color 0.18s ease;
+}
+.inbox-search-field {
+  min-height: 50px;
+  border-radius: 16px;
+}
+.inbox-filters {
+  gap: 10px;
+}
+.inbox-filters button,
+.inbox-filters button[aria-pressed="true"] {
+  min-height: 46px;
+  border-radius: 16px;
+  padding: 8px 10px;
+  border-width: 1px;
+  gap: 6px;
+  transition:
+    background 0.18s ease,
+    color 0.18s ease,
+    border-color 0.18s ease;
+}
+.inbox-filters b {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  min-height: 22px;
+  border-radius: 8px;
+  padding-inline: 4px;
+  background: var(--sand);
+}
+.inbox-filters button[aria-pressed="true"] b {
+  background: var(--paper);
+}
+@media (max-width: 767px) {
+  .inbox-controls {
+    gap: 14px;
+    padding: 14px 12px 16px;
+  }
+  .rail .inbox-controls {
+    padding: 12px 8px 14px;
+  }
+  .inbox-filters {
+    gap: 6px;
+  }
+  .inbox-filters button,
+  .inbox-filters button[aria-pressed="true"] {
+    padding-inline: 5px;
+    gap: 4px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .inbox-role-tabs button,
+  .inbox-filters button {
+    transition: none;
+  }
+}
+
+/* Keep the standalone list focused; full conversation retains its split workspace. */
+@media(min-width: 768px) {
+  .inbox-hub { max-width: 850px; }
+  .inbox-hub .inbox-threads { gap: 9px; padding: 12px; }
+  .inbox-hub .inbox-threads .threadRow { border:1px solid var(--line);border-radius:18px;padding:14px 16px;gap:14px; }
+  .inbox-hub .inbox-threads .threadRow:hover { background:var(--sand);border-color:var(--brick); }
+}

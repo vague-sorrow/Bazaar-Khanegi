@@ -1,6 +1,7 @@
 "use client";
-import Link from "next/link";
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import Link from "@/components/navigation-feedback";
+import { usePathname, useSearchParams } from "next/navigation";
+import { useMarketRouter as useRouter } from "@/components/navigation-feedback";
 import { useEffect, useRef, useState } from "react";
 import { CityPicker } from "@/components/city-picker";
 import {
@@ -10,6 +11,7 @@ import {
   ChevronDown,
   Search,
   House,
+  LayoutGrid,
   Plus,
   MessagesSquare,
   UserRound,
@@ -277,6 +279,9 @@ export function Shell({ children }: { children: React.ReactNode }) {
           <Link href="/" className="brand">
             <img src="/brand-mark.svg" alt="" width="40" height="40" className="brand-mark" />
             <span>بازار خانگی</span>
+          </Link>
+          <Link href="/categories/" className="header-categories-link" aria-current={path === "/categories/" ? "page" : undefined}>
+            <LayoutGrid aria-hidden="true" size={19} /> دسته‌بندی‌ها
           </Link>
           <form
             role="search"

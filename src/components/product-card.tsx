@@ -1,7 +1,7 @@
 "use client";
 import { Photo, makerPortrait } from "./photo";
-import Link from "next/link";
-import { Heart, MapPin } from "lucide-react";
+import Link from "@/components/navigation-feedback";
+import { Heart, MapPin, Clock3 } from "lucide-react";
 import { useMarket } from "@/app/providers";
 import type { Listing } from "@/domain/types";
 import { units } from "@/domain/categories";
@@ -29,9 +29,9 @@ export function Terms({
         </span>
       )}
       {l.prep && (
-        <span>
-          {fa(l.prep.value)}
-          {l.prep.unit === "day" ? " روز" : " ساعت"} آماده‌سازی
+        <span className="prep-tag">
+          <Clock3 size={14} aria-hidden="true" />
+          <span>{fa(l.prep.value)}{l.prep.unit === "day" ? " روز" : " ساعت"}<span className="prep-explanation"> آماده‌سازی</span></span>
         </span>
       )}
       {!l.prep && l.supply === "custom" && l.status !== "unavailable" && (
@@ -74,6 +74,9 @@ export function CardPrice({
     </div>
   );
 }
+export function CardOffer({ item }: { item: Listing }) {
+  return <div className="card-offer"><CardPrice item={item}/><Terms item={item}/></div>;
+}
 export function Products({ items }: { items: Listing[] }) {
   const { data } = useMarket();
   return (
@@ -85,10 +88,10 @@ export function Products({ items }: { items: Listing[] }) {
             <Link href={"/listing/?id=" + l.id} id={"card-" + l.id}>
               <Photo
                 loading="lazy"
-                photo={l.photos[0]}
+                photo={l.photos[0]} listingId={l.id}
                 small
                 width="380"
-                height="285"
+                height="380"
                 alt=""
                 onError={(e) => (e.currentTarget.alt = l.title)}
               />
@@ -115,8 +118,7 @@ export function Products({ items }: { items: Listing[] }) {
                   {l.city}
                 </span>
               </Link>
-              <CardPrice item={l} />
-              <Terms item={l} />
+              <CardOffer item={l} />
             </div>
           </article>
         );

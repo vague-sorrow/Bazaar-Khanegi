@@ -1,4 +1,5 @@
 import { Fragment } from "react";
+import { Check, Minus } from "lucide-react";
 import { labels, units } from "@/domain/categories";
 import { light } from "@/domain/catalog";
 import { fa } from "@/domain/format";
@@ -37,14 +38,24 @@ export function Description({ item: l }: { item: Listing }) {
   const fields = { ...l.attrs };
   if (/^(food|cake)\./.test(l.leaf)) fields.allergens ??= { status: "unknown" };
   return (
-    <>
-      {" "}
-      <p>{l.description}</p>
-      <p>شخصی‌سازی · {l.personalization || "ندارد"}</p>
-      <small>
-        زمان آماده‌سازی شامل زمان ارسال نیست. مشخصات و هشدارها را سازنده اعلام کرده است.
-      </small>
-      <dl>
+    <div className="product-description">
+      <section className="product-description-about">
+        <h3>درباره محصول</h3>
+        <p>{l.description}</p>
+        <div className="product-personalization" data-available={Boolean(l.personalization)}>
+          <div className="product-personalization-heading">
+            <strong>امکان شخصی‌سازی</strong>
+            <span className="product-personalization-state">
+              {l.personalization ? <Check size={15} aria-hidden="true"/> : <Minus size={15} aria-hidden="true"/>}
+              {l.personalization ? "دارد" : "ندارد"}
+            </span>
+          </div>
+          {l.personalization && <p>{l.personalization}</p>}
+        </div>
+      </section>
+      <section className="product-description-specs">
+        <h3>مشخصات محصول</h3>
+        <dl>
         {(Object.keys(fields) as (keyof Attributes)[]).map((k) => (
           <Fragment key={k}>
             <dt>{labels[k]}</dt>
@@ -53,7 +64,11 @@ export function Description({ item: l }: { item: Listing }) {
             </dd>
           </Fragment>
         ))}
-      </dl>
-    </>
+        </dl>
+        <small className="product-description-note">
+          زمان آماده‌سازی شامل زمان ارسال نیست. مشخصات و هشدارها را سازنده اعلام کرده است.
+        </small>
+      </section>
+    </div>
   );
 }

@@ -269,3 +269,34 @@
     border: 2px solid Highlight;
   }
 }
+
+/* Focused order overview: identity, logistics, state, estimated amount, action. */
+.requests-list{gap:12px;}
+.requests-hub .requests-row{padding:15px;gap:14px;border-radius:20px;background:var(--paper);transition:background .2s ease,border-color .2s ease,box-shadow .2s ease;}
+.requests-hub .requests-row:hover{background:var(--paper);border-color:var(--brick);box-shadow:var(--surface-shadow);}
+.requests-thumbnail{width:76px;height:76px;border-radius:17px;}
+.requests-row-copy{gap:6px;line-height:1.6;}
+.requests-row-copy strong{font-size:1.04rem;line-height:1.55;}
+.requests-row-person,.requests-row-copy time{display:flex;align-items:center;gap:5px;}
+.requests-row-person b{font-weight:650;color:var(--ink);}
+.requests-row-person svg,.requests-row-copy time svg,.requests-row-meta svg{color:var(--brick);flex:none;}
+.requests-row-meta{display:flex;align-items:center;flex-wrap:wrap;gap:5px 10px;}
+.requests-row-meta span{display:inline-flex;align-items:center;gap:4px;white-space:normal;}
+.requests-row-copy time{font-size:.75rem;}
+.requests-row-status{gap:8px;}
+.requests-row-status .state{font-size:.76rem;border-radius:10px;line-height:1.55;}
+.requests-card-total{display:grid;gap:2px;text-align:end;min-width:0;}
+.requests-card-total small{font-size:.72rem;color:var(--muted);}
+.requests-card-total strong{font-size:.95rem;color:var(--brick);white-space:normal;overflow-wrap:anywhere;}
+.requests-row-status .requests-card-cta{padding:5px 9px;border-radius:10px;background:var(--sand);font-weight:650;}
+@media(max-width:560px){
+ .requests-hub .requests-row{padding:11px;gap:10px;}
+ .requests-thumbnail{width:56px;height:56px;border-radius:14px;}
+ .requests-row-copy{gap:5px;}
+ .requests-row-copy strong{font-size:.97rem;}
+ .requests-row-status{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:8px 10px;}
+ .requests-row-status .state{grid-column:1;grid-row:1;justify-self:start;}
+ .requests-card-total{grid-column:2;grid-row:1/3;}
+ .requests-row-status .requests-card-cta{grid-column:1;grid-row:2;justify-self:start;white-space:normal;}
+}
+@media(prefers-reduced-motion:reduce){.requests-hub .requests-row{transition:none;}}

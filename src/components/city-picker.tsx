@@ -106,7 +106,7 @@ export function CityPicker({
     }
   }, [province]);
   const row = (val: string, name: string, detail?: string, label?: string) => (
-    <label className="city-option" key={val}>
+    <label className={"city-option"+(!single?" market-toggle":"")} key={val}>
       <input
         type={single ? "radio" : "checkbox"}
         name="supply-city"
@@ -115,7 +115,8 @@ export function CityPicker({
         checked={val ? selected.includes(val) : selected.length === 0}
         onChange={() => change(val)}
       />
-      <span>
+      {!single&&<span className="market-toggle-track" aria-hidden="true"/>}
+      <span className={single?undefined:"market-toggle-label"}>
         {name}
         {detail && <small>{detail}</small>}
       </span>

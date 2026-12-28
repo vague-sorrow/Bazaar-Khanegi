@@ -3,6 +3,7 @@ import "./globals.css";
 import "./control-theme.css";
 import { Shell } from "@/components/shell";
 import { Suspense } from "react";
+import { RouteFeedback } from "@/components/navigation-feedback";
 import { Provider, Loading } from "./providers";
 export const metadata = {
   title: "بازار خانگی | محصولات سازندگان خانگی",
@@ -13,6 +14,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
     <html lang="fa" dir="rtl">
       <body>
         <Suspense fallback={<Loading />}>
+          <RouteFeedback />
           <Provider>
             <Shell>{children}</Shell>
           </Provider>

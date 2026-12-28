@@ -1,8 +1,10 @@
 "use client";
+import { ActivityFeedback } from "@/components/navigation-feedback";
 import { PrimaryButton } from "@/components/controls";
 import { SearchSelect } from "@/components/search-select";
 import {
   ArrowRight,
+  ArrowLeft,
   Check,
   ImagePlus,
   Layers3,
@@ -14,8 +16,9 @@ import {
 } from "lucide-react";
 import "./listing-editor.css";
 import { useEffect, useRef, useState } from "react";
-import Link from "next/link";
-import { useRouter, useSearchParams, usePathname } from "next/navigation";
+import Link from "@/components/navigation-feedback";
+import { useSearchParams, usePathname } from "next/navigation";
+import { useMarketRouter as useRouter } from "@/components/navigation-feedback";
 import { useMarket } from "@/app/providers";
 import type { Draft, Listing } from "@/domain/types";
 import { blank, changeLeaf, review, category } from "@/domain/draft";
@@ -25,7 +28,7 @@ import { deliveries, prices, supply, light } from "@/domain/catalog";
 import { spaceError } from "@/domain/photos";
 import { Description } from "@/components/description";
 import { Photo } from "@/components/photo";
-import { CardPrice, Terms } from "@/components/product-card";
+import { CardOffer } from "@/components/product-card";
 import { cityLocation } from "@/domain/locations";
 import {
   ErrorList,
@@ -39,8 +42,8 @@ import {
 import { Specs } from "./specs";
 const stages = ["دسته و عکس", "مشخصات و تحویل", "پیش‌نمایش و انتشار"];
 const stageHints = [
-  "دستهٔ درست را انتخاب و عکس‌های محصول را اضافه کنید.",
-  "قیمت، شرایط تحویل و مشخصات محصول را تکمیل کنید.",
+  "",
+  "",
   "آگهی را یک‌بار مرور کنید و سپس منتشر کنید.",
 ];
 const leafOptions = Object.fromEntries(
@@ -427,7 +430,6 @@ function Form({
         <div>
           {d.listingId && <span className="editor-kicker">مدیریت محصول</span>}
           <h1>{d.listingId ? "ویرایش آگهی" : "ثبت آگهی"}</h1>
-          <p>سه گام ساده تا نمایش محصول به مشتری‌ها</p>
         </div>
       </div>
       <div className="editor-step-card">
@@ -452,6 +454,13 @@ function Form({
               }
               aria-current={d.step === i + 1 ? "step" : undefined}
             >
+              <button
+                type="button"
+                className="editor-step-link"
+                aria-label={s}
+                disabled={saving || locked || conflict || i + 1 > d.step + 1}
+                onClick={() => { if (i + 1 !== d.step) step((i + 1) as Draft["step"]); }}
+              >
               <span className="editor-step-number" aria-hidden="true">
                 {i + 1 < d.step ? <Check size={19} /> : fa(i + 1)}
               </span>
@@ -463,13 +472,14 @@ function Form({
                     ? "در حال انجام"
                     : "مرحله بعد"}
               </span>
+              </button>
             </li>
           ))}
         </ol>
       </div>
       <div className="editor-stage-title">
         <h2>{stages[d.step - 1]}</h2>
-        <p>{stageHints[d.step - 1]}</p>
+        {stageHints[d.step - 1] && <p>{stageHints[d.step - 1]}</p>}
       </div>
       {conflict ? (
         <div className="issues" role="alert">
@@ -491,7 +501,7 @@ function Form({
                     </p>
                   ))}
                 {current.photos.map((x, i) => (
-                  <Photo key={i} photo={x} width="88" height="72" alt="" />
+                  <Photo key={i} photo={x} listingId={d.listingId} width="88" height="72" alt="" />
                 ))}
                 {listing && (
                   <p>
@@ -565,7 +575,7 @@ function Form({
                 </div>
               </div>
               <SearchSelect
-                label="زیردسته *"
+                label="دسته و زیردسته *"
                 value={f.leaf ?? ""}
                 options={leafOptions}
                 optionDetails={leafDetails}
@@ -603,6 +613,7 @@ function Form({
                 </div>
               </div>
               <Images
+                listingId={d.listingId}
                 files={files}
                 photos={d.photos}
                 processing={process}
@@ -659,11 +670,13 @@ function Form({
                 </div>
               </div>
               <div className="preview editor-preview-layout">
-                <div className="products editor-preview-products">
+                <section className="editor-preview-card-pane" aria-label="نمای کارت آگهی">
+                  <div className="editor-preview-pane-heading"><span>نمای کارت آگهی</span><small>فهرست محصولات</small></div>
+                  <div className="products editor-preview-products">
                   <article>
                     <div className="editor-preview-cover">
                       <Photo
-                        photo={d.photos[0]}
+                        photo={d.photos[0]} listingId={d.listingId}
                         local={
                           typeof d.photos[0] === "string"
                             ? files.get(d.photos[0])
@@ -696,13 +709,13 @@ function Form({
                           {item.city}
                         </span>
                       </div>
-                      <CardPrice item={item} />
-                      <Terms item={item} />
+                      <CardOffer item={item} />
                     </div>
                   </article>
-                </div>
-                <div className="editor-preview-details">
-                  <span className="editor-kicker">نمای جزئیات محصول</span>
+                  </div>
+                </section>
+                <section className="editor-preview-details" aria-label="نمای جزئیات محصول">
+                  <div className="editor-preview-pane-heading"><span>نمای جزئیات محصول</span><small>صفحه محصول</small></div>
                   <h3>{item.title}</h3>
                   <div className="editor-preview-tags">
                     <span>{category(f.leaf)?.title}</span>
@@ -712,14 +725,17 @@ function Form({
                   <div className="editor-preview-delivery">
                     {item.delivery.map((k) => deliveries[k]).join("، ")}
                   </div>
-                  <Description item={item} />
-                </div>
+                  <div className="editor-preview-description">
+                    <h4>معرفی و مشخصات</h4>
+                    <Description item={item} />
+                  </div>
+                </section>
               </div>
               <div className="actions">
                 {d.photos.map((x, i) => (
                   <Photo
                     key={i}
-                    photo={x}
+                    photo={x} listingId={d.listingId}
                     local={typeof x === "string" ? files.get(x) : undefined}
                     width="88"
                     height="72"
@@ -736,34 +752,40 @@ function Form({
         <div className="steps editor-steps">
           <div className="editor-step-footer">
             <strong>گام {fa(d.step)} از ۳</strong>
-
+            <span className="editor-footer-progress" aria-hidden="true">
+              {[1,2,3].map(n => <i key={n} data-filled={n <= d.step} />)}
+            </span>
           </div>
           <div className="editor-step-actions">
             {d.step > 1 ? (
               <button
+                type="button"
+                className="editor-back"
                 disabled={saving}
                 onClick={() => step(d.step === 3 ? 2 : 1)}
               >
-                قبلی
+                <ArrowRight size={19} aria-hidden="true" /> قبلی
               </button>
             ) : (
-              <Link href="/mine/">بازگشت</Link>
+              <Link href="/mine/" className="editor-back"><ArrowRight size={19} aria-hidden="true" /> بازگشت</Link>
             )}
             {d.step < 3 ? (
               <PrimaryButton
+                pending={saving || processing}
                 disabled={saving || !!problem}
                 onClick={() => step(d.step === 1 ? 2 : 3)}
               >
-                ادامه
+                ادامه <ArrowLeft size={19} aria-hidden="true" />
               </PrimaryButton>
             ) : (
-              <PrimaryButton disabled={saving || !!problem} onClick={publish}>
+              <PrimaryButton pending={saving || submitting || processing} disabled={saving || !!problem} onClick={publish}>
                 {d.listingId ? "اعمال ویرایش" : "انتشار آگهی"}
               </PrimaryButton>
             )}
           </div>
         </div>
       </fieldset>
+      <ActivityFeedback active={(processing || saving) && !submitting} label={processing ? "در حال آماده‌سازی عکس…" : "در حال ذخیره پیش‌نویس…"}/>
     </section>
   );
 }

@@ -1,9 +1,11 @@
 "use client";
 import { useState } from "react";
-import Link from "next/link";
-import { Search, X, ArrowLeft, Store } from "lucide-react";
+import {
+  DirectoryActions,
+  DirectorySearch,
+} from "@/components/directory-controls";
+import { Search, Store } from "lucide-react";
 import { useMarket } from "@/app/providers";
-import { Back } from "@/components/shell";
 import { search } from "@/domain/catalog";
 import { fa, normalize } from "@/domain/format";
 import {
@@ -25,7 +27,6 @@ export default function Makers() {
   return (
     <div className="makers-directory">
       <header className="makers-directory-header">
-        <Back fallback="/" />
         <div className="makers-directory-title">
           <span className="makers-directory-icon">
             <Store aria-hidden="true" />
@@ -35,34 +36,16 @@ export default function Makers() {
             <p>با آدم‌هایی که این محصولات را می‌سازند آشنا شو</p>
           </div>
         </div>
-        <Link href="/browse/" className="section-link">
-          همه محصولات <ArrowLeft aria-hidden="true" />
-        </Link>
+        <DirectoryActions />
+        <DirectorySearch
+          maker
+          query={query}
+          setQuery={setQuery}
+          label="جست‌وجوی سازنده‌ها"
+          placeholder="نام سازنده یا شهر"
+          count={fa(makers.length) + " سازنده"}
+        />
       </header>
-      <div className="makers-directory-tools">
-        <div className="makers-directory-search">
-          <Search aria-hidden="true" />
-          <input
-            type="search"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            aria-label="جست‌وجوی سازنده‌ها"
-            placeholder="نام سازنده یا شهر"
-          />
-          {query && (
-            <button
-              type="button"
-              onClick={() => setQuery("")}
-              aria-label="پاک کردن جست‌وجو"
-            >
-              <X aria-hidden="true" />
-            </button>
-          )}
-        </div>
-        <span role="status" aria-live="polite">
-          {fa(makers.length)} سازنده
-        </span>
-      </div>
       {makers.length ? (
         <MakerSpotGrid makers={makers} items={items} directory />
       ) : (

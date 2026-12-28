@@ -1,12 +1,13 @@
 "use client";
 import { Dialog } from "@/components/dialog";
-import Link from "next/link";
+import { Maximize2, ChevronLeft, ChevronRight, MapPin, Truck, Gift } from "lucide-react";
+import Link from "@/components/navigation-feedback";
 import { useSearchParams } from "next/navigation";
 import { useState, useEffect } from "react";
 import { useMarket } from "../providers";
 import { Back, Future } from "@/components/shell";
-import { Products, Price, Save, Terms } from "@/components/product-card";
-import { categories } from "@/domain/categories";
+import { Products, Save, Terms } from "@/components/product-card";
+import { categories, units } from "@/domain/categories";
 import { related, deliveries } from "@/domain/catalog";
 import { fa } from "@/domain/format";
 import { Photo, makerPortrait } from "@/components/photo";
@@ -54,34 +55,42 @@ export default function Detail() {
         </Link>
       </div>
       <section className="detail">
-        <div>
+        <div className="detail-media">
+          <div className="detail-gallery-frame">
           <button
-            className="zoom"
+            className="zoom detail-main-photo"
             aria-label="بزرگ‌نمایی عکس"
             onClick={() => zoom(true)}
           >
             <Photo
               width="540"
               height="540"
-              photo={l.photos[current]}
+              photo={l.photos[current]} listingId={l.id}
               alt={l.title}
             />
+            <span className="detail-zoom-icon" aria-hidden="true"><Maximize2 size={20}/></span>
           </button>
+          {l.photos.length > 1 && <>
+            <button type="button" className="detail-gallery-prev" aria-label="عکس قبلی" disabled={current === 0} onClick={() => pick(current - 1)}><ChevronRight aria-hidden="true" size={23}/></button>
+            <button type="button" className="detail-gallery-next" aria-label="عکس بعدی" disabled={current === l.photos.length - 1} onClick={() => pick(current + 1)}><ChevronLeft aria-hidden="true" size={23}/></button>
+            <span className="detail-gallery-counter" aria-hidden="true">{fa(current+1)} / {fa(l.photos.length)}</span>
+          </>}
+          </div>
           {large && (
             <Dialog title={l.title} close={() => zoom(false)}>
               <Photo
                 width="800"
                 height="800"
-                photo={l.photos[current]}
+                photo={l.photos[current]} listingId={l.id}
                 alt={l.title}
               />
             </Dialog>
           )}
-          <p aria-live="polite">
+          <p className="detail-photo-caption" aria-live="polite">
             عکس {fa(current + 1)} از {fa(l.photos.length)}
-            {typeof l.photos[current] === "number" && " · تصویر نمونهٔ دسته"}
+            {typeof l.photos[current] === "number" && <span>تصویر نمونهٔ دسته</span>}
           </p>
-          <div className="actions">
+          {l.photos.length > 1 && <div className="actions detail-gallery-thumbs">
             {l.photos.map((x, i) => (
               <button
                 className="thumb"
@@ -90,32 +99,46 @@ export default function Detail() {
                 aria-label={"عکس " + fa(i + 1)}
                 aria-pressed={current === i}
               >
-                <Photo photo={x} small width="72" height="72" alt="" />
+                <Photo photo={x} listingId={l.id} small width="72" height="72" alt="" />
               </button>
             ))}
-          </div>
+          </div>}
         </div>
-        <div>
-          <Link href={"/browse/?category=" + c.id + "&leaf=" + l.leaf}>
-            {c.title} / {c.children[l.leaf]}
-          </Link>
+        <div className="detail-information">
+          <nav className="detail-category-nav" aria-label="دسته‌بندی محصول">
+            <Link href={"/browse/?category=" + encodeURIComponent(c.id)}>{c.title}</Link>
+            <span aria-hidden="true">/</span>
+            <Link href={"/browse/?category=" + encodeURIComponent(c.id) + "&leaf=" + encodeURIComponent(l.leaf)}>{c.children[l.leaf]}</Link>
+          </nav>
           <div className="row">
             <h1>{l.title}</h1>
             <Save id={l.id} />
           </div>
-          <Price item={l} />
-          <Terms item={l} />
-          <p>
-            {l.city} · {l.delivery.map((d) => deliveries[d]).join("، ")}
-            {l.gift && " · مناسب هدیه"}
-          </p>
+          <div className="detail-offer-panel">
+            <div className="detail-offer-price">
+              <div>
+                <span className="detail-price-kind">{l.price.kind === "fixed" ? "قیمت ثابت" : l.price.kind === "from" ? "قیمت پایه" : "قیمت توافقی"}</span>
+                <strong className="price">{l.price.amount ? <>{fa(l.price.amount)} <small>تومان / {units[l.unit]}</small></> : <small>توافق با سازنده / {units[l.unit]}</small>}</strong>
+              </div>
+              <Terms item={l} />
+            </div>
+            <div className="detail-logistics">
+              <span><MapPin size={17} aria-hidden="true"/><b>{l.city}</b></span>
+              <span><Truck size={17} aria-hidden="true"/>{l.delivery.map((d) => deliveries[d]).join("، ")}</span>
+              {l.gift && <span><Gift size={17} aria-hidden="true"/>مناسب هدیه</span>}
+            </div>
+          </div>
           <Link className="maker-link" href={"/maker/?id=" + maker.id}>
             {makerPortrait(maker.photo, maker.id) ? (
               <Photo photo={makerPortrait(maker.photo, maker.id)!} alt="" width="48" height="48" />
             ) : (
               <i>{maker.name[0]}</i>
             )}
-            {maker.name} · {maker.city}
+            <span className="detail-maker-identity">
+              <strong>{maker.name}</strong>
+              <small><MapPin size={15} aria-hidden="true"/> {maker.city}</small>
+            </span>
+            <span className="detail-maker-action">پروفایل سازنده <ChevronLeft size={18} aria-hidden="true"/></span>
           </Link>
           {l.status === "unavailable" && (
             <p>عرضهٔ این محصول موقتاً متوقف شده است.</p>
@@ -143,12 +166,6 @@ export default function Detail() {
               )
             )}
           </div>
-          {data.account && !owner && l.status === "active" && (
-            <small>
-              {!data.choices.some((a) => a.makerId === maker.id) &&
-                "این سازنده حساب پاسخ‌گویی در این مرورگر ندارد."}
-            </small>
-          )}
           <Description item={l} />
         </div>
       </section>

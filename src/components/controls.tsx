@@ -1,8 +1,11 @@
+"use client";
 import type { ComponentProps, ReactNode } from "react";
+import { Spinner, useDelayedActive } from "./navigation-feedback";
 import { X } from "lucide-react";
 
-export function PrimaryButton(props: ComponentProps<"button">) {
-  return <button className="primary" {...props} />;
+export function PrimaryButton({ pending=false, children, ...props }: ComponentProps<"button"> & {pending?:boolean}) {
+  const visible = useDelayedActive(pending);
+  return <button className="primary" {...props} aria-busy={pending || undefined}>{visible && <Spinner/>}{children}</button>;
 }
 
 export function Field({ children }: { children: ReactNode }) {
