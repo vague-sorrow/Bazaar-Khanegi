@@ -216,7 +216,7 @@
 
 توکن‌ها و رسانه‌های سازگار با RTL در [globals.css](../src/app/globals.css) قرار دارند. Next.js، React، Lucide و Vazirmatn موجود کافی بودند. افزودن Tailwind نیازمند نگهداری دو روش سبک‌دهی یا مهاجرت کلاس‌های فعلی بود. حرکت‌ها با CSS و بدون listener اسکرول اجرا می‌شوند. نام فایل‌های افزوده‌شده صرفاً state محلی Images است. جدول، نسخه، کلید و تراکنش IndexedDB تغییر نکرده‌اند. مبدأ بازبینی همان http://127.0.0.1:52481/ است.
 
-[روش سنجش تاریخچه](../Research/UI-Polish-History.md) · [شواهد مرورگر](../Research/UI-Polish-Verification.md)
+[روش سنجش تاریخچه](../QA/UI-Polish-History.md) · [شواهد مرورگر](../QA/UI-Polish-Verification.md)
 
 
 ### فضای شخصی و فیلتر چندشهر
