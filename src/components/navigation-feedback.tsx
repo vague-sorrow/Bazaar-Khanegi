@@ -1,5 +1,6 @@
 "use client";
 import NextLink from "next/link";
+import { BrandWordmark } from "@/components/brand-wordmark";
 import { createPortal } from "react-dom";
 import {
   usePathname,
@@ -104,7 +105,7 @@ export function LoadingCard({ label }: { label: string }) {
         <span className="market-loader-orbit" />
         <img src="/brand-mark.svg" width="50" height="50" alt="" />
       </span>
-      <strong>بازار خانگی</strong>
+      <strong><BrandWordmark /></strong>
       <span className="market-loader-copy">{label}</span>
       <span className="market-loader-dots" aria-hidden="true">
         <i />

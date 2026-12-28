@@ -3958,3 +3958,14 @@ body > .market-activity-feedback:has(~ .market-activity-feedback) {display:none;
 .products article > a:first-child:focus-visible { outline: none; }
 .products article > a:first-child:focus-visible h3 { color: var(--brick); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
 @media (forced-colors: active) { .products article > a:first-child:focus-visible h3 { outline: 2px solid Highlight; outline-offset: -2px; } }
+
+/* Brand wordmark: typographic distinction, shared across header, footer and loading. */
+.brand-wordmark{display:inline-block;white-space:nowrap;line-height:1.4;color:var(--ink);font-kerning:normal;}
+.brand-wordmark-main{font-weight:900;color:#422c23;}
+.brand-wordmark-accent{font-weight:800;color:var(--brick);}
+.market-header .toolbar .brand-wordmark{font-size:1.45rem;}
+.market-footer .brand-wordmark{font-size:1.5rem;}
+.market-initial-card .brand-wordmark{font-size:1.45rem;}
+@media(max-width:767px){.market-header .toolbar .brand-wordmark{font-size:1.18rem;}}
+@media(max-width:360px){.market-header .toolbar .brand-wordmark{font-size:1.02rem;}}
+@media(forced-colors:active){.brand-wordmark-main,.brand-wordmark-accent{color:CanvasText;}}

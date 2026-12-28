@@ -34,64 +34,125 @@
 
 ## نمایش دسکتاپ · Desktop
 
-<p align="center"><a href="Design/Showcase/home-desktop.jpg"><img src="Design/Showcase/home-desktop.jpg" alt="صفحه اصلی بازار خانگی با چیدمان ادیتوریال" width="100%"></a><br><sub>صفحه اصلی · کشف سریع، هویت سازنده و محصولات تصویری</sub></p>
+نمای واقعی رابط در ابعاد ۱۴۴۰ × ۹۰۰؛ روی هر تصویر کلیک کنید تا در اندازهٔ کامل باز شود.
+
+### کشف محصول و سازنده
 
 <table>
 <tr>
-<td align="center" width="50%"><a href="Design/Showcase/browse.jpg"><img src="Design/Showcase/browse.jpg" alt="مرور و فیلتر محصولات" width="100%"></a><br><strong>مرور و فیلتر محصولات</strong></td>
-<td align="center" width="50%"><a href="Design/Showcase/listing-desktop.jpg"><img src="Design/Showcase/listing-desktop.jpg" alt="جزئیات آگهی" width="100%"></a><br><strong>جزئیات آگهی</strong></td>
+<td align="center" valign="top" width="50%"><a href="Design/Showcase/home-desktop.jpg"><img src="Design/Showcase/home-desktop.jpg" alt="خانه" width="100%"></a><br><strong>خانه</strong><br><sub>صفحهٔ اصلی و معرفی بازار</sub></td>
+<td align="center" valign="top" width="50%"><a href="Design/Showcase/browse.jpg"><img src="Design/Showcase/browse.jpg" alt="محصولات" width="100%"></a><br><strong>محصولات</strong><br><sub>مرور، فیلتر و مرتب‌سازی</sub></td>
 </tr>
 <tr>
-<td align="center" width="50%"><a href="Design/Showcase/maker-desktop.jpg"><img src="Design/Showcase/maker-desktop.jpg" alt="پروفایل سازنده" width="100%"></a><br><strong>پروفایل سازنده</strong></td>
-<td align="center" width="50%"><a href="Design/Showcase/account.jpg"><img src="Design/Showcase/account.jpg" alt="داشبورد حساب" width="100%"></a><br><strong>داشبورد حساب</strong></td>
+<td align="center" valign="top" width="50%"><a href="Design/Showcase/categories-desktop.jpg"><img src="Design/Showcase/categories-desktop.jpg" alt="دسته‌بندی‌ها" width="100%"></a><br><strong>دسته‌بندی‌ها</strong><br><sub>دسته و زیردسته‌های قابل جست‌وجو</sub></td>
+<td align="center" valign="top" width="50%"><a href="Design/Showcase/city-picker-desktop.jpg"><img src="Design/Showcase/city-picker-desktop.jpg" alt="انتخاب شهر" width="100%"></a><br><strong>انتخاب شهر</strong><br><sub>جست‌وجو و انتخاب چند شهر</sub></td>
 </tr>
 <tr>
-<td align="center" width="50%"><a href="Design/Showcase/conversations.jpg"><img src="Design/Showcase/conversations.jpg" alt="صندوق گفتگو" width="100%"></a><br><strong>صندوق گفتگو</strong></td>
-<td align="center" width="50%"><a href="Design/Showcase/requests.jpg"><img src="Design/Showcase/requests.jpg" alt="درخواست‌های سفارش" width="100%"></a><br><strong>درخواست‌های سفارش</strong></td>
+<td align="center" valign="top" width="50%"><a href="Design/Showcase/listing-desktop.jpg"><img src="Design/Showcase/listing-desktop.jpg" alt="جزئیات آگهی" width="100%"></a><br><strong>جزئیات آگهی</strong><br><sub>تصویر، قیمت و تماس با سازنده</sub></td>
+<td align="center" valign="top" width="50%"><a href="Design/Showcase/maker-desktop.jpg"><img src="Design/Showcase/maker-desktop.jpg" alt="پروفایل سازنده" width="100%"></a><br><strong>پروفایل سازنده</strong><br><sub>معرفی و محصولات سازنده</sub></td>
 </tr>
 <tr>
-<td align="center" width="50%"><a href="Design/Showcase/publish-desktop.jpg"><img src="Design/Showcase/publish-desktop.jpg" alt="ثبت آگهی سه‌مرحله‌ای" width="100%"></a><br><strong>ثبت آگهی سه‌مرحله‌ای</strong></td>
-<td align="center" width="50%"><a href="Design/Showcase/support-desktop.jpg"><img src="Design/Showcase/support-desktop.jpg" alt="مرکز راهنما و پشتیبانی" width="100%"></a><br><strong>مرکز راهنما و پشتیبانی</strong></td>
-</tr>
-
-<tr>
-<td align="center" width="50%"><a href="Design/Showcase/categories-desktop.jpg"><img src="Design/Showcase/categories-desktop.jpg" alt="دسته‌بندی و جست‌وجوی زیردسته" width="100%"></a><br><strong>دسته‌بندی و جست‌وجوی زیردسته</strong></td>
-<td align="center" width="50%"><a href="Design/Showcase/makers-directory-desktop.jpg"><img src="Design/Showcase/makers-directory-desktop.jpg" alt="همه سازندگان و جست‌وجو" width="100%"></a><br><strong>همه سازندگان و جست‌وجو</strong></td>
+<td align="center" valign="top" width="50%"><a href="Design/Showcase/makers-directory-desktop.jpg"><img src="Design/Showcase/makers-directory-desktop.jpg" alt="همه سازنده‌ها" width="100%"></a><br><strong>همه سازنده‌ها</strong><br><sub>کشف سازندگان و جست‌وجو</sub></td>
+<td align="center" valign="top" width="50%"><a href="Design/Showcase/saved-desktop.jpg"><img src="Design/Showcase/saved-desktop.jpg" alt="ذخیره‌شده‌ها" width="100%"></a><br><strong>ذخیره‌شده‌ها</strong><br><sub>محصولات محبوب و فیلتر آن‌ها</sub></td>
 </tr>
 </table>
+
+### حساب کاربری، گفتگو و سفارش
+
+<table>
+<tr>
+<td align="center" valign="top" width="50%"><a href="Design/Showcase/login-desktop.jpg"><img src="Design/Showcase/login-desktop.jpg" alt="ورود و ثبت‌نام" width="100%"></a><br><strong>ورود و ثبت‌نام</strong><br><sub>ورود مشترک برای خریدار و سازنده</sub></td>
+<td align="center" valign="top" width="50%"><a href="Design/Showcase/account.jpg"><img src="Design/Showcase/account.jpg" alt="حساب من" width="100%"></a><br><strong>حساب من</strong><br><sub>داشبورد شخصی و کارهای قابل پیگیری</sub></td>
+</tr>
+<tr>
+<td align="center" valign="top" width="50%"><a href="Design/Showcase/profile-desktop.jpg"><img src="Design/Showcase/profile-desktop.jpg" alt="ویرایش پروفایل" width="100%"></a><br><strong>ویرایش پروفایل</strong><br><sub>اطلاعات حساب و سازنده</sub></td>
+<td align="center" valign="top" width="50%"><a href="Design/Showcase/conversations.jpg"><img src="Design/Showcase/conversations.jpg" alt="گفت‌وگوها" width="100%"></a><br><strong>گفت‌وگوها</strong><br><sub>گفت‌وگوی مستقیم دربارهٔ محصول</sub></td>
+</tr>
+<tr>
+<td align="center" valign="top" width="50%"><a href="Design/Showcase/requests.jpg"><img src="Design/Showcase/requests.jpg" alt="درخواست‌های من" width="100%"></a><br><strong>درخواست‌های من</strong><br><sub>فهرست سفارش‌های ارسالی و دریافتی</sub></td>
+<td align="center" valign="top" width="50%"><a href="Design/Showcase/request-card-desktop.jpg"><img src="Design/Showcase/request-card-desktop.jpg" alt="جزئیات درخواست" width="100%"></a><br><strong>جزئیات درخواست</strong><br><sub>مبلغ، یادداشت و اقدامات سفارش</sub></td>
+</tr>
+<tr>
+<td align="center" valign="top" width="50%"><a href="Design/Showcase/request-form-desktop.jpg"><img src="Design/Showcase/request-form-desktop.jpg" alt="ثبت درخواست سفارش" width="100%"></a><br><strong>ثبت درخواست سفارش</strong><br><sub>مقدار، تحویل و جزئیات موردنیاز</sub></td>
+<td align="center" valign="top" width="50%"><a href="Design/Showcase/support-desktop.jpg"><img src="Design/Showcase/support-desktop.jpg" alt="راهنما و پشتیبانی" width="100%"></a><br><strong>راهنما و پشتیبانی</strong><br><sub>پرسش‌های رایج و ثبت درخواست</sub></td>
+</tr>
+</table>
+
+### ثبت و مدیریت آگهی
+
+<table>
+<tr>
+<td align="center" valign="top" width="50%"><a href="Design/Showcase/publish-desktop.jpg"><img src="Design/Showcase/publish-desktop.jpg" alt="ثبت آگهی" width="100%"></a><br><strong>ثبت آگهی</strong><br><sub>مدیریت شش تصویر و مراحل ثبت</sub></td>
+<td align="center" valign="top" width="50%"><a href="Design/Showcase/mine-desktop.jpg"><img src="Design/Showcase/mine-desktop.jpg" alt="آگهی‌های من" width="100%"></a><br><strong>آگهی‌های من</strong><br><sub>مدیریت و بررسی وضعیت آگهی‌ها</sub></td>
+</tr>
+<tr>
+<td align="center" valign="top" width="50%"><a href="Design/Showcase/edit-desktop.jpg"><img src="Design/Showcase/edit-desktop.jpg" alt="ویرایش آگهی" width="100%"></a><br><strong>ویرایش آگهی</strong><br><sub>ویرایش مرحله‌ای اطلاعات محصول</sub></td>
+<td align="center" valign="top" width="50%"><a href="Design/Showcase/loader-desktop.jpg"><img src="Design/Showcase/loader-desktop.jpg" alt="بارگذاری" width="100%"></a><br><strong>بارگذاری</strong><br><sub>بازخورد هنگام تأخیر؛ پس‌زمینهٔ محو</sub></td>
+</tr>
+</table>
+
 
 ## نمایش موبایل · Mobile
 
+نمای واقعی رابط در ابعاد ۳۹۰ × ۸۴۴؛ با همان مسیرها و داده‌های نمونه.
+
+### کشف محصول و سازنده
+
 <table>
 <tr>
-<td align="center" width="33%"><a href="Design/Showcase/home-mobile.jpg"><img src="Design/Showcase/home-mobile.jpg" alt="خانه" width="100%"></a><br><strong>خانه</strong></td>
-<td align="center" width="33%"><a href="Design/Showcase/browse-mobile.jpg"><img src="Design/Showcase/browse-mobile.jpg" alt="کشف محصولات" width="100%"></a><br><strong>کشف محصولات</strong></td>
-<td align="center" width="33%"><a href="Design/Showcase/listing-mobile.jpg"><img src="Design/Showcase/listing-mobile.jpg" alt="جزئیات آگهی" width="100%"></a><br><strong>جزئیات آگهی</strong></td>
+<td align="center" valign="top" width="50%"><a href="Design/Showcase/home-mobile.jpg"><img src="Design/Showcase/home-mobile.jpg" alt="خانه" width="390"></a><br><strong>خانه</strong><br><sub>صفحهٔ اصلی و معرفی بازار</sub></td>
+<td align="center" valign="top" width="50%"><a href="Design/Showcase/browse-mobile.jpg"><img src="Design/Showcase/browse-mobile.jpg" alt="محصولات" width="390"></a><br><strong>محصولات</strong><br><sub>مرور، فیلتر و مرتب‌سازی</sub></td>
 </tr>
 <tr>
-<td align="center" width="33%"><a href="Design/Showcase/account-mobile.jpg"><img src="Design/Showcase/account-mobile.jpg" alt="حساب من" width="100%"></a><br><strong>حساب من</strong></td>
-<td align="center" width="33%"><a href="Design/Showcase/conversations-mobile.jpg"><img src="Design/Showcase/conversations-mobile.jpg" alt="گفت‌وگوها" width="100%"></a><br><strong>گفت‌وگوها</strong></td>
-<td align="center" width="33%"><a href="Design/Showcase/requests-mobile.jpg"><img src="Design/Showcase/requests-mobile.jpg" alt="درخواست‌ها" width="100%"></a><br><strong>درخواست‌ها</strong></td>
+<td align="center" valign="top" width="50%"><a href="Design/Showcase/categories-mobile.jpg"><img src="Design/Showcase/categories-mobile.jpg" alt="دسته‌بندی‌ها" width="390"></a><br><strong>دسته‌بندی‌ها</strong><br><sub>دسته و زیردسته‌های قابل جست‌وجو</sub></td>
+<td align="center" valign="top" width="50%"><a href="Design/Showcase/city-picker-mobile.jpg"><img src="Design/Showcase/city-picker-mobile.jpg" alt="انتخاب شهر" width="390"></a><br><strong>انتخاب شهر</strong><br><sub>جست‌وجو و انتخاب چند شهر</sub></td>
 </tr>
 <tr>
-<td align="center" width="33%"><a href="Design/Showcase/publish-mobile.jpg"><img src="Design/Showcase/publish-mobile.jpg" alt="ثبت آگهی" width="100%"></a><br><strong>ثبت آگهی</strong></td>
-<td align="center" width="33%"><a href="Design/Showcase/maker-mobile.jpg"><img src="Design/Showcase/maker-mobile.jpg" alt="سازنده" width="100%"></a><br><strong>سازنده</strong></td>
-<td align="center" width="33%"><a href="Design/Showcase/support-mobile.jpg"><img src="Design/Showcase/support-mobile.jpg" alt="پشتیبانی" width="100%"></a><br><strong>پشتیبانی</strong></td>
+<td align="center" valign="top" width="50%"><a href="Design/Showcase/listing-mobile.jpg"><img src="Design/Showcase/listing-mobile.jpg" alt="جزئیات آگهی" width="390"></a><br><strong>جزئیات آگهی</strong><br><sub>تصویر، قیمت و تماس با سازنده</sub></td>
+<td align="center" valign="top" width="50%"><a href="Design/Showcase/maker-mobile.jpg"><img src="Design/Showcase/maker-mobile.jpg" alt="پروفایل سازنده" width="390"></a><br><strong>پروفایل سازنده</strong><br><sub>معرفی و محصولات سازنده</sub></td>
 </tr>
+<tr>
+<td align="center" valign="top" width="50%"><a href="Design/Showcase/makers-directory-mobile.jpg"><img src="Design/Showcase/makers-directory-mobile.jpg" alt="همه سازنده‌ها" width="390"></a><br><strong>همه سازنده‌ها</strong><br><sub>کشف سازندگان و جست‌وجو</sub></td>
+<td align="center" valign="top" width="50%"><a href="Design/Showcase/saved-mobile.jpg"><img src="Design/Showcase/saved-mobile.jpg" alt="ذخیره‌شده‌ها" width="390"></a><br><strong>ذخیره‌شده‌ها</strong><br><sub>محصولات محبوب و فیلتر آن‌ها</sub></td>
+</tr>
+</table>
 
+### حساب کاربری، گفتگو و سفارش
+
+<table>
 <tr>
-<td align="center" width="33%"><a href="Design/Showcase/categories-mobile.jpg"><img src="Design/Showcase/categories-mobile.jpg" alt="دسته‌بندی‌ها" width="100%"></a><br><strong>دسته‌بندی‌ها</strong></td>
-<td align="center" width="33%"><a href="Design/Showcase/makers-directory-mobile.jpg"><img src="Design/Showcase/makers-directory-mobile.jpg" alt="همه سازندگان" width="100%"></a><br><strong>همه سازندگان</strong></td>
-<td align="center" width="33%"><a href="Design/Showcase/loader-mobile.jpg"><img src="Design/Showcase/loader-mobile.jpg" alt="بارگذاری هنگام تأخیر" width="100%"></a><br><strong>بارگذاری هنگام تأخیر</strong></td>
+<td align="center" valign="top" width="50%"><a href="Design/Showcase/login-mobile.jpg"><img src="Design/Showcase/login-mobile.jpg" alt="ورود و ثبت‌نام" width="390"></a><br><strong>ورود و ثبت‌نام</strong><br><sub>ورود مشترک برای خریدار و سازنده</sub></td>
+<td align="center" valign="top" width="50%"><a href="Design/Showcase/account-mobile.jpg"><img src="Design/Showcase/account-mobile.jpg" alt="حساب من" width="390"></a><br><strong>حساب من</strong><br><sub>داشبورد شخصی و کارهای قابل پیگیری</sub></td>
+</tr>
+<tr>
+<td align="center" valign="top" width="50%"><a href="Design/Showcase/profile-mobile.jpg"><img src="Design/Showcase/profile-mobile.jpg" alt="ویرایش پروفایل" width="390"></a><br><strong>ویرایش پروفایل</strong><br><sub>اطلاعات حساب و سازنده</sub></td>
+<td align="center" valign="top" width="50%"><a href="Design/Showcase/conversations-mobile.jpg"><img src="Design/Showcase/conversations-mobile.jpg" alt="گفت‌وگوها" width="390"></a><br><strong>گفت‌وگوها</strong><br><sub>گفت‌وگوی مستقیم دربارهٔ محصول</sub></td>
+</tr>
+<tr>
+<td align="center" valign="top" width="50%"><a href="Design/Showcase/requests-mobile.jpg"><img src="Design/Showcase/requests-mobile.jpg" alt="درخواست‌های من" width="390"></a><br><strong>درخواست‌های من</strong><br><sub>فهرست سفارش‌های ارسالی و دریافتی</sub></td>
+<td align="center" valign="top" width="50%"><a href="Design/Showcase/request-card-mobile.jpg"><img src="Design/Showcase/request-card-mobile.jpg" alt="جزئیات درخواست" width="390"></a><br><strong>جزئیات درخواست</strong><br><sub>مبلغ، یادداشت و اقدامات سفارش</sub></td>
+</tr>
+<tr>
+<td align="center" valign="top" width="50%"><a href="Design/Showcase/request-form-mobile.jpg"><img src="Design/Showcase/request-form-mobile.jpg" alt="ثبت درخواست سفارش" width="390"></a><br><strong>ثبت درخواست سفارش</strong><br><sub>مقدار، تحویل و جزئیات موردنیاز</sub></td>
+<td align="center" valign="top" width="50%"><a href="Design/Showcase/support-mobile.jpg"><img src="Design/Showcase/support-mobile.jpg" alt="راهنما و پشتیبانی" width="390"></a><br><strong>راهنما و پشتیبانی</strong><br><sub>پرسش‌های رایج و ثبت درخواست</sub></td>
+</tr>
+</table>
+
+### ثبت و مدیریت آگهی
+
+<table>
+<tr>
+<td align="center" valign="top" width="50%"><a href="Design/Showcase/publish-mobile.jpg"><img src="Design/Showcase/publish-mobile.jpg" alt="ثبت آگهی" width="390"></a><br><strong>ثبت آگهی</strong><br><sub>مدیریت شش تصویر و مراحل ثبت</sub></td>
+<td align="center" valign="top" width="50%"><a href="Design/Showcase/mine-mobile.jpg"><img src="Design/Showcase/mine-mobile.jpg" alt="آگهی‌های من" width="390"></a><br><strong>آگهی‌های من</strong><br><sub>مدیریت و بررسی وضعیت آگهی‌ها</sub></td>
+</tr>
+<tr>
+<td align="center" valign="top" width="50%"><a href="Design/Showcase/edit-mobile.jpg"><img src="Design/Showcase/edit-mobile.jpg" alt="ویرایش آگهی" width="390"></a><br><strong>ویرایش آگهی</strong><br><sub>ویرایش مرحله‌ای اطلاعات محصول</sub></td>
+<td align="center" valign="top" width="50%"><a href="Design/Showcase/loader-mobile.jpg"><img src="Design/Showcase/loader-mobile.jpg" alt="بارگذاری" width="390"></a><br><strong>بارگذاری</strong><br><sub>بازخورد هنگام تأخیر؛ پس‌زمینهٔ محو</sub></td>
 </tr>
 </table>
 
 
-<p align="center"><strong>جزئیات درخواست سفارش در دسکتاپ و موبایل</strong><br><a href="Design/Showcase/request-card-desktop.jpg"><img src="Design/Showcase/request-card-desktop.jpg" width="48%" alt="کارت درخواست دسکتاپ"></a> <a href="Design/Showcase/request-card-mobile.jpg"><img src="Design/Showcase/request-card-mobile.jpg" width="28%" alt="کارت درخواست موبایل"></a></p>
-
-<p align="center"><a href="Design/Showcase/loader-desktop.jpg"><img src="Design/Showcase/loader-desktop.jpg" alt="لودر برندمحور با پس‌زمینه محو" width="70%"></a><br><sub>لودر شیشه‌ای فقط هنگام تأخیر؛ برای مشاهده، تأخیر در مرورگر شبیه‌سازی شده است.</sub></p>
-
-تصاویر هر دو نسخه از اجرای واقعی رابط در مرورگر با داده‌های نمونه ثبت شده‌اند؛ آگهی‌ها، اسامی و پرتره‌ها نمونه‌اند و به فروش واقعی اشاره ندارند.
+> تصاویر از اجرای واقعی نسخهٔ نهایی در مرورگر ثبت شده‌اند. برای نمایش لودر، تأخیر شبیه‌سازی شده است. آگهی‌ها، اسامی و پرتره‌ها داده‌های نمونه هستند و به فروش واقعی اشاره ندارند.
 
 ## امکانات اصلی
 

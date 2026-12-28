@@ -1,5 +1,6 @@
 "use client";
 import Link from "@/components/navigation-feedback";
+import { BrandWordmark } from "@/components/brand-wordmark";
 import { usePathname, useSearchParams } from "next/navigation";
 import { useMarketRouter as useRouter } from "@/components/navigation-feedback";
 import { useEffect, useRef, useState } from "react";
@@ -126,7 +127,7 @@ function MarketFooter() {
           <div className="market-footer-brand">
             <Link href="/" className="market-footer-name">
               <img src="/brand-mark.svg" alt="" width="42" height="42" className="brand-mark" />
-              <span>بازار خانگی</span>
+              <BrandWordmark />
             </Link>
             <p>
               جایی برای کشف محصولات خاص و آشنایی با سازنده‌های مستقل سراسر
@@ -278,7 +279,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
         <div className="wrap toolbar">
           <Link href="/" className="brand">
             <img src="/brand-mark.svg" alt="" width="40" height="40" className="brand-mark" />
-            <span>بازار خانگی</span>
+            <BrandWordmark />
           </Link>
           <Link href="/categories/" className="header-categories-link" aria-current={path === "/categories/" ? "page" : undefined}>
             <LayoutGrid aria-hidden="true" size={19} /> دسته‌بندی‌ها
