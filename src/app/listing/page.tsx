@@ -1,5 +1,6 @@
 "use client";
 import { Dialog } from "@/components/dialog";
+import { RouteEmpty } from "@/components/controls";
 import { Maximize2, ChevronLeft, ChevronRight, MapPin, Truck, Gift } from "lucide-react";
 import Link from "@/components/navigation-feedback";
 import { useSearchParams } from "next/navigation";
@@ -28,16 +29,9 @@ export default function Detail() {
   }, [receipt?.operationId]);
   if (!l)
     return (
-      <>
-        <h1>
-          {data.deleted.some((x) => x.id === id)
-            ? "آگهی حذف شده است"
-            : "آگهی پیدا نشد"}
-        </h1>
-        <Link className="section-link" href="/browse/">
-          همه محصولات
-        </Link>
-      </>
+      <RouteEmpty title={data.deleted.some((x)=>x.id===id) ? "آگهی حذف شده است" : "آگهی پیدا نشد"}
+        description="این آگهی دیگر در دسترس نیست. می‌توانید محصولات مشابه را در بازار پیدا کنید."
+        action="همه محصولات" href="/browse/" secondary={{label:"خانه",href:"/"}} />
     );
   const c = categories.find((c) => Object.hasOwn(c.children, l.leaf))!,
     maker = data.makers.find((m) => m.id === l.makerId)!,

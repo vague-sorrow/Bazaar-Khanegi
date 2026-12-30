@@ -10,6 +10,7 @@ export function SearchSelect({
   options,
   onChange,
   emptyLabel = "همه",
+  allowEmpty = true,
   triggerId,
   invalid,
   describedBy,
@@ -21,6 +22,7 @@ export function SearchSelect({
   options: Record<string, string>;
   onChange: (value: string) => void;
   emptyLabel?: string;
+  allowEmpty?: boolean;
   triggerId?: string;
   invalid?: boolean;
   describedBy?: string;
@@ -35,7 +37,10 @@ export function SearchSelect({
   const [open, setOpen] = useState(false),
     [query, setQuery] = useState(""),
     [active, setActive] = useState(0);
-  const entries = [["", emptyLabel], ...Object.entries(options)];
+  const entries = [
+    ...(allowEmpty ? [["", options[""] || emptyLabel]] : []),
+    ...Object.entries(options).filter(([key]) => key !== ""),
+  ];
   const needle = normalize(query).toLocaleLowerCase("fa");
   const filtered = entries.filter(([v, text]) => {
     const searchable = normalize(

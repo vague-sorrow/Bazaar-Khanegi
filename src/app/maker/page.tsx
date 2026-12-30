@@ -1,5 +1,6 @@
 "use client";
 import { Photo, makerPortrait } from "@/components/photo";
+import { RouteEmpty } from "@/components/controls";
 import Link from "@/components/navigation-feedback";
 import { useSearchParams } from "next/navigation";
 import { useMarket } from "../providers";
@@ -13,8 +14,8 @@ export default function Maker() {
     m = data.makers.find((m) => m.id === id);
   const items = data.listings.filter((l) => l.makerId === id);
   return (
-    <>
-      <Back />
+    <div className="maker-page">
+      {m && <div className="row maker-navigation"><Back /><Link className="section-link" href="/makers/">همه سازنده‌ها</Link></div>}
       {m ? (
         <>
           <section className="maker-profile">
@@ -36,23 +37,21 @@ export default function Maker() {
                   فعال
                 </span>
               </div>
-              {m.bio && <p className="maker-profile-bio">{m.bio}</p>}
             </div>
+            {m.bio && <div className="maker-story"><span>درباره سازنده</span><p className="maker-profile-bio">{m.bio}</p></div>}
           </section>
           {!items.some((l) => l.status === "active") && (
-            <p>فعلاً محصول فعالی ندارد</p>
+            <div className="maker-no-products">فعلاً محصول فعالی ندارد. محصولات سازندگان دیگر را ببینید.</div>
           )}
           <section aria-labelledby="maker-products-title">
-            <h2 id="maker-products-title">محصولات سازنده</h2>
+            <div className="maker-products-heading"><h2 id="maker-products-title">محصولات سازنده</h2></div>
             <Products items={items} />
           </section>
         </>
       ) : (
-        <h1>سازنده پیدا نشد</h1>
+        <RouteEmpty title="سازنده پیدا نشد" description="این فروشگاه در دسترس نیست. می‌توانید سازنده‌های دیگر را پیدا کنید." action="همه سازنده‌ها" href="/makers/" />
       )}
-      <Link className="section-link" href="/browse/">
-        همه محصولات
-      </Link>
-    </>
+      {m && <div className="maker-bottom-action"><Link className="section-link" href="/browse/">همه محصولات</Link></div>}
+    </div>
   );
 }

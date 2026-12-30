@@ -298,13 +298,10 @@ export function CategoryRail() {
                 onMouseDown={duplicate ? (e) => e.preventDefault() : undefined}
                 data-category={c.id}
               >
-                <img
-                  src={"/photos/" + i + "-sm.webp"}
-                  width="96"
-                  height="78"
-                  alt=""
-                />
-                {c.title}
+                <span className="category-visual">
+                  <img src={"/photos/" + i + ".webp"} width="400" height="300" alt="" />
+                </span>
+                <span className="category-title">{c.title}</span>
               </Link>
             )),
           )}

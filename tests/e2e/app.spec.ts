@@ -1058,7 +1058,7 @@ test("city picker searches, stages, cancels and applies the supply city", async 
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/browse/?gift=1&sort=asc");
   const trigger = page.getByRole("button", { name: /انتخاب شهر عرضه/ });
-  await expect(trigger).toHaveCSS("background-color", "rgb(135, 64, 45)");
+  await expect(trigger).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
   await trigger.click();
   const dialog = page.getByRole("dialog", { name: "انتخاب شهر" });
   const search = dialog.getByRole("searchbox", { name: "جست‌وجوی شهر" });
@@ -1180,7 +1180,8 @@ test("product cards preserve image geometry and show one clear fulfillment label
   await expect(coverLink).toHaveCSS("outline-style", "none");
   await coverLink.focus();
   await expect(coverLink).toHaveCSS("outline-style", "none");
-  await expect(coverLink.locator("h3")).toHaveCSS("text-decoration-line", "underline");
+  await expect(coverLink.locator("h3")).toHaveCSS("text-decoration-line", "none");
+  await expect(coverLink.locator("img")).toHaveCSS("outline-style", "solid");
   await expect(card.locator(".card-price")).toContainText("۲۸۰٬۰۰۰");
   await expect(card.locator(".card-price")).not.toContainText("ثابت");
   await expect(card.locator(".terms")).toHaveText("آماده تحویل");
@@ -1200,10 +1201,11 @@ test("maker-led home cards pair a real maker with an actual listing and reveal a
   await expect(page).toHaveURL(/\/makers\//);
   await expect(page.locator(".maker-spot")).toHaveCount(18);
   const m = page.locator(".maker-spot").filter({hasText:"نخ و نقش"});
-  await expect(m.locator(".spot-photo img")).toHaveAttribute("src", /photos/);
+  await expect(m.locator(".spot-photo img")).toHaveCount(3);
+  await expect(m.locator(".spot-photo img").first()).toHaveAttribute("src", /photos/);
   await expect(m).toContainText("اصفهان");
   await expect(m).toContainText("دوخت و گلدوزی");
-  await page.getByRole("link", { name: "مشاهده محصولات نخ و نقش" }).click();
+  await page.getByRole("link", { name: "دیدن فروشگاه نخ و نقش" }).click();
   await expect(page.getByRole("heading", { name: "نخ و نقش" })).toBeVisible();
   await expect(page.locator(".products article")).toHaveCount(4);
 });
@@ -1365,7 +1367,7 @@ for (const width of [320, 390, 768, 1024, 1440]) {
     await expect(product.locator("h3")).toHaveCSS("line-height", "26px");
     await expect(product.locator(".card-price strong")).toHaveCSS(
       "font-size",
-      "18px",
+      width >= 1200 ? "20px" : "18px",
     );
     if (width < 1024) {
       await page.locator(".filter-bar .narrow").click();
@@ -1678,9 +1680,8 @@ test("saved: find, filter, clear, remove and 320px", async ({ page }) => {
   await expect(page.locator(".saved-hub .products article")).toHaveCount(1);
   await status.getByRole("button", { name: /^همه/ }).click();
   const cat = page.getByRole("group", { name: "دسته‌بندی ذخیره‌شده‌ها" });
-  await cat
-    .getByRole("combobox", { name: "دسته‌بندی ذخیره‌شده‌ها" })
-    .selectOption({ label: "کیک، شیرینی و نان" });
+  await cat.getByRole("button",{name:/انتخاب دسته‌بندی:/}).click();
+  await cat.getByRole("option",{name:"کیک، شیرینی و نان"}).click();
   await expect(page.locator("#card-L05")).toBeVisible();
   await expect(page.locator("#card-L21")).toHaveCount(0);
   await page.getByRole("button", { name: "پاک‌کردن فیلترها" }).click();
@@ -1848,6 +1849,7 @@ test("shared scroll surfaces and modern choice controls stay on theme", async ({
 test("active personal navigation has the same pill on account saved and inbox", async ({
   page,
 }) => {
+  await page.emulateMedia({reducedMotion:"reduce"});
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/login/?intent=account");
   await page.getByRole("button", { name: /A01/ }).click();
@@ -1858,6 +1860,7 @@ test("active personal navigation has the same pill on account saved and inbox", 
       bg: getComputedStyle(e).backgroundColor,
       radius: getComputedStyle(e).borderRadius,
     }));
+  await expect(nav).toHaveCSS("background-color","rgb(241, 222, 209)");
   const account = await style();
   expect(account.bg).not.toBe("rgba(0, 0, 0, 0)");
   expect(
@@ -1869,7 +1872,7 @@ test("active personal navigation has the same pill on account saved and inbox", 
   for (const path of ["/saved/", "/inbox/"]) {
     await page.goto(path);
     await expect(nav).toHaveCount(1);
-    expect(await style()).toEqual(account);
+    await expect.poll(style).toEqual(account);
   }
 });
 
@@ -1947,7 +1950,7 @@ test("maker profile keeps the return button separate from the profile card", asy
   for (const width of [320, 390, 1440]) {
     await page.setViewportSize({ width, height: 900 });
     await page.goto("/maker/?id=M01");
-    const back = page.locator("main > button.link");
+    const back = page.locator(".maker-navigation > button.link");
     const profile = page.locator(".maker-profile");
     await expect(profile).toBeVisible();
     await expect(back).toBeVisible();
@@ -2414,6 +2417,11 @@ test("section links are readable action chips rather than bare underlined text",
   const all = page.getByRole("link", { name: /همه دسته‌ها/ });
   await expect(all).toHaveCSS("text-decoration-line", "none");
   await expect(all).toHaveCSS("border-radius", "15px");
+  await expect(all).toHaveCSS("border-top-width","0px");
+  const base=await all.evaluate(e=>getComputedStyle(e).backgroundColor);
+  await all.hover();
+  await expect.poll(()=>all.evaluate(e=>getComputedStyle(e).backgroundColor)).not.toBe(base);
+  await expect.poll(()=>all.locator("svg").evaluate(e=>getComputedStyle(e).transform)).not.toBe("none");
   await expect(page.locator(".market-header .city").first()).toHaveCSS("border-radius", "15px");
   const box = await all.boundingBox();
   expect(box!.height).toBeGreaterThanOrEqual(44);
@@ -2518,7 +2526,7 @@ test("home has a centered catalog CTA, clear seller invitation and complete publ
   }
 });
 
-test("maker cards distinguish identity, actual product count, sample and price at narrow and wide sizes", async ({
+test("maker storefronts distinguish identity, actual product count and gallery at narrow and wide sizes", async ({
   page,
 }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
@@ -2530,22 +2538,21 @@ test("maker cards distinguish identity, actual product count, sample and price a
     await expect(card.locator(".spot-identity h3")).toHaveText("نخ و نقش");
     await expect(card.locator(".spot-city")).toHaveText("اصفهان");
     await expect(card.locator(".spot-count")).toHaveText("۴ محصول");
-    await expect(card.locator(".spot-product-label")).toHaveText(
-      "از محصولات این سازنده",
-    );
-    await expect(card.locator(".spot-product-title")).not.toBeEmpty();
-    await expect(card.locator(".spot-price")).toContainText("تومان");
+    await expect(card.locator(".spot-product-label")).toHaveCount(0);
+    await expect(card.locator(".spot-photo")).toHaveCount(3);
+    await expect(card.locator(".spot-product-title")).toHaveCount(0);
+    await expect(card.locator(".spot-price")).toHaveCount(0);
     expect(
       await card
         .locator(".spot-info")
         .evaluate((e) => e.scrollWidth - e.clientWidth),
     ).toBeLessThanOrEqual(1);
     if (width <= 480) {
-      const photo = await card.locator(".spot-photo").boundingBox();
+      const photo = await card.locator(".spot-gallery").boundingBox();
       const info = await card.locator(".spot-info").boundingBox();
-      expect(info!.y).toBeGreaterThan(photo!.y + photo!.height);
+      expect(photo!.y).toBeGreaterThan(info!.y + info!.height);
     }
-    await card.getByRole("link", { name: "مشاهده محصولات نخ و نقش" }).click();
+    await card.getByRole("link", { name: "دیدن فروشگاه نخ و نقش" }).click();
     await expect(page.locator(".maker-profile-meta")).toContainText(
       "۴ محصول فعال",
     );
@@ -2628,9 +2635,8 @@ test("support FAQ and local tickets are reachable, persistent and account isolat
   await expect(page).toHaveURL(/account\/$/);
   await expect(page.getByRole("button", {name:"خروج"})).toBeVisible();
   await page.goto("/support/");
-  await page
-    .getByRole("combobox", { name: "موضوع", exact: true })
-    .selectOption("مشکل فنی");
+  await page.getByRole("button",{name:/انتخاب موضوع:/}).click();
+  await page.getByRole("option",{name:"مشکل فنی"}).click();
   await page.getByLabel("عنوان", { exact: true }).fill("ایراد ذخیره محصول");
   await page
     .getByLabel("توضیح مشکل", { exact: true })
@@ -2649,7 +2655,7 @@ test("support FAQ and local tickets are reachable, persistent and account isolat
   await expect(page).toHaveURL(/account\/$/);
   await expect(page.getByRole("button", {name:"خروج"})).toBeVisible();
   await page.goto("/support/");
-  await expect(page.getByRole("combobox", { name: "موضوع", exact: true })).toBeVisible();
+  await expect(page.getByRole("button", { name: /انتخاب موضوع:/ })).toBeVisible();
   await expect(page.locator(".support-ticket")).toHaveCount(0);
   expect(
     await page.evaluate(() => document.documentElement.scrollWidth),
@@ -2764,7 +2770,25 @@ test("home support card is reachable on narrow and wide screens", async ({ page 
     const sellerBox = (await page.locator(".home-seller-cta").boundingBox())!;
     const supportBox = (await support.boundingBox())!;
     expect(Math.abs(sellerBox.height-supportBox.height)).toBeLessThanOrEqual(1);
-    expect(Math.abs(sellerBox.width-supportBox.width)).toBeLessThanOrEqual(1);
+    const seller=page.locator(".home-seller-cta");
+    const sellerAction=seller.locator(".btn");
+    const supportAction=support.locator(".section-link");
+    await expect(seller).toHaveCSS("border-top-width","0px");
+    await expect(support).toHaveCSS("border-top-width","0px");
+    await expect(seller.locator(".home-seller-icon")).toHaveCSS("background-color","rgba(0, 0, 0, 0)");
+    await expect(support.locator(".home-support-icon")).toHaveCSS("background-color","rgba(0, 0, 0, 0)");
+    await expect(sellerAction).toHaveCSS("min-height","48px");
+    await expect(supportAction).toHaveCSS("min-height","48px");
+    const sa=(await sellerAction.boundingBox())!,sb=(await supportAction.boundingBox())!;
+    expect(Math.abs(sa.width-sb.width)).toBeLessThanOrEqual(1);
+    if(width>=768){
+      expect(Math.abs(sellerBox.y-supportBox.y)).toBeLessThanOrEqual(1);
+      expect(sellerBox.width/supportBox.width).toBeCloseTo(1.5,1);
+      expect(supportBox.x+supportBox.width).toBeLessThan(sellerBox.x);
+    }else{
+      expect(Math.abs(sellerBox.width-supportBox.width)).toBeLessThanOrEqual(1);
+      expect(supportBox.y).toBeGreaterThan(sellerBox.y+sellerBox.height);
+    }
 
     await expect(support.getByRole("heading", {name:"نیاز به راهنمایی داری؟"})).toBeVisible();
     await support.getByRole("link",{name:"راهنما و پشتیبانی"}).click();
@@ -3023,4 +3047,415 @@ test("request receipt and photo capacity preserve clear responsive hierarchy",as
   await expect(counter.locator(".photo-count-segments i")).toHaveCount(6);
   const delta=await counter.evaluate(e=>{const a=e.getBoundingClientRect(),b=e.querySelector(".photo-count-segments")!.getBoundingClientRect();return Math.abs(a.x+a.width/2-b.x-b.width/2);});
   expect(delta).toBeLessThanOrEqual(1);
+});
+
+test("editorial hero and unified desktop search keep header navigation usable", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/");
+  await expect(page.locator(".hero-copy")).toHaveCSS("border-top-width", "0px");
+  await expect(page.locator(".market-header .toolbar form")).toHaveCSS("border-top-width", "1px");
+  await expect(page.locator(".toolbar .city")).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
+  await expect(page.getByRole("link", {name: "ذخیره‌ها", exact:true})).toBeVisible();
+  for(const width of [1440, 1280, 1024, 768, 390, 320]) {
+    await page.setViewportSize({width, height: 900});
+    const toolbar=page.locator(".market-header .toolbar");
+    await expect(toolbar).toBeVisible();
+    expect(await toolbar.evaluate(el=>el.scrollWidth <= el.clientWidth+2)).toBe(true);
+    const search=page.getByRole("textbox", {name:"جست‌وجوی محصولات"});
+    await expect(search).toBeVisible();
+    const box=await search.boundingBox();
+    expect(box!.width).toBeGreaterThan(65);
+  }
+  await page.getByRole("textbox", {name:"جست‌وجوی محصولات"}).fill("سفال");
+  await page.getByRole("textbox", {name:"جست‌وجوی محصولات"}).press("Enter");
+  await expect.poll(()=>new URL(page.url()).searchParams.get("q")).toBe("سفال");
+});
+test("listing wizard is compact and exposes actionable validation", async ({ page }) => {
+  await page.setViewportSize({width: 1440,height:900});
+  await page.goto("/login/?intent=publish");
+  await page.getByRole("button", {name:/A01/}).click();
+  const editor=page.locator(".listing-editor");
+  await expect(editor).toBeVisible();
+  expect((await editor.boundingBox())!.width).toBeLessThanOrEqual(800);
+  await expect(editor.locator(".photo-slot")).toHaveCount(6);
+  await editor.getByRole("button",{name:"ادامه"}).click();
+  const summary=editor.locator(".editor-error-summary");
+  await expect(summary).toBeVisible();
+  await expect(summary.locator(".editor-error-count")).toHaveText(/۲/);
+  await summary.locator("a[href='#leaf']").click();
+  await expect(editor.locator("#leaf")).toBeFocused();
+  for(const width of [768,390,320]) {
+    await page.setViewportSize({width,height:820});
+    expect(await editor.evaluate(el=>el.scrollWidth<=el.clientWidth+2)).toBe(true);
+  }
+});
+test("hero banner has a reversible hover response and respects reduced motion", async ({page}) => {
+  await page.setViewportSize({width:1440,height:900});
+  await page.goto("/");
+  const card=page.locator(".mosaic a").first();
+  const visual=card.locator(".mosaic-visual");
+  await expect(visual).toHaveCSS("transform","none");
+  await card.hover();
+  await expect.poll(async()=>await visual.evaluate(el=>getComputedStyle(el).transform)).not.toBe("none");
+  await page.mouse.move(1,1);
+  await expect(visual).toHaveCSS("transform","none");
+  await page.emulateMedia({reducedMotion:"reduce"});
+  await card.hover();
+  await expect(visual).toHaveCSS("transform","none");
+  await expect(card).toHaveAttribute("href",/\/browse\/\?category=/);
+});
+test("desktop header focuses the unified rounded search shell without nested outlines",async({page})=>{
+  await page.setViewportSize({width:1440,height:900});
+  await page.goto("/");
+  const input=page.getByRole("textbox",{name:"جست‌وجوی محصولات"});
+  const shell=page.locator(".toolbar form");
+  await input.focus();
+  await expect(shell).toHaveCSS("outline-style","solid");
+  await expect(shell).toHaveCSS("outline-color","rgb(135, 64, 45)");
+  await expect(input).toHaveCSS("outline-style","none");
+  await expect(shell.locator(".search")).toHaveCSS("outline-style","none");
+  await page.setViewportSize({width:390,height:844});
+  await input.focus();
+  await expect(shell).toHaveCSS("outline-style","none");
+  await expect(shell.locator(".search")).toHaveCSS("outline-style","solid");
+});
+test("province return is the actual pointer target after scrolling cities",async({page})=>{
+  for(const width of [1440,390]) {
+    await page.setViewportSize({width,height:800});
+    await page.goto("/");
+    await page.getByRole("button",{name:/انتخاب شهر عرضه/}).click();
+    const dialog=page.getByRole("dialog",{name:"انتخاب شهر"});
+    await dialog.getByRole("button",{name:"استان خراسان جنوبی",exact:true}).click();
+    const list=dialog.locator(".city-options");
+    await list.evaluate(el=>{el.scrollTop=180;});
+    const back=dialog.locator(".city-province-back");
+    await expect(back).toBeVisible();
+    const box=(await back.boundingBox())!;
+    const x=box.x+box.width*.65,y=box.y+box.height*.5;
+    expect(await page.evaluate(({x,y})=>!!document.elementFromPoint(x,y)?.closest(".city-province-back"),{x,y})).toBe(true);
+    await page.mouse.click(x,y);
+    await expect(dialog.getByRole("button",{name:/^استان /})).toHaveCount(31);
+    await expect(dialog.getByRole("button",{name:"استان خراسان جنوبی",exact:true})).toBeFocused();
+    await expect(dialog.locator(".city-selected-chips button")).toHaveCount(0);
+    await dialog.getByRole("button",{name:"انصراف"}).click();
+  }
+});
+test("category gallery uses equal image and title geometry with clear hover feedback",async({page})=>{
+  await page.setViewportSize({width:1440,height:900});
+  await page.goto("/");
+  const rail=page.locator(".category-rail");
+  await rail.scrollIntoViewIfNeeded();
+  const cards=rail.locator("a:not([aria-hidden=true])");
+  await expect(cards).toHaveCount(9);
+  const visuals=cards.locator(".category-visual");
+  await expect(visuals).toHaveCount(9);
+  const dimensions=await visuals.evaluateAll(els=>els.map(e=>{const b=e.getBoundingClientRect();return [b.width,b.height]}));
+  expect(dimensions.every(([w,h])=>w>=160&&Math.abs(w/h-4/3)<.04)).toBe(true);
+  const labels=await cards.locator(".category-title").evaluateAll(els=>els.map(e=>e.getBoundingClientRect().height));
+  expect(Math.max(...labels)-Math.min(...labels)).toBeLessThanOrEqual(1);
+  await rail.hover();
+  await expect.poll(()=>rail.locator(".category-track").evaluate(el=>el.getAnimations().length)).toBe(0);
+  await cards.nth(2).hover();
+  await expect(cards.nth(2).locator(".category-arrow")).toHaveCount(0);
+  await expect.poll(()=>cards.nth(2).locator(".category-visual").evaluate(el=>getComputedStyle(el).transform)).not.toBe("none");
+  await page.emulateMedia({reducedMotion:"reduce"});
+  await page.setViewportSize({width:390,height:844});
+  await expect(rail).toHaveCSS("scrollbar-width","none");
+  expect(await rail.evaluate(el=>el.scrollWidth>el.clientWidth)).toBe(true);
+});
+test("header destinations have identical active and hover tokens",async({page})=>{
+  await page.setViewportSize({width:1440,height:900});
+  const tokens=async()=>page.locator('.market-header .toolbar a[aria-current="page"]').evaluate(el=>{const s=getComputedStyle(el);return [s.backgroundColor,s.color,s.fontWeight,s.borderRadius]});
+  await page.goto("/saved/");
+  const saved=await tokens();
+  await page.goto("/categories/");
+  expect(await tokens()).toEqual(saved);
+  const categories=page.locator('.header-categories-link');
+  await categories.hover();
+  expect(await tokens()).toEqual(saved);
+  await page.goto("/account/");
+  expect(await tokens()).toEqual(saved);
+});
+test("editorial product cards share borderless photo-led design across destinations",async({page})=>{
+  await page.setViewportSize({width:1440,height:900});
+  for(const route of ["/","/browse/","/browse/?category=food","/maker/?id=M01"]) {
+    await page.goto(route);
+    const card=page.locator('.products article').first();
+    await expect(card).toBeVisible();
+    await expect(card).toHaveCSS("background-color","rgba(0, 0, 0, 0)");
+    await expect(card).toHaveCSS("box-shadow","none");
+    await expect(card.locator(':scope > a:first-child > img')).toHaveCSS("aspect-ratio","1 / 1");
+    await expect(card.locator(':scope > a:first-child > img')).toHaveCSS("object-fit","contain");
+    await expect(card.locator('.save')).toHaveCSS("backdrop-filter","blur(12px)");
+  }
+  const card=page.locator('.products article').first();
+  await card.locator('.save').click();
+  await expect(card.locator('.save')).toHaveAccessibleName('حذف از ذخیره‌ها');
+  await page.goto('/saved/');
+  await expect(page.locator('.products article').first()).toHaveCSS('box-shadow','none');
+  for(const width of [390,320]) {
+    await page.setViewportSize({width,height:900});
+    await page.goto('/browse/');
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+    const first=page.locator('.products article').first();
+    expect(await first.evaluate(el=>el.scrollWidth<=el.clientWidth+1)).toBe(true);
+  }
+});
+test("product cards respond softly without underlining or shifting layout",async({page})=>{
+  await page.setViewportSize({width:1440,height:900});
+  for(const route of ["/","/browse/","/browse/?category=food","/maker/?id=M01"]){
+    await page.goto(route);
+    const card=page.locator(".products .market-product-card:not(.preview-product-card)").first();
+    const photo=card.locator(":scope > a:first-child > img");
+    const title=card.locator("h3");
+    await card.scrollIntoViewIfNeeded();
+    await page.mouse.move(1,1);
+    await expect(photo).toHaveCSS("transform","none");
+    const box=await card.boundingBox();
+    await title.hover();
+    await expect.poll(()=>photo.evaluate(el=>getComputedStyle(el).transform)).not.toBe("none");
+    await expect(title).toHaveCSS("text-decoration-line","none");
+    await expect(card).toHaveCSS("box-shadow","none");
+    await expect(photo).toHaveCSS("object-fit","contain");
+    const hovered=await card.boundingBox();
+    expect(Math.abs(hovered!.y-box!.y)).toBeLessThan(1);
+    await card.locator(".card-maker").hover();
+    await expect(card.locator(".maker-name")).toHaveCSS("text-decoration-line","none");
+    await page.mouse.move(1,1);
+    await expect(photo).toHaveCSS("transform","none");
+    await page.emulateMedia({reducedMotion:"reduce"});
+    await title.hover();
+    await expect(photo).toHaveCSS("transform","none");
+    await expect(title).toHaveCSS("text-decoration-line","none");
+    await page.emulateMedia({reducedMotion:"no-preference"});
+  }
+});
+
+test("maker showcase is editorial and consistent across home and directory",async({page})=>{
+  await page.setViewportSize({width:1440,height:900});
+  for(const route of ["/","/makers/"]){
+    await page.goto(route);
+    const card=page.locator(".maker-spot").first();
+    await expect(card).toHaveCSS("border-top-width","0px");
+    const gallery=card.locator(".spot-gallery");
+    const photo=card.locator(".spot-photo").first(),img=photo.locator("img");
+    const info=card.locator(".spot-info");
+    await card.scrollIntoViewIfNeeded();
+    await page.mouse.move(1,1);
+    const [p,i,c]=await Promise.all([gallery.boundingBox(),info.boundingBox(),card.boundingBox()]);
+    expect(p!.y).toBeGreaterThan(i!.y+i!.height);
+    expect(p!.width/c!.width).toBeGreaterThan(.85);
+    await expect(card.locator(".spot-photo")).toHaveCount(3);
+    const hrefs=await gallery.locator("a").evaluateAll(els=>els.map(e=>e.getAttribute("href")));
+    expect(new Set(hrefs).size).toBe(3);
+    expect(hrefs.every(h=>h?.startsWith("/listing/?id="))).toBe(true);
+    await expect(card.locator(".spot-product-label")).toHaveCount(0);
+    await expect(card.locator(".spot-product,.spot-price")).toHaveCount(0);
+    await expect(card.locator(".spot-bio")).toHaveCSS("-webkit-line-clamp","2");
+    await expect(card.locator(".spot-link")).toHaveCSS("min-height","44px");
+    await expect(card.locator(".spot-link")).toContainText("دیدن فروشگاه");
+    const cta=card.locator(".spot-link");
+    await expect(cta).toHaveCSS("background-color","rgba(0, 0, 0, 0)");
+    await expect(cta).toHaveCSS("border-top-width","0px");
+    await expect(cta).toHaveCSS("justify-content","center");
+    const [cb,fb]=await Promise.all([cta.boundingBox(),card.locator(".spot-footer").boundingBox()]);
+    expect(cb!.width).toBeLessThan(fb!.width*.7);
+    expect(Math.abs(cb!.x+cb!.width/2-fb!.x-fb!.width/2)).toBeLessThan(2);
+    await expect(cta.locator("svg")).toHaveCSS("border-radius","50%");
+    await expect(cta.locator("svg")).toHaveCSS("background-color","rgb(135, 64, 45)");
+    await cta.hover();
+    await expect.poll(()=>cta.evaluate(el=>getComputedStyle(el).backgroundColor)).not.toBe("rgba(0, 0, 0, 0)");
+    await page.mouse.move(1,1);
+    await expect(cta).toHaveCSS("background-color","rgba(0, 0, 0, 0)");
+    await photo.hover();
+    await expect.poll(()=>img.evaluate(el=>getComputedStyle(el).transform)).not.toBe("none");
+    await page.mouse.move(1,1);
+    await expect(img).toHaveCSS("transform","none");
+    await page.emulateMedia({reducedMotion:"reduce"});
+    await photo.hover();
+    await expect(img).toHaveCSS("transform","none");
+    await page.emulateMedia({reducedMotion:"no-preference"});
+  }
+  for(const width of [320,390,768]){
+    await page.setViewportSize({width,height:844});
+    await page.goto("/makers/");
+    const card=page.locator(".maker-spot").first();
+    expect(await card.evaluate(el=>el.scrollWidth<=el.clientWidth+1)).toBe(true);
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+  }
+});
+
+test("home section actions align beside mobile titles without optional subtitles",async({page})=>{
+  for(const width of [320,390,767,1440]){
+    await page.setViewportSize({width,height:900});
+    await page.goto("/");
+    const fresh=page.locator(".row").filter({has:page.getByRole("heading",{name:"تازه‌های بازار"})});
+    const maker=page.locator(".maker-section-head");
+    const category=page.locator(".category-rail-header");
+    for(const header of [fresh,maker,category]){
+      const title=header.locator("h2");
+      const action=header.locator("a.section-link");
+      await expect(title).toBeVisible();
+      await expect(action).toBeVisible();
+      if(width<768){
+        const t=(await title.boundingBox())!,a=(await action.boundingBox())!;
+        expect(a.x+a.width).toBeLessThanOrEqual(t.x+1);
+        expect(Math.abs((a.y+a.height/2)-(t.y+t.height/2))).toBeLessThanOrEqual(3);
+        expect(a.height).toBeGreaterThanOrEqual(44);
+      }
+    }
+    if(width<768){
+      await expect(fresh.locator("small")).toBeHidden();
+      await expect(maker.locator("p")).toBeHidden();
+    }else{
+      await expect(fresh.locator("small")).toBeVisible();
+      await expect(maker.locator("p")).toBeVisible();
+    }
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+  }
+});
+
+test("menu options have a distinct reversible hover cue without changing selection",async({page})=>{
+  await page.setViewportSize({width:1440,height:900});
+  await page.goto("/browse/");
+  await page.locator("#catalog-sort").click();
+  const panel=page.locator(".catalog-sort-panel");
+  const option=panel.locator('[aria-selected="false"]').first();
+  const selected=panel.locator('[aria-selected="true"]');
+  const color=async(loc:any)=>loc.evaluate((el:Element)=>getComputedStyle(el).backgroundColor);
+  const before=await color(option),selectedColor=await color(selected);
+  await option.hover();
+  await expect.poll(()=>color(option)).not.toBe(before);
+  await expect.poll(()=>color(option)).not.toBe(selectedColor);
+  await expect(option).toHaveAttribute("aria-selected","false");
+  await page.mouse.move(1,1);
+  await expect.poll(()=>color(option)).toBe(before);
+  await selected.hover();
+  await expect.poll(()=>color(selected)).toBe(selectedColor);
+  await expect(selected).toHaveAttribute("aria-selected","true");
+  await page.keyboard.press("Escape");
+  await page.goto("/login/?intent=publish");
+  await page.getByRole("button",{name:/A01/}).click();
+  await page.locator("#leaf").click();
+  const search=page.locator(".search-select-options").first();
+  const candidate=search.locator('[aria-selected="false"]').nth(1);
+  const idle=await color(candidate);
+  await candidate.hover();
+  await expect.poll(()=>color(candidate)).not.toBe(idle);
+  await expect(candidate).toHaveAttribute("aria-selected","false");
+  await page.mouse.move(1,1);
+  await expect.poll(()=>color(candidate)).toBe(idle);
+});
+
+test("public footer uses compact borderless navigation and clear responsive grouping",async({page})=>{
+  for(const width of [320,390,768,1440,1920]){
+    await page.setViewportSize({width,height:900});
+    await page.goto("/");
+    const footer=page.locator(".market-footer");
+    const brand=footer.locator(".market-footer-brand");
+    const nav=footer.locator("nav");
+    await footer.scrollIntoViewIfNeeded();
+    await expect(nav).toHaveCount(2);
+    expect(await nav.first().locator("a").evaluateAll(els=>els.map(e=>e.getAttribute("href")))).toEqual(["/browse/","/categories/","/browse/?panel=city","/saved/","/support/"]);
+    expect(await nav.last().locator("a").evaluateAll(els=>els.map(e=>e.getAttribute("href")))).toEqual(["/publish/","/mine/","/account/"]);
+    for(const group of await nav.all()){
+      await expect(group).toHaveCSS("border-top-width","0px");
+      await expect(group).toHaveCSS("background-color","rgba(0, 0, 0, 0)");
+      await expect(group.locator("h2")).toBeVisible();
+      const link=group.locator("a").first();
+      await expect(link).toHaveCSS("text-decoration-line","none");
+      await expect(link).toHaveCSS("min-height","44px");
+    }
+    const main=footer.locator(".market-footer-main"),b=(await brand.boundingBox())!,n=(await nav.first().boundingBox())!,n2=(await nav.last().boundingBox())!;
+    if(width>=768){
+      expect(Math.abs(b.y-n.y)).toBeLessThanOrEqual(2);
+      expect(Math.abs(n.y-n2.y)).toBeLessThanOrEqual(2);
+      expect((await main.boundingBox())!.height).toBeLessThanOrEqual(250);
+      const wrap=(await footer.locator(".market-footer-wrap").boundingBox())!;
+      expect(wrap.width).toBeLessThanOrEqual(1180);
+      expect(Math.abs(wrap.x+wrap.width/2-width/2)).toBeLessThanOrEqual(2);
+    }else{
+      expect(n.y).toBeGreaterThanOrEqual(b.y+b.height);
+      expect(Math.abs(n.y-n2.y)).toBeLessThanOrEqual(2);
+      await expect(footer.locator(".footer-mobile-saved")).toBeVisible();
+    }
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+  }
+  const link=page.locator(".market-footer nav a").first();
+  await page.mouse.move(1,1);
+  await expect(link).toHaveCSS("background-color","rgba(0, 0, 0, 0)");
+  await link.hover();
+  await expect.poll(()=>link.evaluate(e=>getComputedStyle(e).backgroundColor)).not.toBe("rgba(0, 0, 0, 0)");
+  await expect(link).toHaveCSS("text-decoration-line","none");
+});
+
+// UI consistency regression: actual controls, no hidden native select duplicates.
+test("editorial polish: support uses the shared keyboard-operable choice", async ({page}) => {
+  await page.setViewportSize({width:390,height:840});
+  await page.goto("/login/");
+  await page.getByRole("button",{name:/A01/}).click();
+  await expect(page).toHaveURL(/account\/$/);
+  await expect(page.getByRole("button",{name:"خروج"})).toBeVisible();
+  await page.goto("/support/");
+  const choice=page.getByRole("button",{name:/انتخاب موضوع:/});
+  await expect(choice).toBeVisible({timeout:1800});
+  await choice.click();
+  await page.getByRole("combobox",{name:"جست‌وجوی موضوع"}).fill("فنی");
+  const option=page.getByRole("option",{name:"مشکل فنی"});
+  await expect(option).toBeVisible(); await option.click();
+  await expect(choice).toContainText("مشکل فنی");
+  await expect(choice).toBeFocused();
+  await expect(page.locator(".support-compose select")).toHaveCount(0);
+});
+test("editorial polish: private choice controls and missing routes look consistent", async ({page})=>{
+  await page.setViewportSize({width:390,height:840});
+  await page.goto("/listing/?id=does-not-exist");
+  await expect(page.locator(".route-empty")).toBeVisible({timeout:1800});
+  await expect(page.getByRole("link",{name:"همه محصولات"})).toBeVisible();
+  await page.goto("/login/");
+  await page.getByRole("button",{name:/A01/}).click();
+  await expect(page).toHaveURL(/account\/$/);
+  await expect(page.getByRole("button",{name:"خروج"})).toBeVisible();
+  await page.goto("/request/?listing=L05");
+  await expect(page.locator(".orderForm")).toBeVisible();
+  await expect(page.locator(".orderForm select")).toHaveCount(0);
+  await expect(page.locator("#delivery")).toBeVisible();
+  await page.goto("/maker/?id=does-not-exist");
+  await expect(page.locator(".route-empty")).toBeVisible();
+});
+test("editorial polish: all public directories and request cards use quiet surfaces", async ({page})=>{
+  await page.setViewportSize({width:1440,height:900});
+  await page.goto("/categories/");
+  const card=page.locator(".category-directory-card").first();
+  await expect(card).toHaveCSS("border-top-width","0px",{timeout:1800});
+  await expect(card.locator(".category-directory-card-head img")).toBeVisible();
+  await page.goto("/login/"); await page.getByRole("button",{name:/A10/}).click();
+  await expect(page).toHaveURL(/account\/$/);
+  await expect(page.getByRole("button",{name:"خروج"})).toBeVisible();
+  await page.goto("/requests/?view=sent");
+  const row=page.locator(".requests-row").first();
+  await expect(row).toBeVisible();
+  await expect(row.locator(".requests-row-meta span").first()).toHaveCSS("flex-grow","0");
+  await expect(row.locator(".requests-row-meta span").nth(1)).toHaveCSS("flex-grow","0");
+});
+test("editorial polish: editor choice changes dependent fields without a native menu",async({page})=>{
+  await page.setViewportSize({width:320,height:840});
+  await page.goto("/login/");await page.getByRole("button",{name:/A02/}).click();
+  await expect(page).toHaveURL(/account\/$/);
+  await expect(page.getByRole("button",{name:"خروج"})).toBeVisible();
+  await page.goto("/edit/?id=L05");
+  await page.getByRole("button",{name:"ادامه",exact:true}).click();
+  const control=page.locator("#kind");
+  await expect(control).toHaveAttribute("data-value","fixed");
+  await control.click();
+  const search=page.locator(".search-select-search input:visible");
+  await search.fill("توافقی");
+  await search.press("Enter");
+  await expect(control).toHaveAttribute("data-value","negotiable");
+  await expect(control).toBeFocused();
+  await expect(page.locator("#amount")).toHaveCount(0);
+  await expect(page.locator(".work select")).toHaveCount(0);
+  await control.click();await page.getByRole("option",{name:"ثابت",exact:true}).click();
+  await expect(page.locator("#amount")).toBeVisible();
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
 });

@@ -2,6 +2,7 @@
 import { useEffect, useState, type FormEvent } from "react";
 import Link from "@/components/navigation-feedback";
 import { useMarket } from "@/app/providers";
+import { SearchSelect } from "@/components/search-select";
 import {
   LifeBuoy,
   MessageCircle,
@@ -161,19 +162,16 @@ function SupportRequests({ account }: { account: string }) {
           موضوع و شرح مشکل را بنویسید تا بتوانید آن را در همین مرورگر نگه دارید.
         </p>
         <form onSubmit={submit}>
-          <label className="support-field">
-            موضوع
-            <select
-              required
-              value={topic}
-              onChange={(e) => setTopic(e.target.value)}
-            >
-              <option value="">موضوع را انتخاب کنید</option>
-              {topics.map((t) => (
-                <option key={t}>{t}</option>
-              ))}
-            </select>
-          </label>
+          <SearchSelect
+            label="موضوع"
+            value={topic}
+            options={Object.fromEntries(topics.map(t => [t,t]))}
+            onChange={setTopic}
+            triggerId="support-topic"
+            emptyLabel="موضوع را انتخاب کنید"
+            invalid={!!error && !topic}
+            describedBy={error && !topic ? "support-error" : undefined}
+          />
           <label className="support-field">
             عنوان
             <input
@@ -206,7 +204,7 @@ function SupportRequests({ account }: { account: string }) {
             پشتیبانی بیرونی ارسال نمی‌شود.
           </p>
           {error && (
-            <p role="alert" className="support-error">
+            <p role="alert" id="support-error" className="support-error">
               {error}
             </p>
           )}

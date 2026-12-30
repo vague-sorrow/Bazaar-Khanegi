@@ -458,3 +458,18 @@
   .inbox-hub .inbox-threads .threadRow { border:1px solid var(--line);border-radius:18px;padding:14px 16px;gap:14px; }
   .inbox-hub .inbox-threads .threadRow:hover { background:var(--sand);border-color:var(--brick); }
 }
+
+
+/* A conversation row reads in three lines; role is metadata, not an extra paragraph. */
+.inbox-hub .inbox-threads .threadRow{border:0;border-radius:18px;padding:14px;gap:12px;}
+.inbox-hub .inbox-threads .threadRow:hover{border:0;background:var(--selected);}
+.inbox-hub .inbox-threads .thread-text{grid-template-columns:minmax(0,1fr) auto;column-gap:10px;row-gap:4px;}
+.inbox-hub .thread-top,.inbox-hub .thread-bottom{grid-column:1/-1;}
+.inbox-hub .thread-product{grid-column:1;grid-row:2;min-width:0;overflow-wrap:anywhere;}
+.inbox-hub .inbox-role-label{grid-column:2;grid-row:2;justify-self:end;align-self:center;margin:0;}
+.inbox-hub .inbox-open-badge{grid-column:1/-1;margin-top:1px;}
+.inbox-hub .thread-preview{overflow-wrap:anywhere;white-space:normal;}
+.inbox-hub .inbox-threads .threadRow.unread{background:var(--sand);}
+.inbox-hub .inbox-threads .threadRow.unread:hover{background:var(--selected);}
+@media(max-width:350px){.inbox-hub .inbox-threads .thread-text{grid-template-columns:minmax(0,1fr);}.inbox-hub .thread-product,.inbox-hub .inbox-role-label{grid-column:1;grid-row:auto;justify-self:start;}}
+

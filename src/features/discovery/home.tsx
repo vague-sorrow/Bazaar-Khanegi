@@ -2,6 +2,7 @@
 import { useState } from "react";
 import {
   ArrowLeft,
+  Plus,
   SlidersHorizontal,
   ChevronLeft,
   Gift,
@@ -37,14 +38,14 @@ export default function Home() {
             <Link className="btn primary" href="/browse/">
               کشف محصولات <ArrowLeft />
             </Link>
-            <Future intent="publish">ثبت محصول</Future>
+            <Future intent="publish">ثبت محصول <Plus aria-hidden="true" size={20} /></Future>
           </div>
         </div>
         <HeroMosaic paused={heroPaused} />
       </section>
       <CategoryRail />
       <section>
-        <div className="row">
+        <div className="row home-section-head">
           <div>
             <h2>تازه‌های بازار</h2>
             <small>از سازنده‌های مستقل، در شهرهای مختلف ایران</small>
@@ -79,7 +80,7 @@ export default function Home() {
           className="maker-discovery"
           aria-labelledby="maker-discovery-title"
         >
-          <div className="maker-section-head">
+          <div className="maker-section-head home-section-head">
             <div>
               <h2 id="maker-discovery-title">با سازنده‌ها آشنا شو</h2>
               <p>آدم‌هایی خلاق، پشت محصولاتی که دوست داری.</p>

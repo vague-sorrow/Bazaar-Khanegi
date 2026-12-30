@@ -24,7 +24,7 @@ export function Terms({
     <div className="terms">
       {l.status === "unavailable" && <b className="badge">ناموجود</b>}
       {l.status !== "unavailable" && (
-        <span className="supply-tag">
+        <span className="supply-tag" data-supply={l.supply}>
           {l.supply === "ready" && !l.prep ? "آماده تحویل" : supply[l.supply]}
         </span>
       )}
@@ -84,7 +84,7 @@ export function Products({ items }: { items: Listing[] }) {
       {items.map((l) => {
         const maker = data.makers.find((m) => m.id === l.makerId);
         return (
-          <article key={l.id}>
+          <article className="market-product-card" key={l.id}>
             <Link href={"/listing/?id=" + l.id} id={"card-" + l.id}>
               <Photo
                 loading="lazy"

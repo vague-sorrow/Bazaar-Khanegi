@@ -1,9 +1,6 @@
-import Link from "@/components/navigation-feedback";
+import { RouteEmpty } from "@/components/controls";
 export default function Missing() {
-  return (
-    <>
-      <h1>این صفحه پیدا نشد</h1>
-      <Link href="/">بازگشت به خانه</Link>
-    </>
-  );
+  return <RouteEmpty title="این صفحه پیدا نشد"
+    description="شاید نشانی تغییر کرده باشد. می‌توانید به خانه برگردید یا محصولات بازار را ببینید."
+    action="بازگشت به خانه" href="/" secondary={{label:"همه محصولات",href:"/browse/"}} />;
 }

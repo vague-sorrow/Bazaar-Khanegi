@@ -300,3 +300,9 @@
     white-space: normal;
   }
 }
+
+
+.support-page .support-empty{border:0;background:var(--sand);border-radius:15px;padding:12px 14px;}
+.support-page .support-number{border:0;background:var(--selected);color:var(--brick);}
+.support-page .support-compose .search-select input{outline:none!important;box-shadow:none!important;border:0!important;background:transparent;}
+

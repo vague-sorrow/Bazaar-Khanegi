@@ -17,18 +17,17 @@ import { useEffect, useRef, useState } from "react";
 import { prepare } from "@/domain/photos";
 import { fa, persianDigits } from "@/domain/format";
 import { MoneyInput } from "@/components/money-input";
+import { SearchSelect } from "@/components/search-select";
+import { RouteEmpty } from "@/components/controls";
 import { Photo } from "@/components/photo";
 import { useMarket } from "@/app/providers";
 import Link from "@/components/navigation-feedback";
 export function SignIn({ intent }: { intent: string }) {
   return (
-    <section className="panel">
-      <h1>ابتدا حساب خود را انتخاب کنید</h1>
-      <Link className="btn primary" href={"/login/?intent=" + intent}>
-        انتخاب حساب
-      </Link>
-      <Link href="/">خانه</Link>
-    </section>
+    <RouteEmpty title="ابتدا حساب خود را انتخاب کنید"
+      description="برای ادامه وارد حساب کاربری خود شوید یا یک حساب تازه بسازید."
+      action="انتخاب حساب" href={"/login/?intent="+intent}
+      secondary={{label:"خانه",href:"/"}} icon="account" />
   );
 }
 export function useWarning(dirty: boolean) {
@@ -251,7 +250,8 @@ export function Images({
         </small>
       )}
       {messages.map((m, i) => (
-        <p role="alert" key={i}>
+        <p className="editor-upload-error" role="alert" key={i}>
+          <TriangleAlert size={18} aria-hidden="true" />
           {m}
         </p>
       ))}
@@ -387,7 +387,9 @@ export function ErrorList({ errors }: { errors: Record<string, string> }) {
       tabIndex={-1}
     >
       <strong className="editor-error-heading">
-        <TriangleAlert size={20} aria-hidden="true" /> موارد زیر را بررسی کنید
+        <TriangleAlert size={20} aria-hidden="true" />
+        <span>موارد زیر را بررسی کنید</span>
+        <span className="editor-error-count">{fa(Object.keys(errors).length)} مورد</span>
       </strong>
       <ul>
         {Object.entries(errors).map(([id, msg]) => (
@@ -431,6 +433,18 @@ export function fields(
     const change = (v: string) => update({ ...values, [id]: v });
     const value = values[id] ?? "";
     const numberField = ["amount", "prep", "weight", "volume", "servings", "count", "shelf", "age", "length", "width", "height", "readyDate"].includes(id);
+    if (typeof options === "object") {
+      return <div key={id} className="field">
+        <SearchSelect label={label} value={value}
+          options={Object.fromEntries(Object.entries(options).map(([k,v])=>[k,persianDigits(v)]))}
+          emptyLabel={options[""] || "انتخاب کنید"} allowEmpty={Object.hasOwn(options,"") || !value}
+          triggerId={id} invalid={!!errors[id]} describedBy={errors[id] ? id+"-error" : undefined}
+          onChange={change}
+        />
+        {hint && <small>{hint}</small>}
+        {errors[id] && <small role="alert" id={id+"-error"}><TriangleAlert size={16} aria-hidden="true"/>{errors[id]}</small>}
+      </div>;
+    }
     return (
       <label key={id} className={options === "check" ? "tick market-toggle" : "field"}>
         {options === "check" ? <span className="market-toggle-label">{label}</span> : label}
@@ -451,21 +465,6 @@ export function fields(
             value={value}
             onChange={(e) => change(e.target.value)}
           />
-        ) : typeof options === "object" ? (
-          <select
-            {...props}
-            value={value}
-            onChange={(e) => change(e.target.value)}
-          >
-            {!Object.hasOwn(options, "") && !value && (
-              <option value="">انتخاب کنید</option>
-            )}
-            {Object.entries(options).map(([k, v]) => (
-              <option key={k} value={k}>
-                {persianDigits(v)}
-              </option>
-            ))}
-          </select>
         ) : id === "amount" ? (
           <MoneyInput {...props} value={value} onValueChange={change} strict />
         ) : (
@@ -486,6 +485,7 @@ export function fields(
         {hint && <small>{hint}</small>}
         {errors[id] && (
           <small role="alert" id={id + "-error"}>
+            <TriangleAlert size={16} aria-hidden="true" />
             {errors[id]}
           </small>
         )}

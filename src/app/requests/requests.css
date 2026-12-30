@@ -300,3 +300,15 @@
  .requests-row-status .requests-card-cta{grid-column:1;grid-row:2;justify-self:start;white-space:normal;}
 }
 @media(prefers-reduced-motion:reduce){.requests-hub .requests-row{transition:none;}}
+
+
+/* Region-specific layout wins over shared legacy thread rows. */
+.requests-hub .requests-panel .requests-row{border:0;background:color-mix(in srgb,var(--paper) 78%,var(--sand));border-radius:20px;}
+.requests-hub .requests-panel .requests-row:hover{background:var(--sand);text-decoration:none;}
+.requests-hub .requests-panel .requests-row-meta>span{flex:0 1 auto;}
+.requests-hub .requests-panel .requests-row-person>span{flex:0 1 auto;}
+.requests-hub .requests-panel .requests-row-status .requests-card-cta{background:var(--paper);color:var(--brick);border-radius:15px;min-height:40px;justify-content:center;line-height:1.5;}
+.requests-hub .requests-heading .requests-chat-link{border:0;border-radius:15px;background:var(--sand);}
+@media(max-width:560px){.requests-hub .requests-panel .requests-row-status{grid-template-columns:minmax(0,1fr) auto;}.requests-hub .requests-panel .requests-card-cta{padding-inline:8px;}}
+@media(forced-colors:active){.requests-hub .requests-panel .requests-row{border:1px solid CanvasText;}}
+

@@ -1,5 +1,6 @@
 "use client";
-import { Field, PrimaryButton } from "@/components/controls";
+import { Field, PrimaryButton, RouteEmpty } from "@/components/controls";
+import { SearchSelect } from "@/components/search-select";
 import {
   ArrowRight,
   ChevronLeft,
@@ -54,12 +55,9 @@ export default function Request() {
   if (card) return <Link href={cardUrl(card)}>مشاهده درخواست ثبت‌شده</Link>;
   if (!l || l.status !== "active" || data.account?.makerId === l.makerId)
     return (
-      <div className="panel">
-        ثبت درخواست برای این آگهی ممکن نیست.
-        <Link className="section-link" href="/browse/">
-          همه محصولات
-        </Link>
-      </div>
+      <RouteEmpty title="ثبت درخواست برای این آگهی ممکن نیست."
+        description="ممکن است محصول دیگر در دسترس نباشد یا به فروشگاه خودتان تعلق داشته باشد."
+        action="همه محصولات" href="/browse/" />
     );
   return <Form key={data.account!.id + l.id} l={l} />;
 }
@@ -119,7 +117,7 @@ function Form({ l }: { l: Listing }) {
   );
   function error(k: string) {
     return (show || fields[k]) && errors[k] ? (
-      <small role="alert">{errors[k]}</small>
+      <small role="alert" id={k + "-error"}>{errors[k]}</small>
     ) : null;
   }
   const reviewPage = review && !renamed && !changed && !invalid;
@@ -248,43 +246,27 @@ function Form({ l }: { l: Listing }) {
                   />
                   {error("quantity")}
                 </Field>
-                <Field>
-                  روش تحویل
-                  <select
-                    id="delivery"
-                    value={v.delivery}
-                    onChange={(e) => change("delivery", e.target.value)}
-                  >
-                    {l.delivery.length > 1 && (
-                      <option value="">انتخاب کنید</option>
-                    )}
-                    {l.delivery.map((d) => (
-                      <option key={d} value={d}>
-                        {deliveries[d]}
-                      </option>
-                    ))}
-                  </select>
+                <div className="field">
+                  <SearchSelect label="روش تحویل" value={v.delivery}
+                    options={Object.fromEntries(l.delivery.map(d=>[d,deliveries[d]]))}
+                    allowEmpty={l.delivery.length > 1} emptyLabel="انتخاب کنید"
+                    triggerId="delivery" onChange={value=>change("delivery",value)}
+                    invalid={!!error("delivery")} describedBy={error("delivery") ? "delivery-error" : undefined}
+                  />
                   {error("delivery")}
-                </Field>
+                </div>
                 {optionKeys.map(
                   (k) =>
                     l.attrs[k] && (
-                      <Field key={k}>
-                        {labels[k]}
-                        <select
-                          id={k}
-                          value={options[k]}
-                          onChange={(e) => change(k, e.target.value)}
-                        >
-                          {l.attrs[k]!.length > 1 && (
-                            <option value="">انتخاب کنید</option>
-                          )}
-                          {l.attrs[k]!.map((x) => (
-                            <option key={x} value={x}>{persianDigits(x)}</option>
-                          ))}
-                        </select>
+                      <div className="field" key={k}>
+                        <SearchSelect label={labels[k]} value={options[k]}
+                          options={Object.fromEntries(l.attrs[k]!.map(x=>[x,persianDigits(x)]))}
+                          allowEmpty={l.attrs[k]!.length > 1} emptyLabel="انتخاب کنید"
+                          triggerId={k} onChange={value=>change(k,value)}
+                          invalid={!!error(k)} describedBy={error(k) ? k+"-error" : undefined}
+                        />
                         {error(k)}
-                      </Field>
+                      </div>
                     ),
                 )}
               </div>

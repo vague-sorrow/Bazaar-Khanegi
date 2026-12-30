@@ -42,8 +42,8 @@ import {
 import { Specs } from "./specs";
 const stages = ["دسته و عکس", "مشخصات و تحویل", "پیش‌نمایش و انتشار"];
 const stageHints = [
-  "",
-  "",
+  "دسته محصول را انتخاب کنید و دست‌کم یک عکس اضافه کنید.",
+  "اطلاعات فروش و روش تحویل را مشخص کنید.",
   "آگهی را یک‌بار مرور کنید و سپس منتشر کنید.",
 ];
 const leafOptions = Object.fromEntries(
@@ -549,8 +549,9 @@ function Form({
         </div>
       ) : (
         problem && (
-          <div role="alert">
-            {problem}
+          <div className="editor-save-error" role="alert">
+            <TriangleAlert aria-hidden="true" size={21} />
+            <span>{problem}</span>
             <button disabled={locked} onClick={() => void persist(d, files)}>
               تلاش دوباره
             </button>
@@ -673,7 +674,7 @@ function Form({
                 <section className="editor-preview-card-pane" aria-label="نمای کارت آگهی">
                   <div className="editor-preview-pane-heading"><span>نمای کارت آگهی</span><small>فهرست محصولات</small></div>
                   <div className="products editor-preview-products">
-                  <article>
+                  <article className="market-product-card preview-product-card">
                     <div className="editor-preview-cover">
                       <Photo
                         photo={d.photos[0]} listingId={d.listingId}

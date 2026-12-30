@@ -136,25 +136,21 @@ function MarketFooter() {
           </div>
           <nav aria-label="پیوندهای بازار در پایین صفحه">
             <h2>کشف و خرید</h2>
-            <Link href="/categories/">دسته‌بندی محصولات</Link>
             <Link href="/browse/">مرور بازار</Link>
-            <Link className="footer-mobile-saved" href="/saved/">ذخیره‌شده‌ها</Link>
+            <Link href="/categories/">دسته‌بندی محصولات</Link>
             <Link href="/browse/?panel=city">محصولات به تفکیک شهر</Link>
+            <Link className="footer-mobile-saved" href="/saved/">ذخیره‌شده‌ها</Link>
             <Link href="/support/">راهنما و پشتیبانی</Link>
           </nav>
           <nav aria-label="مدیریت حساب در پایین صفحه">
             <h2>برای سازنده‌ها</h2>
-            <Link href="/account/">فضای کاربری</Link>
-            <Link href="/mine/">مدیریت محصولات</Link>
             <Link href="/publish/">ایجاد آگهی</Link>
+            <Link href="/mine/">مدیریت محصولات</Link>
+            <Link href="/account/">فضای کاربری</Link>
           </nav>
         </div>
         <div className="market-footer-bottom">
-          <strong>بازار خانگی</strong>
-          <small>
-            جزئیات سفارش در گفت‌وگو با سازنده هماهنگ می‌شود؛ پرداخت آنلاین انجام
-            نمی‌شود.
-          </small>
+          <small>سفارش در گفت‌وگو با سازنده هماهنگ می‌شود؛ پرداخت آنلاین در بازار انجام نمی‌شود.</small>
         </div>
       </div>
     </footer>

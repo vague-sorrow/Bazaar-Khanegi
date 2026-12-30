@@ -207,6 +207,16 @@ export function CityPicker({
         )}
       </div>
       <div className="city-list-frame">
+          {!needle && province && (
+            <button
+              ref={back}
+              type="button"
+              className="city-province-back"
+              onClick={() => setProvince("")}
+            >
+              <ArrowRight /> همه استان‌ها <small>{province}</small>
+            </button>
+          )}
         <div
           ref={list}
           className="city-options"
@@ -219,16 +229,6 @@ export function CityPicker({
                 : "استان‌های ایران"
           }
         >
-          {!needle && province && (
-            <button
-              ref={back}
-              type="button"
-              className="city-province-back"
-              onClick={() => setProvince("")}
-            >
-              <ArrowRight /> همه استان‌ها <small>{province}</small>
-            </button>
-          )}
           {(!province || needle) && showAll && row("", "همه ایران")}
           {!needle &&
             !province &&

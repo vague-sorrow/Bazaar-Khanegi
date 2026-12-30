@@ -3342,13 +3342,13 @@ dialog > .row button {
 a.section-link,button.section-link {
   display:inline-flex;align-items:center;justify-content:center;gap:7px;
   min-height:44px;width:fit-content;max-width:100%;
-  padding:7px 13px;border:1px solid var(--line);border-radius:999px;
-  color:var(--brick);background:var(--sand);text-decoration:none;
+  padding:7px 13px;border:0;border-radius:var(--action-radius);
+  color:var(--brick);background:color-mix(in srgb,var(--sand) 82%,var(--paper));text-decoration:none;
   font-size:.88rem;font-weight:650;line-height:1.5;
-  transition:background-color var(--ease),border-color var(--ease),color var(--ease);
+  transition:background-color .22s ease,color .22s ease,box-shadow .24s ease;
 }
-a.section-link:hover,button.section-link:hover {background:var(--selected);border-color:var(--border);text-decoration:none;}
-a.section-link svg,button.section-link svg {width:17px;height:17px;flex:none;}
+@media(hover:hover) and (pointer:fine) { a.section-link:hover,button.section-link:not(:disabled):hover {background:var(--selected);color:var(--brick);box-shadow:0 6px 18px -13px #87402d55;text-decoration:none;} }
+a.section-link svg,button.section-link svg {width:17px;height:17px;flex:none;transition:transform .24s cubic-bezier(.2,.75,.25,1);}
 a.section-link:not(:has(svg))::after {
  content:"";width:7px;height:7px;border-left:1.6px solid currentColor;border-bottom:1.6px solid currentColor;rotate:45deg;flex:none;
 }

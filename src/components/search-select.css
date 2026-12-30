@@ -146,3 +146,8 @@
 @media (forced-colors:active) {
   .search-select-search:focus-within { outline: 2px solid Highlight; outline-offset: 1px; }
 }
+/* A single joined outline: no separated concentric rings around the search field. */
+.search-select .search-select-search:focus-within {
+  border-color:var(--brick);outline:2px solid var(--brick);outline-offset:-1px;box-shadow:none;
+}
+@media(forced-colors:active){.search-select .search-select-search:focus-within{border-color:Highlight;outline-color:Highlight;}}

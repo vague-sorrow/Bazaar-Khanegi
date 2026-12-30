@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import Link from "@/components/navigation-feedback";
 import { EmptyState } from "@/components/controls";
+import { SearchSelect } from "@/components/search-select";
 import { useMarket } from "../providers";
 import { Products, Save } from "@/components/product-card";
 import { categories } from "@/domain/categories";
@@ -186,21 +187,11 @@ function SavedContent() {
                   role="group"
                   aria-label="دسته‌بندی ذخیره‌شده‌ها"
                 >
-                  <label className="saved-category-select">
-                    <span className="saved-filter-label">دسته‌بندی</span>
-                    <select
-                      aria-label="دسته‌بندی ذخیره‌شده‌ها"
-                      value={category}
-                      onChange={(e) => setCategory(e.target.value)}
-                    >
-                      <option value="">همه دسته‌ها</option>
-                      {usedCategories.map((c) => (
-                        <option key={c.id} value={c.id}>
-                          {c.title}
-                        </option>
-                      ))}
-                    </select>
-                  </label>
+                  <SearchSelect label="دسته‌بندی" value={category}
+                    options={Object.fromEntries(usedCategories.map(c => [c.id,c.title]))}
+                    emptyLabel="همه دسته‌ها" onChange={setCategory}
+                    triggerId="saved-category" searchLabel="جست‌وجوی دسته‌بندی"
+                  />
                 </div>
               )}
           </div>

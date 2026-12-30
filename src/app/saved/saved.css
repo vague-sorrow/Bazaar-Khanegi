@@ -347,3 +347,17 @@
 .saved-category-select select{min-height:44px}
 @media(max-width:680px){.saved-hub .saved-controls>.saved-filter-group{flex:1 1 100%}.saved-hub .saved-controls{gap:10px;padding:12px}}
 @media(forced-colors:active){.saved-hub .saved-search:has(input:focus){outline-color:Highlight}}
+
+
+/* The active state uses the selected surface with accessible ink, not white on sand. */
+.saved-hub .saved-filter-options button[aria-pressed="true"] {
+  color:var(--brick);background:var(--selected);border-color:transparent;
+}
+.saved-hub .saved-filter-options button[aria-pressed="true"] .saved-filter-count {
+  background:var(--paper);color:var(--brick);
+}
+.saved-hub .saved-filter-options button:not([aria-pressed="true"]) .saved-filter-count {
+  color:var(--brick);background:var(--sand);
+}
+.saved-hub .saved-discover {border:0;background:var(--sand);justify-content:center;}
+
