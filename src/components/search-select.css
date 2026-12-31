@@ -83,21 +83,30 @@
   color: var(--muted);
 }
 .search-select-options {
-  max-height: min(270px, 42dvh);
+  max-height: min(300px, 44dvh);
   overflow: auto;
   overscroll-behavior: contain;
-  display: grid;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
   gap: 2px;
-  padding: 2px;
+  padding: 3px 5px;
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--brick) 40%, var(--line)) transparent;
+  scrollbar-gutter: stable;
 }
 .search-select-options [role="option"] {
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 18px;
   align-items: center;
-  justify-content: space-between;
-  gap: 6px;
+  gap: 7px;
+  flex: 0 0 auto;
+  box-sizing: border-box;
+  height: auto;
   min-height: 44px;
+  min-width: 0;
   width: 100%;
-  padding: 8px 10px;
+  padding: 6px 8px;
   border: 1px solid transparent;
   border-radius: 10px;
   color: var(--ink);
@@ -105,6 +114,7 @@
   text-align: start;
   font-size: 0.9rem;
   font-weight: 500;
+  line-height: 1.6;
   white-space: normal;
   overflow-wrap: anywhere;
 }
@@ -113,8 +123,29 @@
   color: var(--brick);
   font-weight: 650;
 }
-.search-select-options [role="option"][data-active="true"] {
+.search-select-options [role="option"][data-active="true"]:not([aria-selected="true"]) {
   border-color: var(--brick);
+}
+.search-select-options [role="option"][aria-selected="true"] {
+  border-color: transparent;
+}
+.search-select-options [role="option"] > .search-select-option-title {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.search-select-option-title > small {
+  display: block;
+  font-weight: 500;
+  line-height: 1.5;
+}
+.search-select-options::-webkit-scrollbar { width: 6px; height: 6px; }
+.search-select-options::-webkit-scrollbar-track { background: transparent; }
+.search-select-options::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--brick) 40%, var(--line));
+  border-radius: 999px;
 }
 .search-select-options [role="option"] svg {
   flex: none;
@@ -151,3 +182,36 @@
   border-color:var(--brick);outline:2px solid var(--brick);outline-offset:-1px;box-shadow:none;
 }
 @media(forced-colors:active){.search-select .search-select-search:focus-within{border-color:Highlight;outline-color:Highlight;}}
+/* Shared anchored popover leaves neighboring form fields and layouts unchanged. */
+.search-select .search-select-floating {
+  position: fixed;
+  z-index: 40;
+  box-sizing: border-box;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  overflow: auto;
+  overscroll-behavior: contain;
+  min-height: 0;
+  box-shadow: 0 12px 32px -10px #59341b36;
+}
+.search-select .search-select-floating .search-select-options {
+  min-height: 0;
+  max-height: none;
+}
+.search-select .search-select-floating .search-select-options:empty {
+  display: none;
+}
+
+/* Keep every internal search control self-contained, including narrow form cells. */
+.search-select .search-select-search { min-width: 0; }
+.search-select .search-select-search > svg,
+.search-select .search-select-clear { flex: none; }
+.search-select .search-select-search input {
+  min-inline-size: 0;
+  width: 100%;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
+  direction: rtl;
+}
+.search-select .search-select-search input::-webkit-search-cancel-button { display: none; }

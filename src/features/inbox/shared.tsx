@@ -1,5 +1,5 @@
 "use client";
-import { makerPortrait } from "@/components/photo";
+import { makerPortrait, accountPortrait } from "@/components/photo";
 import Link from "@/components/navigation-feedback";
 import { useMarket } from "@/app/providers";
 import { Price, Terms } from "@/components/product-card";
@@ -139,7 +139,7 @@ export function peer(t: Thread, data: ReturnType<typeof useMarket>["data"]) {
     b = data.buyers.find((a) => a.id === t.buyerId)!;
   return data.account!.id === t.buyerId
     ? { name: m.name, photo: makerPortrait(m.photo, m.id) }
-    : { name: b.displayName, photo: makerPortrait(b.photo, b.makerId) };
+    : { name: b.displayName, photo: accountPortrait(b.photo, b.makerId, b.id) };
 }
 export function activity(e: ChatEvent) {
   if (e.type !== "decision") return e.text;

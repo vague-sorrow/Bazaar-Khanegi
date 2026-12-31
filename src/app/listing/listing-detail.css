@@ -1,0 +1,218 @@
+/* Listing-specific compact owner controls; buyer actions remain unchanged. */
+.detail .detail-owner-actions {
+  justify-content: flex-start;
+  padding-block: 8px;
+}
+.detail .detail-owner-actions > .btn {
+  flex: 0 0 auto;
+  min-height: 44px;
+  width: auto;
+  min-width: 124px;
+  max-width: 100%;
+  padding-inline: 18px;
+}
+
+/* Pair only the offer and maker cards when their actual column can fit both. */
+.detail .detail-summary-grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));
+  gap:12px;
+  align-items:stretch;
+  margin-block:10px 0;
+  min-width:0;
+  container-type:inline-size;
+}
+.detail .detail-summary-grid > :is(.detail-offer-panel,.maker-link) {
+  margin:0;
+  min-width:0;
+}
+@container (min-width:552px) {
+  /* Keep seller identity readable in its half-width card, rather than squeeze three columns. */
+  .detail .detail-summary-grid > .maker-link {
+    grid-template-columns:48px minmax(0,1fr);
+    align-content:center;
+    column-gap:12px;
+    row-gap:8px;
+  }
+  .detail .detail-summary-grid > .maker-link > .detail-maker-action {
+    grid-column:2;
+    justify-self:start;
+    max-width:100%;
+    text-align:start;
+  }
+  .detail .detail-summary-grid .detail-maker-action svg {flex:none;}
+}
+
+/* In the paired desktop summary, make the maker identity use its space. */
+@container (min-width:552px) {
+  .detail .detail-summary-grid > .maker-link {
+    grid-template-columns:60px minmax(0,1fr);
+    align-content:center;
+    padding:14px 16px;
+    gap:10px 12px;
+  }
+  .detail .detail-summary-grid > .maker-link > :is(img,i) {
+    width:60px;
+    height:60px;
+    border-radius:16px;
+  }
+  .detail .detail-summary-grid .detail-maker-identity {
+    gap:4px;
+  }
+  .detail .detail-summary-grid .detail-maker-identity strong {
+    font-size:1.08rem;
+    line-height:1.45;
+    overflow-wrap:anywhere;
+  }
+  .detail .detail-summary-grid .detail-maker-identity small {
+    font-size:.9rem;
+    line-height:1.55;
+    overflow-wrap:anywhere;
+  }
+  .detail .detail-summary-grid > .maker-link > .detail-maker-action {
+    grid-column:1/-1;
+    justify-self:stretch;
+    justify-content:space-between;
+    min-height:34px;
+    padding:5px 10px;
+    border-radius:11px;
+    font-size:.86rem;
+    font-weight:650;
+    background:color-mix(in srgb,var(--sand) 70%,var(--paper));
+  }
+  .detail .detail-summary-grid > .maker-link:hover > .detail-maker-action,
+  .detail .detail-summary-grid > .maker-link:focus-visible > .detail-maker-action {
+    background:var(--paper);
+  }
+}
+
+/* The seller is a link, but the entire large card should not flash solid pink. */
+.detail .detail-summary-grid > .maker-link {
+  transition:box-shadow .22s ease,background-color .22s ease;
+}
+.detail .detail-summary-grid > .maker-link > :is(img,i),
+.detail .detail-summary-grid .detail-maker-action svg,
+.detail .detail-summary-grid .detail-maker-identity strong {
+  transition:box-shadow .22s ease,transform .22s ease,color .22s ease;
+}
+.detail .detail-summary-grid > .maker-link:is(:hover,:focus-visible) {
+  background:color-mix(in srgb,var(--paper) 84%,var(--sand));
+  box-shadow:0 7px 18px -14px color-mix(in srgb,var(--brick) 45%,transparent);
+  text-decoration:none;
+}
+.detail .detail-summary-grid > .maker-link:is(:hover,:focus-visible) > :is(img,i) {
+  box-shadow:0 0 0 2px var(--selected);
+}
+.detail .detail-summary-grid > .maker-link:is(:hover,:focus-visible) .detail-maker-identity strong {
+  color:var(--brick);
+}
+.detail .detail-summary-grid > .maker-link:is(:hover,:focus-visible) .detail-maker-action svg {
+  color:var(--brick);
+  transform:translateX(-2px);
+}
+.detail .detail-summary-grid > .maker-link:focus-visible {
+  outline:2px solid var(--brick);
+  outline-offset:2px;
+}
+@container(min-width:552px){
+  .detail .detail-summary-grid > .maker-link:is(:hover,:focus-visible) > .detail-maker-action {
+    background:color-mix(in srgb,var(--selected) 50%,var(--paper));
+  }
+}
+@media(prefers-reduced-motion:reduce) {
+  .detail .detail-summary-grid > .maker-link,
+  .detail .detail-summary-grid > .maker-link > :is(img,i),
+  .detail .detail-summary-grid .detail-maker-action svg,
+  .detail .detail-summary-grid .detail-maker-identity strong {transition:none;}
+  .detail .detail-summary-grid .detail-maker-action svg {transform:none!important;}
+}
+@media(forced-colors:active) {
+  .detail .detail-summary-grid > .maker-link:focus-visible {outline-color:Highlight;}
+}
+
+/* Center the seller group and use the exact makers' compact spot-link tokens. */
+.detail .detail-summary-grid > .maker-link {
+  grid-template-columns:minmax(0,1fr);
+  align-items:center;
+  justify-items:center;
+  align-content:center;
+  gap:8px;
+}
+.detail .detail-summary-grid .detail-maker-group {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  min-width:0;
+  max-width:100%;
+  width:max-content;
+}
+.detail .detail-summary-grid .detail-maker-group > :is(img,i) {
+  flex:none;
+  transition:box-shadow .22s ease;
+}
+.detail .detail-summary-grid .detail-maker-group .detail-maker-identity {
+  text-align:center;
+  min-width:0;
+  gap:4px;
+}
+.detail .detail-summary-grid .detail-maker-group .detail-maker-identity small {
+  justify-content:center;
+  overflow-wrap:anywhere;
+}
+.detail .detail-summary-grid > .maker-link > .detail-maker-action.spot-link {
+  display:flex;
+  grid-column:1;
+  align-items:center;
+  justify-content:center;
+  justify-self:center;
+  gap:9px;
+  padding:5px 12px;
+  margin:0;
+  width:max-content;
+  max-width:100%;
+  min-height:44px;
+  border:0;
+  border-radius:var(--action-radius);
+  background:transparent;
+  color:var(--brick);
+  font-size:.86rem;
+  font-weight:700;
+  line-height:1.5;
+  white-space:normal;
+  text-align:center;
+  text-decoration:none;
+  transition:background .22s ease,color .22s ease;
+}
+.detail .detail-summary-grid .detail-maker-action.spot-link svg {
+  box-sizing:border-box;
+  width:28px;
+  height:28px;
+  padding:6px;
+  border:0;
+  border-radius:50%;
+  background:var(--brick);
+  color:#fff;
+  flex:none;
+  transition:transform .25s cubic-bezier(.2,.75,.25,1),background-color .22s ease;
+}
+@container(min-width:552px) {
+  .detail .detail-summary-grid > .maker-link {padding:14px 16px;gap:8px;}
+  .detail .detail-summary-grid .detail-maker-group {gap:12px;}
+  .detail .detail-summary-grid .detail-maker-group > :is(img,i) {width:60px;height:60px;border-radius:16px;}
+}
+.detail .detail-summary-grid > .maker-link:is(:hover,:focus-visible) .detail-maker-group > :is(img,i) {
+  box-shadow:0 0 0 2px var(--selected);
+}
+.detail .detail-summary-grid > .maker-link:is(:hover,:focus-visible) > .detail-maker-action.spot-link {
+  background:var(--sand);
+}
+.detail .detail-summary-grid > .maker-link:is(:hover,:focus-visible) .detail-maker-action.spot-link svg {
+  background:var(--brick);color:#fff;transform:translateX(-2px);
+}
+@media(prefers-reduced-motion:reduce) {
+  .detail .detail-summary-grid .detail-maker-group > :is(img,i),
+  .detail .detail-summary-grid .detail-maker-action.spot-link,
+  .detail .detail-summary-grid .detail-maker-action.spot-link svg {transition:none;}
+  .detail .detail-summary-grid .detail-maker-action.spot-link svg {transform:none!important;}
+}

@@ -306,3 +306,89 @@
 .support-page .support-number{border:0;background:var(--selected);color:var(--brick);}
 .support-page .support-compose .search-select input{outline:none!important;box-shadow:none!important;border:0!important;background:transparent;}
 
+
+/* FAQ-only polish: keep the native details state and the original help form. */
+.support-page .support-faq-list {
+  gap:7px;
+  margin-block-start:14px;
+}
+.support-page .support-faq-list > details {
+  border:0;
+  border-radius:14px;
+  overflow:visible;
+  background:var(--paper);
+}
+.support-page .support-faq-list > details > summary {
+  min-height:48px;
+  padding:10px 13px;
+  border:0;
+  border-radius:14px;
+  background:color-mix(in srgb,var(--sand) 40%,var(--paper));
+  color:var(--ink);
+  font-size:.91rem;
+  font-weight:650;
+  line-height:1.7;
+  gap:12px;
+  transition:background .22s ease,color .22s ease;
+}
+.support-page .support-faq-list > details[open] > summary {
+  background:color-mix(in srgb,var(--selected) 62%,var(--paper));
+  color:var(--brick);
+  border-radius:14px;
+}
+.support-page .support-faq-list > details > summary::after {
+  width:8px;height:8px;flex:none;
+  border:0;border-right:2px solid var(--brick);border-bottom:2px solid var(--brick);
+  rotate:45deg;
+  transition:rotate .24s ease;
+}
+.support-page .support-faq-list > details[open] > summary::after {rotate:225deg;}
+@media(hover:hover) and (pointer:fine) {
+  .support-page .support-faq-list > details > summary:hover {
+    background:color-mix(in srgb,var(--selected) 62%,var(--paper));
+    color:var(--brick);
+  }
+}
+.support-page .support-faq-list > details > summary:focus-visible {
+  outline:2px solid var(--brick);
+  outline-offset:2px;
+}
+.support-page .support-faq-list > details > p {
+  font-size:.88rem;
+  margin:10px 13px 2px;
+  line-height:1.9;
+  overflow-wrap:anywhere;
+}
+.support-page .support-faq-list > details > a {
+  margin:0 13px 8px;
+  min-height:44px;
+  font-size:.86rem;
+  text-underline-offset:3px;
+}
+.support-page .support-faq-list > details > a:hover {
+  color:var(--brick);
+  text-decoration:underline;
+}
+@supports (interpolate-size:allow-keywords) and selector(details::details-content) {
+  .support-page .support-faq-list > details {
+    interpolate-size:allow-keywords;
+  }
+  .support-page .support-faq-list > details::details-content {
+    block-size:0;
+    overflow:clip;
+    transition:block-size .24s ease,content-visibility .24s allow-discrete;
+  }
+  .support-page .support-faq-list > details[open]::details-content {
+    block-size:auto;
+  }
+}
+@media(prefers-reduced-motion:reduce) {
+  .support-page .support-faq-list > details > summary,
+  .support-page .support-faq-list > details > summary::after,
+  .support-page .support-faq-list > details::details-content {transition:none;}
+}
+@media(forced-colors:active) {
+  .support-page .support-faq-list > details > summary {border:1px solid ButtonText;}
+  .support-page .support-faq-list > details > summary::after {border-right-color:ButtonText;border-bottom-color:ButtonText;}
+  .support-page .support-faq-list > details > summary:focus-visible {outline-color:Highlight;}
+}

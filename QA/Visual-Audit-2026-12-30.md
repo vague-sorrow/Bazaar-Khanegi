@@ -35,3 +35,9 @@ The full suite and a targeted retry together cover all 117 unique browser scenar
 
 Final visual evidence: `test-results/visual-audit-20261230/verified/` (including `audit.json`).
 Local preview verified at `http://127.0.0.1:52481/`. No GitHub push or production deployment was performed.
+
+## Latest release-gate visual review — 2026-12-30
+
+The frozen final application was rechecked at 320, 390, 768 and 1440 CSS px using isolated synthetic sample accounts. The audit measured 100 states and produced 120 captures. Zero states flagged horizontal overflow, broken completed images, browser/response errors, enabled native selects or undersized controls according to the audit's measured criteria. A separate focused open-control audit captured 60 states (browse, city selector, saved filter, create/edit category and details, request and support, owner detail and management), with no horizontal overflow or page errors. Representative screenshots were visually inspected, including wrapped option labels inside highlighted rows, floating dropdowns, current inbox presentation, seller links, account/profile, requests and support disclosures.
+
+This section records the most recent release gate; earlier results and local previews above describe prior rounds, not the current release. The production build, final 150/150 browser tests and 52/52 domain suite are documented in [Release verification](Release-Verification-2026-12-30.md). The README contains the renewed 40 demo screenshots plus cover. To reproduce, build and run the two QA audit scripts in the publication checkout; their raw image evidence is generated into ignored test-results folders.

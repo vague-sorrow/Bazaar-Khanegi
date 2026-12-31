@@ -11,7 +11,7 @@ import {
   UserRound,
   CalendarDays,
 } from "lucide-react";
-import { Photo } from "@/components/photo";
+import { Photo, makerPortrait, accountPortrait } from "@/components/photo";
 import { fa, normalize } from "@/domain/format";
 import Link from "@/components/navigation-feedback";
 import { useSearchParams } from "next/navigation";
@@ -22,6 +22,7 @@ import { statuses, isOpen } from "@/domain/request";
 import { units } from "@/domain/categories";
 import { deliveries } from "@/domain/catalog";
 import "./requests.css";
+import "@/components/workspace-cross-link.css";
 export default function Requests() {
   const { data } = useMarket(),
     p = useSearchParams(),
@@ -52,7 +53,7 @@ export default function Requests() {
           <h1>درخواست‌های من</h1>
           <p>وضعیت درخواست‌های خرید و فروش خود را دنبال کنید.</p>
         </div>
-        <Link className="btn requests-chat-link" href="/inbox/">
+        <Link className="section-link requests-chat-link workspace-cross-link" href="/inbox/">
           <MessageCircle size={20} aria-hidden="true" /> گفت‌وگوها
         </Link>
       </div>
@@ -142,6 +143,26 @@ export default function Requests() {
               const photo = data.listings.find(
                 (l) => l.id === c.snapshot.listingId,
               )?.photos[0];
+              const maker = data.makers.find(
+                (m) => m.id === c.snapshot.makerId,
+              );
+              const buyer = data.buyers.find(
+                (b) => b.id === c.snapshot.buyerId,
+              );
+              const portrait = received
+                ? accountPortrait(buyer?.photo, buyer?.makerId, buyer?.id)
+                : makerPortrait(maker?.photo, c.snapshot.makerId);
+              const date = new Date(c.time);
+              const dateText = date.toLocaleDateString("fa-IR", {
+                day: "numeric",
+                month: "long",
+                year: "numeric",
+              });
+              const timeText = date.toLocaleTimeString("fa-IR", {
+                hour: "2-digit",
+                minute: "2-digit",
+                hourCycle: "h23",
+              });
               return (
                 <Link
                   className="threadRow requests-row"
@@ -149,13 +170,14 @@ export default function Requests() {
                   href={cardUrl(c)}
                 >
                   <div className="requests-thumbnail">
-                    {photo ? (
+                    {photo !== undefined ? (
                       <Photo
-                        photo={photo} listingId={c.snapshot.listingId}
+                        photo={photo}
+                        listingId={c.snapshot.listingId}
                         alt=""
                         small
-                        width="64"
-                        height="64"
+                        width="96"
+                        height="96"
                       />
                     ) : (
                       <PackageCheck size={26} aria-hidden="true" />
@@ -164,12 +186,25 @@ export default function Requests() {
                   <div className="requests-row-copy">
                     <strong>{c.snapshot.title}</strong>
                     <div className="requests-row-person">
-                      <UserRound size={16} aria-hidden="true" />
+                      <span className="requests-person-avatar">
+                        {portrait ? (
+                          <Photo
+                            photo={portrait}
+                            alt=""
+                            width="24"
+                            height="24"
+                          />
+                        ) : (
+                          <UserRound size={15} aria-hidden="true" />
+                        )}
+                      </span>
                       <span>
                         {received ? "خریدار" : "سازنده"}:{" "}
                         <b>{received ? c.snapshot.buyer : c.snapshot.maker}</b>
                       </span>
                     </div>
+                  </div>
+                  <div className="requests-row-facts">
                     <div className="requests-row-meta">
                       <span>
                         <Package size={15} aria-hidden="true" />
@@ -187,9 +222,14 @@ export default function Requests() {
                         {deliveries[c.snapshot.delivery]}
                       </span>
                     </div>
-                    <time dateTime={c.time}>
+                    <time
+                      dateTime={c.time}
+                      title={date.toLocaleString("fa-IR")}
+                    >
                       <CalendarDays size={14} aria-hidden="true" />
-                      {new Date(c.time).toLocaleString("fa-IR")}
+                      <span>
+                        {dateText} <span aria-hidden="true">·</span> {timeText}
+                      </span>
                     </time>
                   </div>
                   <div className="requests-row-status">

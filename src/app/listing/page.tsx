@@ -1,4 +1,5 @@
 "use client";
+import "./listing-detail.css";
 import { Dialog } from "@/components/dialog";
 import { RouteEmpty } from "@/components/controls";
 import { Maximize2, ChevronLeft, ChevronRight, MapPin, Truck, Gift } from "lucide-react";
@@ -108,6 +109,7 @@ export default function Detail() {
             <h1>{l.title}</h1>
             <Save id={l.id} />
           </div>
+          <div className="detail-summary-grid">
           <div className="detail-offer-panel">
             <div className="detail-offer-price">
               <div>
@@ -123,6 +125,7 @@ export default function Detail() {
             </div>
           </div>
           <Link className="maker-link" href={"/maker/?id=" + maker.id}>
+            <span className="detail-maker-group">
             {makerPortrait(maker.photo, maker.id) ? (
               <Photo photo={makerPortrait(maker.photo, maker.id)!} alt="" width="48" height="48" />
             ) : (
@@ -132,12 +135,14 @@ export default function Detail() {
               <strong>{maker.name}</strong>
               <small><MapPin size={15} aria-hidden="true"/> {maker.city}</small>
             </span>
-            <span className="detail-maker-action">پروفایل سازنده <ChevronLeft size={18} aria-hidden="true"/></span>
+            </span>
+            <span className="detail-maker-action spot-link">دیدن فروشگاه <ChevronLeft aria-hidden="true"/></span>
           </Link>
+          </div>
           {l.status === "unavailable" && (
             <p>عرضهٔ این محصول موقتاً متوقف شده است.</p>
           )}
-          <div className="actions detail-actions">
+          <div className={"actions detail-actions" + (owner ? " detail-owner-actions" : "")}>
             {owner ? (
               <Future primary intent="mine" id={l.id}>
                 مدیریت آگهی

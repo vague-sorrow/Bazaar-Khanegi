@@ -4,6 +4,11 @@
 <p align="center"><strong>بازاری برای محصولات دست‌ساز و کسب‌وکارهای خانگی</strong></p>
 <p align="center">کشف محصول، آشنایی با سازنده و هماهنگی سفارش، در یک تجربه یکپارچه و فارسی</p>
 <p align="center">
+  <a href="https://bazaar-khanegi-production.up.railway.app/"><img alt="Open live demo" src="https://img.shields.io/badge/OPEN-LIVE_DEMO-87402D?style=for-the-badge"></a>
+  <br><a href="https://bazaar-khanegi-production.up.railway.app/"><strong>مشاهده آنلاین بازار خانگی</strong></a>
+  <br><sub>نسخه تعاملی وب · بدون نصب · حساب‌های نمونه</sub>
+</p>
+<p align="center">
   <img alt="Next.js" src="https://img.shields.io/badge/Next.js-App_Router-292524?style=flat-square">
   <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-Strict-87402D?style=flat-square">
   <img alt="Responsive RTL" src="https://img.shields.io/badge/Responsive-RTL-64785B?style=flat-square">
@@ -23,12 +28,12 @@
 | محصولات آماده و سفارشی، صفحه محصول و فروشگاه سازنده | حساب واحد، مدیریت آگهی و درخواست‌های سفارش | کنترل‌های جست‌وجوپذیر، پیام خطا، پوسته منسجم |
 | ذخیره محصولات و مرتب‌سازی | گفت‌وگوهای خرید و فروش، پروفایل و پشتیبانی | ارقام فارسی، تفکیک قیمت و دسترسی با صفحه‌کلید |
 
-> نسخه فعلی یک نمونه اجرایی **Local-first** است. داده‌های نمونه و تغییرات در IndexedDB مرورگر ذخیره می‌شوند؛ سرور تولید، پرداخت آنلاین، ارسال واقعی پیام یا تیکت بین دستگاه‌ها و احراز هویت سروری جزو این نسخه نیستند.
+> نسخه آنلاین یک نمونه اجرایی **Local-first** با خروجی استاتیک است. داده‌های نمونه و تغییرات اصلی در IndexedDB همان مرورگر و تیکت‌های پشتیبانی در فضای ذخیره محلی مرورگر ذخیره می‌شوند؛ حساب‌ها، گفت‌وگوها، سفارش‌ها و تیکت‌ها بین دستگاه‌ها همگام نمی‌شوند. احراز هویت سروری، پرداخت آنلاین و ارسال واقعی پیام یا تیکت به سرور در این نسخه وجود ندارند.
 
 <a id="desktop"></a>
 ## گالری دسکتاپ · Desktop
 
-تصاویر تازه از نسخه ساخته‌شده در عرض ۱۴۴۰ پیکسل. برای دیدن اندازه کامل، روی هر تصویر کلیک کنید.
+۲۰ تصویر از نسخه فعلی، در نمای دسکتاپ ۱۴۴۰ × ۹۰۰ پیکسل. برای دیدن اندازه کامل هر تصویر روی آن کلیک کنید.
 
 ### کشف و خرید
 
@@ -81,14 +86,14 @@
 </tr>
 <tr>
 <td align="center" valign="top" width="50%"><a href="Design/Showcase/edit-desktop.jpg"><img src="Design/Showcase/edit-desktop.jpg" width="100%" alt="ویرایش آگهی"></a><br><strong>ویرایش آگهی</strong><br><sub>ویرایش اطلاعات و تصاویر</sub></td>
-<td align="center" valign="top" width="50%"><a href="Design/Showcase/loader-desktop.jpg"><img src="Design/Showcase/loader-desktop.jpg" width="100%" alt="حالت بارگذاری"></a><br><strong>حالت بارگذاری</strong><br><sub>بازخورد بصری هنگام انتظار</sub></td>
+<td align="center" valign="top" width="50%"><a href="Design/Showcase/loader-desktop.jpg"><img src="Design/Showcase/loader-desktop.jpg" width="100%" alt="حالت بارگذاری"></a><br><strong>حالت بارگذاری</strong><br><sub>نمای واقعی انتظار در تأخیر شبیه‌سازی‌شده مسیر</sub></td>
 </tr>
 </table>
 
 <a id="mobile"></a>
 ## گالری موبایل · Mobile
 
-همان جریان‌ها در عرض ۳۹۰ پیکسل؛ چیدمان و کنترل‌ها متناسب با صفحه کوچک.
+۲۰ تصویر از همان جریان‌ها در نمای موبایل ۳۹۰ × ۸۴۴ پیکسل؛ چیدمان و کنترل‌ها متناسب با صفحه کوچک.
 
 ### کشف و خرید
 
@@ -137,7 +142,7 @@
 <td align="center" valign="top" width="33.33%"><a href="Design/Showcase/edit-mobile.jpg"><img src="Design/Showcase/edit-mobile.jpg" width="100%" alt="ویرایش آگهی"></a><br><strong>ویرایش آگهی</strong><br><sub>ویرایش اطلاعات و تصاویر</sub></td>
 </tr>
 <tr>
-<td align="center" valign="top" width="33.33%"><a href="Design/Showcase/loader-mobile.jpg"><img src="Design/Showcase/loader-mobile.jpg" width="100%" alt="حالت بارگذاری"></a><br><strong>حالت بارگذاری</strong><br><sub>بازخورد بصری هنگام انتظار</sub></td>
+<td align="center" valign="top" width="33.33%"><a href="Design/Showcase/loader-mobile.jpg"><img src="Design/Showcase/loader-mobile.jpg" width="100%" alt="حالت بارگذاری"></a><br><strong>حالت بارگذاری</strong><br><sub>نمای واقعی انتظار در تأخیر شبیه‌سازی‌شده مسیر</sub></td>
 </tr>
 </table>
 
@@ -158,7 +163,7 @@ npm run build
 npx serve out
 ```
 
-برای مشاهده جریان‌های خرید و فروش، در صفحه ورود از حساب‌های نمونه A01، A02، A03، A10 یا A11 استفاده کنید. اطلاعات نمونه مستقل از داده‌های واقعی کاربران است.
+برای مشاهده جریان‌های خرید و فروش، در صفحه ورود از حساب‌های نمونه A01، A02، A03، A10 یا A11 استفاده کنید. برای بررسی فضای کاربر نمونه، A10 دارای آگهی، گفتگو و درخواست‌های خرید و فروش است. داده‌های نمونه از حساب‌های ثبت‌شده به‌صورت محلی جدا هستند.
 
 <a id="docs"></a>
 ## مستندات و کیفیت
@@ -175,6 +180,8 @@ npx serve out
 | [Licenses](Licenses/) | مجوزهای منابع |
 
 ### آزمون‌ها
+
+گیت‌های انتشار: آزمون دامنه، بررسی TypeScript، ساخت خروجی استاتیک و اجرای سناریوهای مرورگر در Chromium. نتیجه تأییدشده نسخه منتشرشده در گزارش انتشار زیر ثبت می‌شود.
 
 ```bash
 npm test

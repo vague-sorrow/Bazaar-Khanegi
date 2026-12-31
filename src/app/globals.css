@@ -508,24 +508,54 @@ small {
   color: #902f2c;
   padding: 8px;
 }
-.notice:not(:empty) {
+.notice {
   position: fixed;
-  bottom: 8rem;
-  left: 16px;
-  z-index: 10;
-  background: #e6f3e8;
-  color: #285137;
-  border-radius: 14px;
-  padding: 8px;
-  max-width: 85%;
+  top: calc(max(env(safe-area-inset-top, 0px), var(--notice-top, 0px)) + 12px);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 50;
   pointer-events: none;
-  animation: hide 0s 3s forwards;
+  max-width: min(420px, calc(100vw - 28px));
 }
-@keyframes hide {
-  to {
-    visibility: hidden;
-  }
+.notice:not(:empty) {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: max-content;
+  padding: 9px 13px;
+  border: 1px solid color-mix(in srgb, var(--green) 16%, var(--line));
+  border-radius: 16px;
+  color: var(--ink);
+  background: var(--paper);
+  box-shadow: 0 8px 30px -18px #35271f54;
+  font-weight: 650;
+  font-size: .88rem;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+  animation: notice-enter .18s ease-out both;
 }
+.notice-icon {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  flex: none;
+  color: var(--green);
+  background: var(--sage);
+  border-radius: 11px;
+}
+.notice[data-tone="error"] .notice-icon { color: #902f2c; background: #fce9e7; }
+.notice[data-tone="error"]:not(:empty) { border-color: color-mix(in srgb, #902f2c 22%, var(--line)); }
+.notice[data-tone="info"] .notice-icon { color: var(--brick); background: var(--sand); }
+@keyframes notice-enter {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .notice:not(:empty) { animation: none; }
+}
+
+
 @supports (backdrop-filter: blur(12px)) {
   header,
   .mobile,
@@ -1953,8 +1983,7 @@ legend {
 input[type="checkbox"] {
   flex: none;
 }
-[role="alert"],
-.notice:not(:empty) {
+[role="alert"] {
   border-radius: var(--radius);
   border-inline-start: 4px solid currentColor;
   padding: 10px 14px;
@@ -1962,7 +1991,6 @@ input[type="checkbox"] {
 [aria-invalid="true"] {
   border-color: #902f2c;
 }
-.notice:not(:empty),
 dialog {
   box-shadow: 0 16px 48px #35271f26;
 }
@@ -3227,13 +3255,7 @@ dialog > .row button {
 .conversation-compose .composer-input textarea:focus-visible {
   outline-offset: 0;
 }
-@media (min-width: 901px) and (min-height: 650px) {
-  body:has(.conversation-compose) .notice:not(:empty) {
-    bottom: auto;
-    top: 6rem;
-    left: 16px;
-  }
-}
+
 
 /* Progressive disclosure: compact headings, selected counts, one price group. */
 .filter-group {
@@ -3969,3 +3991,4 @@ body > .market-activity-feedback:has(~ .market-activity-feedback) {display:none;
 @media(max-width:767px){.market-header .toolbar .brand-wordmark{font-size:1.18rem;}}
 @media(max-width:360px){.market-header .toolbar .brand-wordmark{font-size:1.02rem;}}
 @media(forced-colors:active){.brand-wordmark-main,.brand-wordmark-accent{color:CanvasText;}}
+

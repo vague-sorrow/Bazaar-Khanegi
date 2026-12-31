@@ -93,7 +93,8 @@ function SupportRequests({ account }: { account: string }) {
     [body, setBody] = useState(""),
     [history, setHistory] = useState<Ticket[]>([]),
     [notice, setNotice] = useState(""),
-    [error, setError] = useState("");
+    [error, setError] = useState(""),
+    [fieldErrors, setFieldErrors] = useState<{ topic?: string; subject?: string; body?: string }>({});
   useEffect(() => {
     const refresh = () => {
       try {
@@ -115,16 +116,13 @@ function SupportRequests({ account }: { account: string }) {
     e.preventDefault();
     setNotice("");
     setError("");
-    if (
-      !topics.some((t) => t === topic) ||
-      subject.trim().length < 5 ||
-      subject.trim().length > 100 ||
-      body.trim().length < 15 ||
-      body.trim().length > 1000
-    ) {
-      setError(
-        "موضوع را انتخاب کنید؛ عنوان حداقل ۵ و توضیح حداقل ۱۵ حرف داشته باشد.",
-      );
+    const issues: typeof fieldErrors = {};
+    if (!topics.some((t) => t === topic)) issues.topic = "موضوع را انتخاب کنید.";
+    if (subject.trim().length < 5 || subject.trim().length > 100) issues.subject = "عنوان باید ۵ تا ۱۰۰ حرف داشته باشد.";
+    if (body.trim().length < 15 || body.trim().length > 1000) issues.body = "توضیح باید ۱۵ تا ۱٬۰۰۰ حرف داشته باشد.";
+    setFieldErrors(issues);
+    if (Object.keys(issues).length) {
+      requestAnimationFrame(() => document.getElementById("support-" + Object.keys(issues)[0])?.focus());
       return;
     }
     try {
@@ -161,39 +159,50 @@ function SupportRequests({ account }: { account: string }) {
         <p className="support-muted">
           موضوع و شرح مشکل را بنویسید تا بتوانید آن را در همین مرورگر نگه دارید.
         </p>
-        <form onSubmit={submit}>
+        <form onSubmit={submit} noValidate>
           <SearchSelect
             label="موضوع"
             value={topic}
             options={Object.fromEntries(topics.map(t => [t,t]))}
-            onChange={setTopic}
-            triggerId="support-topic"
+            onChange={(value) => { setTopic(value); setFieldErrors(old => ({ ...old, topic: undefined })); }}
+            triggerId="support-topic" floating
             emptyLabel="موضوع را انتخاب کنید"
-            invalid={!!error && !topic}
-            describedBy={error && !topic ? "support-error" : undefined}
+            invalid={!!fieldErrors.topic}
+            describedBy={fieldErrors.topic ? "support-topic-error" : undefined}
           />
+          {fieldErrors.topic && <small className="form-inline-error" id="support-topic-error" role="alert">{fieldErrors.topic}</small>}
           <label className="support-field">
             عنوان
             <input
+              id="support-subject"
+              aria-label="عنوان"
+              aria-invalid={!!fieldErrors.subject || undefined}
+              aria-describedby={fieldErrors.subject ? "support-subject-error" : undefined}
               required
               minLength={5}
               maxLength={100}
               value={subject}
-              onChange={(e) => setSubject(e.target.value)}
+              onChange={(e) => { setSubject(e.target.value); setFieldErrors(old => ({ ...old, subject: undefined })); }}
               placeholder="مثلاً مشکل در ثبت آگهی"
             />
+            {fieldErrors.subject && <small className="form-inline-error" id="support-subject-error" role="alert">{fieldErrors.subject}</small>}
           </label>
           <label className="support-field">
             توضیح مشکل
             <textarea
+              id="support-body"
+              aria-label="توضیح مشکل"
+              aria-invalid={!!fieldErrors.body || undefined}
+              aria-describedby={fieldErrors.body ? "support-body-error" : undefined}
               required
               minLength={15}
               maxLength={1000}
               rows={5}
               value={body}
-              onChange={(e) => setBody(e.target.value)}
+              onChange={(e) => { setBody(e.target.value); setFieldErrors(old => ({ ...old, body: undefined })); }}
               placeholder="مشکل را کوتاه و روشن توضیح دهید"
             />
+            {fieldErrors.body && <small className="form-inline-error" id="support-body-error" role="alert">{fieldErrors.body}</small>}
           </label>
           <small className="support-count">
             {body.length.toLocaleString("fa-IR")} از ۱٬۰۰۰ حرف

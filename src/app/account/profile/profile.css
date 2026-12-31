@@ -60,3 +60,24 @@
 .profile-work .profile-footer{justify-content:center;background:transparent;border:0;padding:8px 0 0;border-radius:0}
 .profile-work .profile-save{width:min(100%,340px);min-width:0;align-self:center;min-height:52px;justify-content:center}
 @media(max-width:560px){.profile-work .profile-save{width:100%}}
+
+/* Compact the original profile picker without moving or overlaying its controls. */
+.profile-work.work .profile-card {gap:14px;padding:clamp(14px,2vw,20px);margin-block:0 12px;}
+.profile-work.work .profile-stage {gap:16px;}
+.profile-work.work .profile-media {padding:10px 12px;min-width:0;background:color-mix(in srgb,var(--sand) 62%,var(--paper));}
+.profile-work.work .profile-media.no-photo {column-gap:12px;}
+.profile-work.work .profile-media .images {gap:4px;min-width:0;}
+.profile-work.work .profile-media .images > strong {line-height:1.45;}
+.profile-work.work .profile-media .images > p:not(.editor-upload-error) {font-size:.72rem;line-height:1.5;overflow-wrap:anywhere;}
+.profile-work.work .profile-media .images .file-choice {position:relative;min-height:44px;padding-inline:12px;font-size:.82rem;border:0;background:var(--paper);border-radius:var(--action-radius);}
+.profile-work.work .profile-media .images .file-choice svg {transition:transform .22s ease;}
+.profile-work.work .profile-media .upload-result {min-width:0;overflow-wrap:anywhere;}
+@media(hover:hover) and (pointer:fine){.profile-work.work .profile-media .images .file-choice:hover{background:var(--selected);text-decoration:none;}.profile-work.work .profile-media .images .file-choice:hover svg{transform:scale(1.12);}}
+@media(max-width:365px){.profile-work.work .profile-media{padding:9px;}.profile-work.work .profile-media.no-photo{column-gap:9px;}}
+@media(prefers-reduced-motion:reduce){.profile-work.work .profile-media .images .file-choice svg{transition:none;transform:none!important;}}
+/* Pair the account's existing identity controls on wide layouts; keep small screens stacked. */
+@media(min-width:1024px){
+  .profile-work.work .profile-account-card {grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);column-gap:14px;align-items:center;}
+  .profile-work.work .profile-account-card > .profile-card-heading {grid-column:1/-1;}
+  .profile-work.work .profile-account-card > .profile-fields {width:100%;min-width:0;align-self:center;}
+}

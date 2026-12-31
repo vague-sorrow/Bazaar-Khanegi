@@ -334,3 +334,26 @@
     gap: 7px;
   }
 }
+
+/* Explicit reaction for the two account section shortcut pills. */
+@media (hover:hover) and (pointer:fine) {
+  .account-hub .account-group-title > a.section-link:hover {
+    background:color-mix(in srgb,var(--selected) 86%,var(--brick));
+    color:color-mix(in srgb,var(--brick) 80%,var(--ink));
+    box-shadow:0 5px 16px -10px color-mix(in srgb,var(--brick) 60%,transparent);
+    text-decoration:none;
+  }
+  .account-hub .account-group-title > a.section-link:hover > .lucide-plus {transform:scale(1.18);}
+  .account-hub .account-group-title > a.section-link:hover > .lucide-arrow-up-left {transform:translate(-2px,-2px) scale(1.08);}
+}
+@media (prefers-reduced-motion:reduce) {
+  .account-hub .account-group-title > a.section-link > svg {transform:none!important;transition:none!important;}
+}
+/* Recent requests retain the same domain status colors as the requests page. */
+.account-hub .dashboard-recent {gap:8px;}
+.account-hub .dashboard-order {padding:10px;gap:10px;}
+.account-hub .dashboard-order .state {display:inline-flex;align-items:center;justify-self:start;gap:6px;border:0;border-radius:999px;padding:5px 9px;font-size:.75rem;line-height:1.5;text-align:start;}
+.account-hub .dashboard-order .state::before {content:"";width:7px;height:7px;flex:none;border-radius:50%;background:currentColor;}
+@media(max-width:480px){.account-hub .dashboard-order {padding:9px;gap:8px;}}
+@media(min-width:390px){.account-hub .account-group-title > a.section-link {min-inline-size:150px;}}
+@media(forced-colors:active){.account-hub .dashboard-order .state {border:1px solid CanvasText;}}

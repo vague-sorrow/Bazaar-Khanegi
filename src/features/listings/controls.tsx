@@ -435,7 +435,7 @@ export function fields(
     const numberField = ["amount", "prep", "weight", "volume", "servings", "count", "shelf", "age", "length", "width", "height", "readyDate"].includes(id);
     if (typeof options === "object") {
       return <div key={id} className="field">
-        <SearchSelect label={label} value={value}
+        <SearchSelect floating label={label} value={value}
           options={Object.fromEntries(Object.entries(options).map(([k,v])=>[k,persianDigits(v)]))}
           emptyLabel={options[""] || "انتخاب کنید"} allowEmpty={Object.hasOwn(options,"") || !value}
           triggerId={id} invalid={!!errors[id]} describedBy={errors[id] ? id+"-error" : undefined}
@@ -447,7 +447,7 @@ export function fields(
     }
     return (
       <label key={id} className={options === "check" ? "tick market-toggle" : "field"}>
-        {options === "check" ? <span className="market-toggle-label">{label}</span> : label}
+        {options === "check" ? <span className="market-toggle-label">{label}</span> : <span className="editor-field-label">{label}</span>}
         {options === "check" ? (
           <>
           <input

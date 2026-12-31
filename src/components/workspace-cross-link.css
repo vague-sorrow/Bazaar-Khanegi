@@ -1,0 +1,37 @@
+/* Reciprocal conversation / request navigation: identical interaction tokens. */
+:is(.requests-hub,.inbox-hub,.work.chat) a.section-link.workspace-cross-link {
+  min-height:44px;
+  border:0;
+  border-radius:var(--action-radius);
+  color:var(--brick);
+  background:color-mix(in srgb,var(--sand) 82%,var(--paper));
+  font-size:.88rem;
+  font-weight:650;
+  line-height:1.5;
+  text-decoration:none;
+  transition:background-color .22s ease,color .22s ease,box-shadow .24s ease;
+}
+@media(hover:hover) and (pointer:fine) {
+  :is(.requests-hub,.inbox-hub,.work.chat) a.section-link.workspace-cross-link:hover {
+    color:var(--brick);
+    background:var(--selected);
+    box-shadow:0 6px 18px -13px #87402d55;
+    text-decoration:none;
+  }
+}
+:is(.requests-hub,.inbox-hub,.work.chat) a.section-link.workspace-cross-link:focus-visible {
+  outline:2px solid var(--brick);
+  outline-offset:2px;
+}
+@media(prefers-reduced-motion:reduce) {
+  :is(.requests-hub,.inbox-hub,.work.chat) a.section-link.workspace-cross-link {transition:none;}
+}
+@media(forced-colors:active) {
+  :is(.requests-hub,.inbox-hub,.work.chat) a.section-link.workspace-cross-link {border:1px solid ButtonText;}
+}
+
+/* Match the reference page's calm surface behind reciprocal links. */
+.inbox-modern.inbox-hub .inbox-heading,
+.work.chat .inbox-rail-head {
+  background:color-mix(in srgb,var(--sand) 12%,var(--paper));
+}

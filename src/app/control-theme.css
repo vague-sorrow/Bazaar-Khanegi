@@ -553,3 +553,22 @@ label.market-toggle > small {order:2;flex-basis:100%;}
 @media(max-width:420px){label.market-toggle > .market-toggle-track{width:36px;flex-basis:36px;height:23px;}label.market-toggle > .market-toggle-track::after{width:15px;height:15px;} label.market-toggle > input[type="checkbox"]:checked + .market-toggle-track::after{transform:translateX(-13px);}}
 @media(prefers-reduced-motion:reduce){label.market-toggle > .market-toggle-track,label.market-toggle > .market-toggle-track::after{transition:none;}}
 @media(forced-colors:active){label.market-toggle > input[type="checkbox"]{appearance:auto!important;position:static!important;opacity:1;width:24px!important;height:24px!important;order:1;}label.market-toggle > .market-toggle-track{display:none!important;}}
+
+/* Local forms share the same field feedback and keyboard-visible affordances. */
+:is(.auth-fields,.support-compose,.profile-work,.request-workspace,.listing-editor) .form-inline-error {
+  display:flex; align-items:flex-start; gap:6px; color:var(--control-error);
+  margin:0; font-size:.79rem; font-weight:550; line-height:1.7;
+}
+.form-inline-error svg { flex:none;margin-top:3px; }
+.support-compose .support-field :is(input,textarea):not([aria-invalid=true]):focus {
+  border-color:var(--brick);box-shadow:0 0 0 3px #87402d16;
+}
+.support-compose .support-field :is(input,textarea):focus-visible {
+  outline:2px solid var(--brick);outline-offset:0;
+}
+.support-compose .support-field :is(input,textarea)[aria-invalid=true] {
+  border-color:var(--control-error);
+}
+.support-compose .support-field :is(input,textarea)[aria-invalid=true]:focus-visible {
+  outline-color:var(--control-error);
+}

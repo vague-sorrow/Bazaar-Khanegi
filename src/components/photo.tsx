@@ -4,6 +4,9 @@ import { useMarket } from "@/app/providers";
 export function makerPortrait(photo: string | undefined, makerId?: string): string | undefined {
   return photo || (makerId && /^M(?:0[1-9]|1[0-8])$/.test(makerId) ? "maker-" + makerId : undefined);
 }
+export function accountPortrait(photo: string | undefined, makerId?: string, accountId?: string): string | undefined {
+  return makerPortrait(photo, makerId) || (accountId === "A03" ? "account-A03" : undefined);
+}
 export function sampleProductPhoto(photo: string | number, listingId?: string) {
   if (typeof photo !== "number" || !listingId || !/^L(?:0[1-9]|[1-6][0-9]|7[0-2])$/.test(listingId)) return photo;
   const n=Number(listingId.slice(1))-1;
@@ -38,7 +41,7 @@ export function Photo({
   return (
     <img
       {...props}
-      src={typeof displayed === "number" ? "/photos/" + displayed + (small ? "-sm" : "") + ".webp" : /^maker-M(?:0[1-9]|1[0-8])$/.test(displayed) ? "/photos/" + displayed + ".webp" : url}
+      src={typeof displayed === "number" ? "/photos/" + displayed + (small ? "-sm" : "") + ".webp" : /^(?:maker-M(?:0[1-9]|1[0-8])|account-A03)$/.test(displayed) ? "/photos/" + displayed + ".webp" : url}
     />
   );
 }

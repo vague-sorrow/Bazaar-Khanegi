@@ -1,16 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import {
-  Heart,
-  Search,
-  X,
-  ArrowLeft,
-  LockKeyhole,
-  PackageX,
-  Bookmark,
-} from "lucide-react";
+import { Heart, Search, X, ArrowLeft, PackageX, Bookmark } from "lucide-react";
 import Link from "@/components/navigation-feedback";
+import { DirectoryActions } from "@/components/directory-controls";
 import { EmptyState } from "@/components/controls";
 import { SearchSelect } from "@/components/search-select";
 import { useMarket } from "../providers";
@@ -19,12 +12,11 @@ import { categories } from "@/domain/categories";
 import { fa, normalize } from "@/domain/format";
 import "./saved.css";
 
-type Availability = "all" | "active" | "unavailable" | "deleted";
+type Availability = "all" | "active" | "unavailable";
 const labels: Record<Availability, string> = {
   all: "همه",
   active: "در حال عرضه",
   unavailable: "موقتاً ناموجود",
-  deleted: "حذف‌شده",
 };
 const queryText = (text: string) => normalize(text).toLocaleLowerCase("fa-IR");
 const categoryOf = (leaf: string) => categories.find((c) => c.children[leaf]);
@@ -47,7 +39,6 @@ function SavedContent() {
     { value: "all", count: items.length + deleted.length },
     { value: "active", count: activeCount },
     { value: "unavailable", count: items.length - activeCount },
-    { value: "deleted", count: deleted.length },
   ];
   const usedCategories = categories.filter(
     (c) => c.id === category || items.some((l) => Boolean(c.children[l.leaf])),
@@ -72,7 +63,7 @@ function SavedContent() {
   });
   const visibleDeleted =
     !category &&
-    (availability === "all" || availability === "deleted") &&
+    availability === "all" &&
     matches(["آگهی حذف شده است", "حذف‌شده"])
       ? deleted
       : [];
@@ -89,26 +80,107 @@ function SavedContent() {
 
   return (
     <section className="saved-hub" aria-labelledby="saved-title">
-      <div className="saved-heading">
-        <div className="saved-heading-main">
-          <span className="saved-heading-icon">
-            <Heart size={28} aria-hidden="true" />
-          </span>
-          <div>
-            <h1 id="saved-title">ذخیره‌شده‌ها</h1>
-            <p>
-              {fa(total)} آگهی ذخیره‌شده ·{" "}
-              {data.account?.displayName || "مهمان"}
-            </p>
+      <header className="saved-directory-header">
+        <div className="saved-heading">
+          <div className="saved-heading-main">
+            <span className="saved-heading-icon">
+              <Heart size={30} aria-hidden="true" />
+            </span>
+            <div>
+              <h1 id="saved-title">ذخیره‌شده‌ها</h1>
+              <p>محصولاتی که برای بعد نشان کرده‌اید</p>
+            </div>
           </div>
+          <DirectoryActions />
         </div>
         {total > 0 && (
-          <Link className="section-link saved-discover" href="/browse/">
-            کشف محصولات <ArrowLeft size={18} aria-hidden="true" />
-          </Link>
+          <>
+            <div className="saved-controls">
+              <div className="saved-filter-group">
+                <label
+                  className="saved-filter-label"
+                  htmlFor="saved-search-input"
+                >
+                  جست‌وجو در ذخیره‌شده‌ها
+                </label>
+                <div className="saved-search">
+                  <Search size={20} aria-hidden="true" />
+                  <input
+                    id="saved-search-input"
+                    type="search"
+                    aria-label="جست‌وجو در ذخیره‌شده‌ها"
+                    placeholder="نام محصول، سازنده یا شهر…"
+                    value={query}
+                    onChange={(e) => setQuery(e.target.value)}
+                  />
+                  {query && (
+                    <button
+                      type="button"
+                      className="saved-search-clear"
+                      aria-label="پاک‌کردن جست‌وجو"
+                      onClick={() => setQuery("")}
+                    >
+                      <X size={18} aria-hidden="true" />
+                    </button>
+                  )}
+                </div>
+              </div>
+              <div
+                className="saved-filter-group"
+                role="group"
+                aria-label="وضعیت آگهی"
+              >
+                <span className="saved-filter-label">وضعیت</span>
+                <div className="saved-filter-options">
+                  {filters.map(({ value, count }) => (
+                    <button
+                      key={value}
+                      type="button"
+                      aria-pressed={availability === value}
+                      onClick={() => {
+                        setAvailability(value);
+                      }}
+                    >
+                      {labels[value]}{" "}
+                      <span className="saved-filter-count">{fa(count)}</span>
+                    </button>
+                  ))}
+                </div>
+              </div>
+              {(usedCategories.length > 1 || category) && (
+                <div
+                  className="saved-filter-group"
+                  role="group"
+                  aria-label="دسته‌بندی ذخیره‌شده‌ها"
+                >
+                  <SearchSelect
+                    label="دسته‌بندی"
+                    value={category}
+                    options={Object.fromEntries(
+                      usedCategories.map((c) => [c.id, c.title]),
+                    )}
+                    emptyLabel="همه دسته‌ها"
+                    onChange={setCategory}
+                    triggerId="saved-category"
+                    floating
+                    searchLabel="جست‌وجوی دسته‌بندی"
+                  />
+                </div>
+              )}
+            </div>
+            <div className="saved-results-head">
+              <span role="status" aria-live="polite">
+                {fa(resultCount)} از {fa(total)} آگهی
+              </span>
+              {hasFilters && (
+                <button type="button" className="saved-reset" onClick={reset}>
+                  پاک‌کردن فیلترها <X size={16} aria-hidden="true" />
+                </button>
+              )}
+            </div>
+          </>
         )}
-      </div>
-
+      </header>
 
       {!total ? (
         <EmptyState>
@@ -127,84 +199,6 @@ function SavedContent() {
         </EmptyState>
       ) : (
         <>
-          <div className="saved-controls">
-            <div className="saved-filter-group">
-              <label
-                className="saved-filter-label"
-                htmlFor="saved-search-input"
-              >
-                جست‌وجو در ذخیره‌شده‌ها
-              </label>
-              <div className="saved-search">
-                <Search size={20} aria-hidden="true" />
-                <input
-                  id="saved-search-input"
-                  type="search"
-                  aria-label="جست‌وجو در ذخیره‌شده‌ها"
-                  placeholder="نام محصول، سازنده یا شهر…"
-                  value={query}
-                  onChange={(e) => setQuery(e.target.value)}
-                />
-                {query && (
-                  <button
-                    type="button"
-                    className="saved-search-clear"
-                    aria-label="پاک‌کردن جست‌وجو"
-                    onClick={() => setQuery("")}
-                  >
-                    <X size={18} aria-hidden="true" />
-                  </button>
-                )}
-              </div>
-            </div>
-            <div
-              className="saved-filter-group"
-              role="group"
-              aria-label="وضعیت آگهی"
-            >
-              <span className="saved-filter-label">وضعیت</span>
-              <div className="saved-filter-options">
-                {filters.map(({ value, count }) => (
-                  <button
-                    key={value}
-                    type="button"
-                    aria-pressed={availability === value}
-                    onClick={() => {
-                      setAvailability(value);
-                      if (value === "deleted") setCategory("");
-                    }}
-                  >
-                    {labels[value]}{" "}
-                    <span className="saved-filter-count">{fa(count)}</span>
-                  </button>
-                ))}
-              </div>
-            </div>
-            {(usedCategories.length > 1 || category) &&
-              availability !== "deleted" && (
-                <div
-                  className="saved-filter-group"
-                  role="group"
-                  aria-label="دسته‌بندی ذخیره‌شده‌ها"
-                >
-                  <SearchSelect label="دسته‌بندی" value={category}
-                    options={Object.fromEntries(usedCategories.map(c => [c.id,c.title]))}
-                    emptyLabel="همه دسته‌ها" onChange={setCategory}
-                    triggerId="saved-category" searchLabel="جست‌وجوی دسته‌بندی"
-                  />
-                </div>
-              )}
-          </div>
-          <div className="saved-results-head">
-            <h2 aria-live="polite">
-              {fa(resultCount)} از {fa(total)} آگهی
-            </h2>
-            {hasFilters && (
-              <button type="button" className="saved-reset" onClick={reset}>
-                پاک‌کردن فیلترها <X size={16} aria-hidden="true" />
-              </button>
-            )}
-          </div>
           {!resultCount ? (
             <EmptyState>
               <div className="saved-empty-content">

@@ -71,3 +71,41 @@
 @media(max-width:600px){.work.mine-page{padding:0;}.mine-page .mine-entry{padding:13px;}}
 @media(forced-colors:active){.mine-page .mine-entry,.mine-page .mine-overview>div{border:1px solid CanvasText;}}
 
+
+/* Refine the original management grid, keeping every status and action in place. */
+.work.mine-page .mine-overview {gap:8px;margin-bottom:18px;}
+.work.mine-page .mine-overview > div {padding:9px 8px;gap:2px;border-radius:16px;min-height:62px;}
+.work.mine-page .mine-overview strong {font-size:1.32rem;}
+.work.mine-page .mine-section {margin-block:14px 0;padding-block-start:12px;border-top-color:color-mix(in srgb,var(--line) 70%,transparent);}
+.work.mine-page .mine-section-head {margin-bottom:8px;}
+.work.mine-page .mine-empty:not(.mine-empty-products) {padding:9px 13px;min-height:42px;background:color-mix(in srgb,var(--sand) 64%,var(--paper));}
+.work.mine-page .mine-grid {align-items:start;gap:12px;}
+.work.mine-page .mine-entry:not(.headProduct) {padding:14px;gap:10px;border:1px solid color-mix(in srgb,var(--line) 45%,transparent);border-radius:20px;background:color-mix(in srgb,var(--paper) 91%,var(--sand));box-shadow:none;}
+.work.mine-page .mine-actions {padding-top:9px;gap:8px;border-color:color-mix(in srgb,var(--line) 70%,transparent);}
+.work.mine-page .mine-actions .mine-action {min-height:44px;min-width:0;width:128px;flex:0 1 128px;border-color:transparent;}
+.work.mine-page .mine-blocked {border-color:color-mix(in srgb,var(--line) 35%,transparent);}
+@media(hover:hover) and (pointer:fine){
+  .work.mine-page .mine-action:hover:not(:disabled){background:var(--selected);color:var(--brick);border-color:transparent;text-decoration:none;}
+  .work.mine-page .mine-action:hover:not(:disabled) > svg{transform:scale(1.10);}
+  .work.mine-page .mine-action > svg{transition:transform .22s ease;}
+}
+@media(max-width:600px){.work.mine-page .mine-actions .mine-action{width:auto;flex:1 1 0;}.work.mine-page .mine-entry:not(.headProduct){padding:12px;}.work.mine-page .mine-danger{padding-block:5px;}}
+@media(prefers-reduced-motion:reduce){.work.mine-page .mine-action > svg{transform:none!important;transition:none!important;}}
+@media(forced-colors:active){.work.mine-page .mine-entry:not(.headProduct){border-color:CanvasText;}}
+/* Draft continuation needs its natural label width, not the short action width. */
+.work.mine-page .mine-actions .mine-draft-continue {
+  width:max-content;
+  flex:0 0 auto;
+  max-width:100%;
+  min-width:0;
+}
+.work.mine-page .mine-draft-continue .mine-draft-label {
+  min-width:0;
+  overflow-wrap:anywhere;
+}
+@media(max-width:600px){
+  .work.mine-page .mine-actions .mine-draft-continue{
+    width:auto;
+    flex:1 1 auto;
+  }
+}

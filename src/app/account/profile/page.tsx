@@ -3,7 +3,7 @@ import { useState } from "react";
 import Link from "@/components/navigation-feedback";
 import { ActivityFeedback } from "@/components/navigation-feedback";
 import { ArrowRight, UserRound, UserRoundPen, Store, Save, ShieldCheck } from "lucide-react";
-import { Photo, makerPortrait } from "@/components/photo";
+import { Photo, makerPortrait, accountPortrait } from "@/components/photo";
 import "./profile.css";
 import { useMarket } from "@/app/providers";
 import {
@@ -115,14 +115,14 @@ function Form() {
         disabled={processing || busy || data.pending.some((p) => p.action.type === "profile")}
       >
         <ActivityFeedback active={processing} label="در حال آماده‌سازی تصویر…"/>
-        <section className="profile-card">
+        <section className="profile-card profile-account-card">
           <div className="profile-card-heading">
             <span><UserRound size={20} aria-hidden="true" /></span>
             <div><h2>اطلاعات حساب</h2><p>نام و تصویر حساب شما</p></div>
           </div>
           <div className={"profile-media" + (photo ? " has-photo" : " no-photo")}>
             {!photo && <div className="profile-avatar">
-              {makerPortrait(undefined, m?.id) ? <Photo photo={makerPortrait(undefined, m?.id)!} width="88" height="88" alt="" /> : <UserRound size={32} aria-hidden="true" />}
+              {accountPortrait(undefined, m?.id, a.id) ? <Photo photo={accountPortrait(undefined, m?.id, a.id)!} width="88" height="88" alt="" /> : <UserRound size={32} aria-hidden="true" />}
             </div>}
             <Images
               label="تصویر حساب"

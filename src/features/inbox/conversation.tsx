@@ -7,7 +7,7 @@ import { SendHorizontal, MessageCircle, PackageCheck, ChevronLeft } from "lucide
 import { Photo } from "@/components/photo";
 import type { Thread } from "@/domain/types";
 import { isOpen } from "@/domain/request";
-import { activity, cardUrl, peer } from "./shared";
+import { activity, cardUrl } from "./shared";
 import { RequestCard } from "./card";
 function useRead(thread: string | undefined, ids: number[]) {
   const { markSeen, busy } = useMarket(),
@@ -120,22 +120,31 @@ export function Conversation({
   return (
     <>
       <div className="entry headProduct conversation-context">
-        {l ? (
-          <Photo photo={l.photos[0]} listingId={l.id} small width="76" height="76" alt="" />
-        ) : (
-          <i aria-label="بدون تصویر">—</i>
-        )}
-        <div className="conversation-identity">
-          <h2>{t ? peer(t, data).name : maker.name}</h2>
+        <div className="conversation-product">
           {l ? (
-            <Link className="conversation-product-link" href={"/listing/?id=" + l.id}><span>{l.title}</span><ChevronLeft size={16} aria-hidden="true"/></Link>
+            <Photo photo={l.photos[0]} listingId={l.id} small width="56" height="56" alt="" />
           ) : (
-            <span>{t!.title} · آگهی حذف شده است</span>
+            <span className="conversation-product-placeholder" aria-label="بدون تصویر">
+              <PackageCheck size={22} aria-hidden="true" />
+            </span>
           )}
-          {l?.status === "unavailable" && <b> · موقتاً ناموجود</b>}
+          <div className="conversation-identity">
+            <span className="conversation-label">محصول مورد گفت‌وگو</span>
+            <h2>
+              {l ? (
+                <Link className="conversation-product-link" href={"/listing/?id=" + l.id}>
+                  <span>{l.title}</span><ChevronLeft size={16} aria-hidden="true" />
+                </Link>
+              ) : (
+                <span>{t!.title}</span>
+              )}
+            </h2>
+            {!l && <small className="conversation-availability">آگهی حذف شده است</small>}
+            {l?.status === "unavailable" && <small className="conversation-availability">موقتاً ناموجود</small>}
+          </div>
         </div>
         {open ? (
-          <Link className="btn conversation-order" href={cardUrl(open)}>
+          <Link className="btn section-link conversation-order" href={cardUrl(open)}>
             <PackageCheck size={18} aria-hidden="true" />
             {buyer ? "مشاهده درخواست باز" : "بررسی درخواست دریافتی"}
           </Link>
@@ -143,7 +152,7 @@ export function Conversation({
           buyer &&
           l?.status === "active" && (
             <Link
-              className="btn conversation-order"
+              className="btn section-link conversation-order"
               href={"/request/?listing=" + l.id}
             >
               <PackageCheck size={18} aria-hidden="true" />
@@ -295,3 +304,4 @@ export function Conversation({
     </>
   );
 }
+

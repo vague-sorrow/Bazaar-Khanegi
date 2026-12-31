@@ -575,7 +575,7 @@ function Form({
                   <p>دستهٔ اصلی یا نام محصول را جست‌وجو کنید.</p>
                 </div>
               </div>
-              <SearchSelect
+              <SearchSelect floating
                 label="دسته و زیردسته *"
                 value={f.leaf ?? ""}
                 options={leafOptions}

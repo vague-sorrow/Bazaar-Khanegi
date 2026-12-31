@@ -1,3 +1,4 @@
+import "./description.css";
 import { Fragment } from "react";
 import { Check, Minus } from "lucide-react";
 import { labels, units } from "@/domain/categories";

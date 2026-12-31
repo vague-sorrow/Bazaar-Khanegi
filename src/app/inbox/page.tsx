@@ -6,7 +6,7 @@ import {
   Repeat2,
   ChevronLeft,
   MessageCircle,
-  UserRound,
+
   Search,
   X,
   Inbox as InboxIcon,
@@ -17,12 +17,13 @@ import { useState } from "react";
 import Link from "@/components/navigation-feedback";
 import { useMarket } from "../providers";
 import { SignIn } from "@/features/listings/controls";
-import { Photo } from "@/components/photo";
+import { Photo, makerPortrait, accountPortrait } from "@/components/photo";
 import { activity, peer, Recovery } from "@/features/inbox/shared";
 import { Conversation } from "@/features/inbox/conversation";
 import { fa, normalize } from "@/domain/format";
 import { isOpen } from "@/domain/request";
 import "./inbox.css";
+import "@/components/workspace-cross-link.css";
 
 type ThreadFilter = "all" | "unread" | "open";
 type ThreadRole = "all" | "buy" | "sell";
@@ -147,7 +148,7 @@ function InboxContent() {
     setFilter("all");
     setQuery("");
   }
-  const controls = (
+  const controls = (compact = false) => (
     <div className="inbox-controls">
       <div className="inbox-role-tabs" role="group" aria-label="نقش در گفتگو">
         {(["all", "buy", "sell"] as ThreadRole[]).map((key) => (
@@ -158,7 +159,7 @@ function InboxContent() {
             onClick={() => setRole(key)}
           >
             {roleLabels[key]}
-            {unreadByRole[key] > 0 && (
+            {!compact && unreadByRole[key] > 0 && (
               <b aria-label={fa(unreadByRole[key]) + " پیام خوانده‌نشده"}>
                 {fa(unreadByRole[key])}
               </b>
@@ -202,7 +203,7 @@ function InboxContent() {
             aria-pressed={filter === key}
             onClick={() => setFilter(key)}
           >
-            {filterLabels[key]} <b aria-hidden="true">{fa(counts[key])}</b>
+            {filterLabels[key]} {!compact && <b aria-hidden="true">{fa(counts[key])}</b>}
             <span className="inbox-sr-only">، {fa(counts[key])} گفتگو</span>
           </button>
         ))}
@@ -212,7 +213,7 @@ function InboxContent() {
       </p>
     </div>
   );
-  const list = (
+  const list = (compact = false) => (
     <>
       <div className="inbox-threads">
         {visibleRows.map(({ t, last, count, person, title, buyer, open }) => (
@@ -230,7 +231,7 @@ function InboxContent() {
               ) : (
                 <i>{person.name[0]}</i>
               )}
-              {count > 0 && <span className="thread-dot" aria-hidden="true" />}
+              {!compact && count > 0 && <span className="thread-dot" aria-hidden="true" />}
             </div>
             <div className="thread-text">
               <div className="thread-top">
@@ -250,14 +251,26 @@ function InboxContent() {
                 {buyer ? "خرید شما" : "فروش شما"}
               </small>
               <div className="thread-bottom">
-                <small className="thread-preview" dir="auto">
-                  {activity(last)} {last.type === "decision" && last.text}
-                </small>
+                {compact && open && last.type === "request" ? (
+                  <small className="thread-preview inbox-open-badge">
+                    <PackageCheck size={15} aria-hidden="true" />
+                    {open.status === "coordination"
+                      ? "هماهنگی سفارش"
+                      : buyer
+                        ? "درخواست ارسال‌شده"
+                        : "درخواست برای بررسی"}
+                    <span className="inbox-sr-only"> {activity(last)}</span>
+                  </small>
+                ) : (
+                  <small className="thread-preview" dir="auto">
+                    {activity(last)} {last.type === "decision" && last.text}
+                  </small>
+                )}
                 {count > 0 && (
-                  <b className="counter">{fa(count)} خوانده‌نشده</b>
+                  <b className="counter">{fa(count)}{compact ? <span className="inbox-sr-only"> خوانده‌نشده</span> : " خوانده‌نشده"}</b>
                 )}
               </div>
-              {open && (
+              {open && !(compact && last.type === "request") && (
                 <div className="inbox-open-badge">
                   <PackageCheck size={15} aria-hidden="true" />
                   {open.status === "coordination"
@@ -322,20 +335,30 @@ function InboxContent() {
         l.makerId !== account.makerId)) &&
     !(id !== null && listing !== null)
   ) {
+    const activeMaker = t ? undefined : data.makers.find((m) => m.id === l?.makerId);
+    const person = t
+      ? peer(t, data)
+      : { name: activeMaker?.name ?? "سازنده", photo: makerPortrait(activeMaker?.photo, activeMaker?.id) };
+    const buying = !t || t.buyerId === account.id;
     return (
       <section className="work chat">
         <div className="rail">
           <div className="inbox-rail-head">
-            <h2>گفت‌وگوها</h2>
-            <span>{fa(rows.length)} گفت‌وگو</span>
-            <Link className="section-link inbox-orders" href="/requests/">
+            <div className="inbox-rail-title">
+              <MessagesSquare size={21} aria-hidden="true" />
+              <div>
+                <h2>گفت‌وگوها</h2>
+                <span>{fa(rows.length)} گفت‌وگو</span>
+              </div>
+            </div>
+            <Link className="section-link inbox-orders workspace-cross-link" href="/requests/">
               <ClipboardList size={18} aria-hidden="true" /> درخواست‌های من
             </Link>
           </div>
           {rows.length ? (
             <>
-              {controls}
-              {list}
+              {controls()}
+              {list()}
             </>
           ) : (
             <p className="rail-empty">
@@ -344,22 +367,38 @@ function InboxContent() {
           )}
         </div>
         <div className="room">
-          <div className="row conversation-toolbar">
-            <Back fallback="/inbox/" />
-            <span className="conversation-account">
-              <UserRound size={16} aria-hidden="true" />
-              {account.displayName}
-            </span>
-            <Link
-              href={
-                "/login/?intent=inbox" +
-                (t
-                  ? "&thread=" + t.id + (request ? "&request=" + request : "")
-                  : "")
-              }
-            >
-              <Repeat2 size={16} aria-hidden="true" /> تغییر حساب
-            </Link>
+          <div className="conversation-toolbar">
+            <div className="conversation-participant">
+              <span className="conversation-peer-avatar" aria-hidden="true">
+                {person.photo ? (
+                  <Photo photo={person.photo} alt="" width="48" height="48" />
+                ) : (
+                  <i>{person.name[0]}</i>
+                )}
+              </span>
+              <div>
+                <strong>{person.name}</strong>
+                <small>{buying ? "گفت‌وگوی خرید" : "گفت‌وگوی فروش"}</small>
+              </div>
+            </div>
+            <div className="conversation-toolbar-actions">
+              <Back fallback="/inbox/" />
+              <Link
+                className="section-link conversation-switch"
+                href={
+                  "/login/?intent=inbox" +
+                  (t
+                    ? "&thread=" + t.id + (request ? "&request=" + request : "")
+                    : "")
+                }
+              >
+                <Repeat2 size={18} aria-hidden="true" />
+                <span className="conversation-switch-label">
+                  <span>تغییر حساب</span>
+                  <small>حساب شما: {account.displayName}</small>
+                </span>
+              </Link>
+            </div>
           </div>
           <Conversation
             key={
@@ -374,41 +413,45 @@ function InboxContent() {
     );
   }
   return (
-    <section className="inbox-hub">
-      <div className="inbox-heading">
-        <div>
-          <h1>گفت‌وگوها</h1>
-        </div>
-        <Link className="section-link inbox-orders" href="/requests/">
-          <ClipboardList size={19} aria-hidden="true" /> درخواست‌های من
-        </Link>
-      </div>
+    <section className="inbox-hub inbox-modern">
       <div className="inbox-list-panel">
-        <div className="inbox-list-head">
+        <div className="inbox-heading">
           <div className="inbox-list-identity">
-            <MessagesSquare aria-hidden="true" />
+            <span className="inbox-account-avatar" aria-hidden="true">
+              {accountPortrait(account.photo, account.makerId, account.id) ? (
+                <Photo photo={accountPortrait(account.photo, account.makerId, account.id)!} alt="" width="50" height="50" />
+              ) : (
+                <i>{account.displayName[0]}</i>
+              )}
+            </span>
             <div>
-              <strong>{account.displayName}</strong>
+              <h1>گفت‌وگوها</h1>
               <small>
-                {fa(rows.length)} گفت‌وگو
-                {data.unread.length
-                  ? " · " + fa(data.unread.length) + " خوانده‌نشده"
-                  : ""}
+                <b>{account.displayName}</b> · {fa(rows.length)} گفت‌وگو
+                {data.unread.length > 0 && (
+                  <span className="inbox-unread-summary"> · {fa(data.unread.length)} خوانده‌نشده</span>
+                )}
               </small>
             </div>
           </div>
-          <Link className="section-link" href="/login/?intent=inbox">
-            <Repeat2 size={16} aria-hidden="true" /> تغییر حساب
-          </Link>
+          <div className="inbox-heading-actions">
+            <Link className="section-link inbox-orders workspace-cross-link" href="/requests/">
+              <ClipboardList size={18} aria-hidden="true" /> درخواست‌های من
+            </Link>
+            <Link className="section-link inbox-account-switch" href="/login/?intent=inbox">
+              <Repeat2 size={18} aria-hidden="true" /> تغییر حساب
+            </Link>
+          </div>
         </div>
+
         <Recovery />
         {(id !== null || listing !== null || request !== null) && (
           <p role="alert">این مورد در این حساب در دسترس نیست.</p>
         )}
         {rows.length ? (
           <>
-            {controls}
-            {list}
+            {controls(true)}
+            {list(true)}
           </>
         ) : (
           empty
@@ -417,3 +460,6 @@ function InboxContent() {
     </section>
   );
 }
+
+
+

@@ -23,7 +23,7 @@ for(const width of widths.length?widths:[320,390,768,1440]){
    await page.evaluate(()=>window.scrollTo(0,0)); await page.screenshot({path:path.join(dir,width+"-"+name+".png"),animations:"disabled",fullPage:full});
    results.push({width,name,route,url:page.url().replace(base,""),...metrics,errors:troubles.splice(0)});
  }catch(e){results.push({width,name,route,error:String(e),errors:troubles.splice(0)});await page.screenshot({path:path.join(dir,width+"-"+name+"-error.png"),animations:"disabled"}).catch(()=>{});}};
- const login=async id=>{await go("/login/");await page.getByRole("button",{name:new RegExp(id)}).click();await page.waitForURL(/account\//,{timeout:8000});};
+ const login=async id=>{await go("/login/");const toggle=page.getByRole("button",{name:/امتحان امکانات/});if(await toggle.getAttribute("aria-expanded")!=="true")await toggle.click();await page.getByTestId("demo-account-"+id).click();await page.waitForURL(/account\//,{timeout:8000});};
  await cap("home","/",".hero",true);
  await cap("catalog","/browse/",".products");
  await cap("category-results","/browse/?category=art",".products");
@@ -31,7 +31,7 @@ for(const width of widths.length?widths:[320,390,768,1440]){
  await cap("makers","/makers/",".maker-spot",true);
  await cap("maker","/maker/?id=M01",".maker-profile",true);
  await cap("listing","/listing/?id=L05",".detail",true);
- await cap("login","/login/",".account-choice",true);
+ await cap("login","/login/",".auth-form-card",true);
  try{await page.getByRole("button",{name:"ثبت‌نام",exact:true}).click();await page.locator(".auth-fields").waitFor({state:"visible"});await page.screenshot({path:path.join(dir,width+"-signup.png"),animations:"disabled",fullPage:true});}catch(e){results.push({width,name:"signup",error:String(e)});}
  await cap("support-guest","/support/",".support-faq-list",true);
  await cap("saved-guest","/saved/",".empty-state");

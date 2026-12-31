@@ -54,8 +54,8 @@ export default function Mine() {
                 </div>
               </div>
               <div className="actions mine-actions">
-                <Link className="btn mine-action" href={d.listingId ? "/edit/?id=" + d.listingId : "/publish/?draft=" + d.id}>
-                  <Pencil aria-hidden="true" /> ادامه پیش‌نویس
+                <Link className="btn mine-action mine-draft-continue" href={d.listingId ? "/edit/?id=" + d.listingId : "/publish/?draft=" + d.id}>
+                  <Pencil aria-hidden="true" /> <span className="mine-draft-label">ادامه پیش‌نویس</span>
                 </Link>
                 <button className="mine-danger" disabled={busy} onClick={() => {
                   if (confirm("پیش‌نویس حذف شود؟ آگهی منتشرشده تغییر نمی‌کند."))

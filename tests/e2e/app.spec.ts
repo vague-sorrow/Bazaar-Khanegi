@@ -13,6 +13,11 @@ const mime: Record<string, string> = {
   ".png": "image/png",
   ".ico": "image/x-icon",
 };
+async function chooseDemo(page: import("@playwright/test").Page, id: string) {
+  const toggle = page.getByRole("button", { name: /امتحان امکانات/ });
+  if ((await toggle.getAttribute("aria-expanded")) !== "true") await toggle.click();
+  await page.getByTestId("demo-account-" + id).click();
+}
 const test = base.extend({
   baseURL: async ({}, use) => {
     const root = path.resolve("out") + path.sep;
@@ -59,7 +64,7 @@ const test = base.extend({
         addr = server.address();
         break;
       } catch (error) {
-        if ((error as NodeJS.ErrnoException).code !== "EADDRINUSE") throw error;
+        if (!["EADDRINUSE","EACCES"].includes((error as NodeJS.ErrnoException).code || "")) throw error;
       }
     }
     if (!addr || typeof addr === "string")
@@ -91,7 +96,7 @@ test("DEMO-01 and 02 entry, owner check and private saved products", async ({
     page.getByRole("button", { name: "حذف از ذخیره‌ها" }),
   ).toBeVisible();
   await page.getByRole("link", { name: "درخواست سفارش" }).click();
-  await page.getByRole("button", { name: /A01/ }).click();
+  await chooseDemo(page, "A01");
   await expect(page.getByLabel("مقدار")).toBeVisible();
   await page.reload();
   await page.getByRole("link", { name: "ذخیره‌ها" }).click();
@@ -100,7 +105,7 @@ test("DEMO-01 and 02 entry, owner check and private saved products", async ({
   await second.goto("/saved/");
   await expect(second.getByText("هنوز محصولی ذخیره نکرده‌اید")).toBeVisible();
   await page.goto("/login/?intent=request&id=L05");
-  await page.getByRole("button", { name: /A02/ }).click();
+  await chooseDemo(page, "A02");
   await expect(page.locator("#L05")).toBeVisible();
   await page.goto("/listing/?id=L21");
   await expect(
@@ -191,7 +196,7 @@ test("unknown, unavailable, invalid intent, A03", async ({ page }) => {
   await page.goto("/login/?intent=https://example.com");
   await expect(page.getByText(/مقصد معتبر نیست/)).toBeVisible();
   await page.goto("/login/");
-  await page.getByRole("button", { name: /A03/ }).click();
+  await chooseDemo(page, "A03");
   await expect(page.getByText("هنوز آگهی ندارید")).toBeVisible();
 });
 for (const width of [320, 390, 768, 1024, 1440]) {
@@ -239,7 +244,7 @@ test("same-account tabs refresh, different sessions stay independent", async ({
   const other = await context.newPage();
   for (const tab of [page, other]) {
     await tab.goto("/login/");
-    await tab.getByRole("button", { name: /A01/ }).click();
+    await chooseDemo(tab, "A01");
     await expect(tab.getByRole("button", { name: "خروج" })).toBeVisible();
   }
   await other.goto("/saved/");
@@ -248,7 +253,7 @@ test("same-account tabs refresh, different sessions stay independent", async ({
   await page.locator(".detail .save").click();
   await expect(other.locator("#card-L21")).toBeVisible();
   await page.goto("/login/");
-  await page.getByRole("button", { name: /A03/ }).click();
+  await chooseDemo(page, "A03");
   await expect(page.getByText("هنوز آگهی ندارید")).toBeVisible();
   await other.reload();
   await expect(other.locator("#card-L21")).toBeVisible();
@@ -315,8 +320,8 @@ test("failed login merge keeps both collections and retries in the same flow", a
       return put.apply(this, args);
     };
   });
-  await page.getByRole("button", { name: /A01/ }).click();
-  await expect(page.getByText(/اقدام ناتمام/)).toBeVisible();
+  await chooseDemo(page, "A01");
+  await expect(page.getByText(/ورود ناتمام/)).toBeVisible();
   await page.reload();
   await page.getByRole("button", { name: "تلاش دوباره" }).click();
   await expect(page).toHaveURL(/request\/\?listing=L05$/);
@@ -381,7 +386,7 @@ test("guest publish, restore step, cover, preview, first publication and edit", 
   page,
 }) => {
   await page.goto("/login/?intent=publish");
-  await page.getByRole("button", { name: /A03/ }).click();
+  await chooseDemo(page, "A03");
   await expect(page).toHaveURL(/publish\/$/);
   await chooseListingLeaf(page, "textile.bag");
   await page
@@ -426,10 +431,10 @@ test("profile link and private edit login, management, pause and delete", async 
   });
   await page.goto("/edit/?id=L05");
   await page.getByRole("link", { name: "انتخاب حساب" }).click();
-  await page.getByRole("button", { name: /A01/ }).click();
+  await chooseDemo(page, "A01");
   await expect(page.getByText(/در دسترس شما نیست/)).toBeVisible();
   await page.goto("/login/");
-  await page.getByRole("button", { name: /A02/ }).click();
+  await chooseDemo(page, "A02");
   await page.getByRole("link", { name: "ویرایش پروفایل" }).click();
   await page.locator("#name").fill("نام تازه");
   await page.locator("#makerCity").fill("ساری");
@@ -469,7 +474,7 @@ test("two edit tabs keep the second input and stop stale saves", async ({
   const other = await context.newPage();
   for (const p of [page, other]) {
     await p.goto("/login/?intent=edit&id=L05");
-    await p.getByRole("button", { name: /A02/ }).click();
+    await chooseDemo(p, "A02");
     await expect(p).toHaveURL(/edit\/\?id=L05$/);
     if (p === page)
       await p.getByRole("button", { name: "ادامه", exact: true }).click();
@@ -489,7 +494,7 @@ test("image errors keep valid files, keyboard cover removal, six cap and categor
   page,
 }) => {
   await page.goto("/login/?intent=publish");
-  await page.getByRole("button", { name: /A03/ }).click();
+  await chooseDemo(page, "A03");
   await chooseListingLeaf(page, "textile.clothing");
   const good = await readFile("public/photos/1-sm.webp");
   await page.locator("#photos").setInputFiles([
@@ -526,7 +531,7 @@ test("unknown edit result locks resubmit, recovers unseen receipt after refresh"
   page,
 }) => {
   await page.goto("/login/?intent=edit&id=L05");
-  await page.getByRole("button", { name: /A02/ }).click();
+  await chooseDemo(page, "A02");
   for (let i = 0; i < 2; i++)
     await page.getByRole("button", { name: "ادامه", exact: true }).click();
   await expect(
@@ -560,7 +565,7 @@ test("unknown edit result locks resubmit, recovers unseen receipt after refresh"
 });
 test("phase three routes fit five widths", async ({ page }, info) => {
   await page.goto("/login/");
-  await page.getByRole("button", { name: /A02/ }).click();
+  await chooseDemo(page, "A02");
   await expect(page.getByRole("button", { name: "خروج" })).toBeVisible();
   for (const route of [
     "/mine/",
@@ -600,7 +605,7 @@ test("consumed draft stays readable in other tab without resurrection", async ({
   const other = await context.newPage();
   for (const tab of [page, other]) {
     await tab.goto("/login/?intent=edit&id=L05");
-    await tab.getByRole("button", { name: /A02/ }).click();
+    await chooseDemo(tab, "A02");
     if (tab === page)
       await tab.getByRole("button", { name: "ادامه", exact: true }).click();
     await expect(tab.locator("#title")).toHaveValue("شیرینی گردویی");
@@ -622,7 +627,7 @@ test("failed intent and failed publication keep the same edit, retry once after 
   page,
 }) => {
   await page.goto("/login/?intent=edit&id=L05");
-  await page.getByRole("button", { name: /A02/ }).click();
+  await chooseDemo(page, "A02");
   await page.getByRole("button", { name: "ادامه", exact: true }).click();
   await page.locator("#title").fill("ویرایش پس از خطا");
   await page.getByRole("button", { name: "ادامه", exact: true }).click();
@@ -659,7 +664,7 @@ test("browser decodes 16MP at 5 MiB, rejects larger inputs individually and pers
   page,
 }) => {
   await page.goto("/login/?intent=publish");
-  await page.getByRole("button", { name: /A03/ }).click();
+  await chooseDemo(page, "A03");
   await page.locator("#photos").evaluate(async (el) => {
     const canvas = document.createElement("canvas");
     const transfer = new DataTransfer();
@@ -707,14 +712,14 @@ test("account switch hides draft and login restores only its authorized owner", 
   page,
 }) => {
   await page.goto("/login/?intent=publish");
-  await page.getByRole("button", { name: /A03/ }).click();
+  await chooseDemo(page, "A03");
   await chooseListingLeaf(page, "toy.knit");
   await expect(
     page.getByText("پیش‌نویس ذخیره شد", { exact: true }),
   ).toBeVisible();
   const url = page.url();
   await page.goto("/login/");
-  await page.getByRole("button", { name: /A02/ }).click();
+  await chooseDemo(page, "A02");
   await expect(page.getByRole("button", { name: "خروج" })).toBeVisible();
   await page.goto(url);
   await expect(page.getByText(/در دسترس شما نیست/)).toBeVisible();
@@ -724,7 +729,7 @@ test("account switch hides draft and login restores only its authorized owner", 
   await expect(page.getByRole("link", { name: "انتخاب حساب" })).toBeVisible();
   await page.goto(url);
   await page.getByRole("link", { name: "انتخاب حساب" }).click();
-  await page.getByRole("button", { name: /A03/ }).click();
+  await chooseDemo(page, "A03");
   await expect(page).toHaveURL(url);
   await expect(page.locator("#leaf")).toHaveAttribute("data-value", "toy.knit");
 });
@@ -737,7 +742,7 @@ test("DEMO-01 request, coordination, acceptance, outsider and responsive history
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/listing/?id=L05");
   await page.getByRole("link", { name: "درخواست سفارش" }).click();
-  await page.getByRole("button", { name: /A01/ }).click();
+  await chooseDemo(page, "A01");
   await page.getByLabel("مقدار").fill("۲");
   await page.screenshot({
     path: info.outputPath("request.png"),
@@ -750,7 +755,7 @@ test("DEMO-01 request, coordination, acceptance, outsider and responsive history
   const url = page.url();
   await page.getByLabel("متن پیام").fill("پیش‌نویس خصوصی");
   await page.getByText("تغییر حساب").click();
-  await page.getByRole("button", { name: /A02/ }).click();
+  await chooseDemo(page, "A02");
   await expect(page.getByLabel("متن پیام")).toHaveValue("");
   const ask = page.getByRole("button", { name: "هماهنگی بیشتر" });
   await ask.click();
@@ -788,7 +793,7 @@ test("DEMO-01 request, coordination, acceptance, outsider and responsive history
       });
   }
   await page.getByText("تغییر حساب").click();
-  await page.getByRole("button", { name: /A03/ }).click();
+  await chooseDemo(page, "A03");
   await expect(page.getByText("هنوز گفت‌وگویی ندارید.")).toBeVisible();
   await page.goto(url);
   await expect(page.getByText("هنوز گفت‌وگویی ندارید.")).toBeVisible();
@@ -805,7 +810,7 @@ test("DEMO-02 gift and custom discovery, editable message, request, inbox and re
   await expect(page.locator("article")).toHaveCount(2);
   await page.locator("#card-L21").click();
   await page.getByRole("link", { name: "گفت‌وگو با سازنده" }).click();
-  await page.getByRole("button", { name: /A02/ }).click();
+  await chooseDemo(page, "A02");
   await page.getByText("زمان تحویل چقدره؟").click();
   await page.getByLabel("متن پیام").fill("جلد آبی دارید؟");
   await page.getByRole("button", { name: "ارسال", exact: true }).click();
@@ -826,7 +831,7 @@ test("DEMO-02 gift and custom discovery, editable message, request, inbox and re
   await page.locator(".threadRow").click();
   await expect(page.locator(".order")).toBeFocused();
   await page.goto("/login/?intent=inbox");
-  await page.getByRole("button", { name: /A01/ }).click();
+  await chooseDemo(page, "A01");
   await expect(page.locator(".threadRow")).toHaveCount(1);
   await expect(page.locator(".threadRow")).toContainText("۲ خوانده‌نشده");
   await page.locator(".threadRow").click();
@@ -839,7 +844,7 @@ test("DEMO-02 gift and custom discovery, editable message, request, inbox and re
   await page.getByRole("button", { name: "ارسال", exact: true }).click();
   await expect(page.locator(".bubble")).toHaveCount(3);
   await page.getByText("تغییر حساب").click();
-  await page.getByRole("button", { name: /A02/ }).click();
+  await chooseDemo(page, "A02");
   await expect(
     page.locator(".timeline").getByText("بله، آبی داریم."),
   ).toBeVisible();
@@ -850,7 +855,7 @@ test("DEMO-04 ceramic vase first publication persists 73 listings and 19 makers"
   page,
 }) => {
   await page.goto("/login/?intent=publish");
-  await page.getByRole("button", { name: /A03/ }).click();
+  await chooseDemo(page, "A03");
   await chooseListingLeaf(page, "decor.ceramic");
   await page.locator("#photos").setInputFiles("public/photos/4-sm.webp");
   const next = page.getByRole("button", { name: "ادامه", exact: true });
@@ -896,14 +901,14 @@ test("two tabs: stale cancellation, paused listing, rejection, deletion and priv
   context,
 }) => {
   await page.goto("/login/?intent=request&id=L05");
-  await page.getByRole("button", { name: /A01/ }).click();
+  await chooseDemo(page, "A01");
   await page.getByLabel("مقدار").fill("2");
   await page.getByText("مرور درخواست").click();
   await page.getByText("ثبت درخواست سفارش").click();
   await page.getByRole("button", { name: "لغو درخواست" }).click();
   const seller = await context.newPage();
   await seller.goto("/login/?intent=mine");
-  await seller.getByRole("button", { name: /A02/ }).click();
+  await chooseDemo(seller, "A02");
   const row = seller.locator("#L05");
   await expect(row.getByText("حذف آگهی")).toHaveCount(0);
   await row.getByText("توقف عرضه").click();
@@ -942,7 +947,7 @@ test("offscreen, hidden and unfocused events remain unread until visible, failed
   context,
 }) => {
   await page.goto("/login/?intent=chat&id=L05");
-  await page.getByRole("button", { name: /A01/ }).click();
+  await chooseDemo(page, "A01");
   const send = async (text: string) => {
     await page.getByLabel("متن پیام").fill(text);
     await page.getByRole("button", { name: "ارسال", exact: true }).click();
@@ -953,7 +958,7 @@ test("offscreen, hidden and unfocused events remain unread until visible, failed
   const viewer = await context.newPage();
   await viewer.setViewportSize({ width: 390, height: 650 });
   await viewer.goto("/login/?intent=inbox");
-  await viewer.getByRole("button", { name: /A02/ }).click();
+  await chooseDemo(viewer, "A02");
   await expect(viewer.locator(".threadRow")).toContainText("۱ خوانده‌نشده");
   await viewer.evaluate(() => {
     Object.defineProperty(document, "visibilityState", {
@@ -1010,7 +1015,7 @@ test("unknown request result resumes the original card after reload", async ({
   page,
 }) => {
   await page.goto("/login/?intent=request&id=L05");
-  await page.getByRole("button", { name: /A01/ }).click();
+  await chooseDemo(page, "A01");
   await page.getByLabel("مقدار").fill("2");
   await page.getByText("مرور درخواست").click();
   await page.evaluate(() => {
@@ -1041,7 +1046,7 @@ test("mobile navigation identifies current inbox, requests and account", async (
 }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/login/?intent=inbox");
-  await page.getByRole("button", { name: /A01/ }).click();
+  await chooseDemo(page, "A01");
   const active = page.locator('.mobile [aria-current="page"]');
   await expect(active).toHaveAttribute("href", "/inbox/");
   await expect(active).toHaveCount(1);
@@ -1286,7 +1291,7 @@ test("polish: readable category, local filename and profile upload at 200%", asy
 }) => {
   await page.setViewportSize({ width: 320, height: 640 });
   await page.goto("/login/?intent=publish");
-  await page.getByRole("button", { name: /A03/ }).click();
+  await chooseDemo(page, "A03");
   await chooseListingLeaf(page, "art.stationery");
   await page.evaluate(() => (document.documentElement.style.fontSize = "200%"));
   await expect(page.locator("#leaf")).toContainText("دفتر و کارت");
@@ -1325,7 +1330,7 @@ test("polish: bilingual order note follows its first word in review", async ({
 }) => {
   await page.goto("/listing/?id=L05");
   await page.getByRole("link", { name: "درخواست سفارش" }).click();
-  await page.getByRole("button", { name: /A01/ }).click();
+  await chooseDemo(page, "A01");
   await page.getByLabel("مقدار").fill("۲");
   const note = page.getByLabel(/یادداشت/);
   await note.fill("ABC 123 تهران");
@@ -1413,8 +1418,8 @@ for (const width of [320, 390, 768, 1024, 1440]) {
     await page.goto("/listing/?id=L05");
     await capture("detail", ".detail");
     await page.getByRole("link", { name: "درخواست سفارش" }).click();
-    await capture("login", ".account-choice");
-    await page.getByRole("button", { name: /A01/ }).click();
+    await capture("login", ".auth-form-card");
+    await chooseDemo(page, "A01");
     await page.getByLabel("مقدار").fill("۲");
     await capture("request", ".orderForm");
     await page.getByRole("button", { name: "مرور درخواست" }).click();
@@ -1510,13 +1515,13 @@ test("responsive QA: long bilingual conversation and keyboard save under forced 
   await expect(save).toHaveAttribute("aria-pressed", "true");
   await expect(page).toHaveURL(/listing/);
   await page.getByRole("link", { name: "گفت‌وگو با سازنده" }).click();
-  await page.getByRole("button", { name: /A02/ }).click();
+  await chooseDemo(page, "A02");
   const message = "ABC" + "123456".repeat(30) + " تهران";
   await page.getByLabel("متن پیام").fill(message);
   await page.getByRole("button", { name: "ارسال", exact: true }).click();
   await expect(page.locator(".bubble")).toContainText(message);
   await page.goto("/login/?intent=inbox");
-  await page.getByRole("button", { name: /A01/ }).click();
+  await chooseDemo(page, "A01");
   await page.locator(".threadRow").click();
   for (const width of [320, 1440]) {
     await page.setViewportSize({ width, height: 740 });
@@ -1533,7 +1538,7 @@ test("account hub responsive identity and personal actions", async ({
   await page.goto("/account/");
   await expect(page.locator(".account-hub")).toBeVisible();
   await page.getByRole("link", { name: "انتخاب حساب", exact: true }).click();
-  await page.getByRole("button", { name: /A01/ }).click();
+  await chooseDemo(page, "A01");
   for (const width of [320, 390, 768, 1440]) {
     await page.setViewportSize({ width, height: 820 });
     await expect(page.locator(".account-hero")).toContainText("نازنین");
@@ -1558,7 +1563,7 @@ test("inbox responsive conversation preview and clear composer", async ({
   page,
 }) => {
   await page.goto("/login/?intent=inbox");
-  await page.getByRole("button", { name: /A02/ }).click();
+  await chooseDemo(page, "A02");
   await expect(page.locator(".inbox-empty")).toBeVisible();
   await page.goto("/inbox/?listing=L21");
   await page.getByLabel("متن پیام").fill("سلام، موجود است؟");
@@ -1711,7 +1716,7 @@ test("dashboard tasks are account-specific and link to the correct request", asy
 }) => {
   await page.goto("/listing/?id=L05");
   await page.getByRole("link", { name: "درخواست سفارش" }).click();
-  await page.getByRole("button", { name: /A01/ }).click();
+  await chooseDemo(page, "A01");
   await page.getByLabel("مقدار").fill("۲");
   await page.getByRole("button", { name: "مرور درخواست" }).click();
   await page.getByRole("button", { name: "ثبت درخواست سفارش" }).click();
@@ -1726,7 +1731,7 @@ test("dashboard tasks are account-specific and link to the correct request", asy
   ).toContainText("۰");
   await expect(page.locator(".dashboard-order")).toHaveCount(1);
   await page.goto("/login/?intent=account");
-  await page.getByRole("button", { name: /A02/ }).click();
+  await chooseDemo(page, "A02");
   await expect(
     metrics.filter({ hasText: "درخواست دریافتی باز" }),
   ).toContainText("۱");
@@ -1747,7 +1752,7 @@ test("dashboard tasks are account-specific and link to the correct request", asy
   await page.locator(".dashboard-order").click();
   await expect(page.locator(".order")).toBeFocused();
   await page.goto("/login/?intent=account");
-  await page.getByRole("button", { name: /A03/ }).click();
+  await chooseDemo(page, "A03");
   await expect(page.locator(".dashboard-order")).toHaveCount(0);
   await expect(
     metrics.filter({ hasText: "درخواست دریافتی باز" }),
@@ -1759,7 +1764,7 @@ test("dashboard tasks are account-specific and link to the correct request", asy
 
 test("inbox search filters and role-aware quick replies", async ({ page }) => {
   await page.goto("/login/?intent=inbox");
-  await page.getByRole("button", { name: /A02/ }).click();
+  await chooseDemo(page, "A02");
   await expect(page).toHaveURL(/inbox\/$/);
   for (const [id, message] of [
     ["L21", "جلد آبی سفارشی"],
@@ -1783,7 +1788,7 @@ test("inbox search filters and role-aware quick replies", async ({ page }) => {
   await page.goto("/inbox/?filter=unread");
   await expect(page.locator(".threadRow")).toHaveCount(0);
   await page.goto("/login/?intent=inbox");
-  await page.getByRole("button", { name: /A01/ }).click();
+  await chooseDemo(page, "A01");
   await expect(page).toHaveURL(/inbox\/$/);
   await page.goto("/inbox/?filter=unread");
   await expect(page.locator(".threadRow")).toHaveCount(1);
@@ -1852,7 +1857,7 @@ test("active personal navigation has the same pill on account saved and inbox", 
   await page.emulateMedia({reducedMotion:"reduce"});
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/login/?intent=account");
-  await page.getByRole("button", { name: /A01/ }).click();
+  await chooseDemo(page, "A01");
   const nav = page.locator(".toolbar a[aria-current=page]");
   await expect(nav).toHaveCount(1);
   const style = () =>
@@ -1880,7 +1885,7 @@ test("one account separates buying and selling messages without hiding other wor
   page,
 }) => {
   await page.goto("/login/?intent=inbox");
-  await page.getByRole("button", { name: /A02/ }).click();
+  await chooseDemo(page, "A02");
   await expect(page).toHaveURL(/inbox\/$/);
   for (const id of ["L21", "L09"]) {
     await page.goto("/inbox/?listing=" + id);
@@ -1889,7 +1894,7 @@ test("one account separates buying and selling messages without hiding other wor
     await expect(page.locator(".bubble")).toHaveCount(1);
   }
   await page.goto("/login/?intent=inbox");
-  await page.getByRole("button", { name: /A01/ }).click();
+  await chooseDemo(page, "A01");
   await expect(page).toHaveURL(/inbox\/$/);
   await page.goto("/inbox/?listing=L05");
   await page.getByLabel("متن پیام").fill("پیام خریدار");
@@ -2291,18 +2296,18 @@ test("confirmed-order sort reflects acceptance without disclosing anyone's reque
   const url = "/listing/?id=L21";
   await page.goto(url);
   await page.getByRole("link", { name: "درخواست سفارش" }).click();
-  await page.getByRole("button", { name: /A02/ }).click();
+  await chooseDemo(page, "A02");
   await page.getByLabel("مقدار").fill("۱");
   await page.getByRole("button", { name: "مرور درخواست" }).click();
   await page.getByRole("button", { name: "ثبت درخواست سفارش" }).click();
   await expect(page.getByText("در انتظار بررسی")).toBeVisible();
   await page.getByText("تغییر حساب").click();
-  await page.getByRole("button", { name: /A01/ }).click();
+  await chooseDemo(page, "A01");
   await page.getByRole("button", { name: "پذیرش درخواست" }).click();
   await page.getByRole("dialog").getByText("تأیید").click();
   await expect(page.getByText("پذیرفته‌شده", { exact: true })).toBeVisible();
   await page.goto("/login/?intent=account");
-  await page.getByRole("button", { name: /A03/ }).click();
+  await chooseDemo(page, "A03");
   await expect(page).toHaveURL(/account/);
   await page.goto("/browse/?sort=ordered");
   await expect(
@@ -2631,7 +2636,7 @@ test("support FAQ and local tickets are reachable, persistent and account isolat
     page.locator(".support-faq-list details").first(),
   ).toHaveAttribute("open", "");
   await page.getByRole("link", { name: "ورود به حساب" }).click();
-  await page.getByRole("button", { name: /A01/ }).click();
+  await chooseDemo(page, "A01");
   await expect(page).toHaveURL(/account\/$/);
   await expect(page.getByRole("button", {name:"خروج"})).toBeVisible();
   await page.goto("/support/");
@@ -2651,7 +2656,7 @@ test("support FAQ and local tickets are reachable, persistent and account isolat
     page.getByText("ایراد ذخیره محصول", { exact: true }),
   ).toBeVisible();
   await page.goto("/login/");
-  await page.getByRole("button", { name: /A02/ }).click();
+  await chooseDemo(page, "A02");
   await expect(page).toHaveURL(/account\/$/);
   await expect(page.getByRole("button", {name:"خروج"})).toBeVisible();
   await page.goto("/support/");
@@ -2717,7 +2722,7 @@ test("expanded maker photos, new catalog images and brand mark are rendered", as
 test("sample conversations and requests are visible only to their two example accounts", async ({page}) => {
   for (const id of ["A10","A11"]) {
     await page.goto("/login/?intent=inbox");
-    await page.getByRole("button",{name:new RegExp(id)}).click();
+    await chooseDemo(page, id);
     await expect(page).toHaveURL(/inbox\/$/);
     await expect(page.locator(".threadRow")).toHaveCount(4);
     await expect(page.locator(".inbox-open-badge")).toHaveCount(2);
@@ -2733,7 +2738,7 @@ test("sample conversations and requests are visible only to their two example ac
     }
   }
   await page.goto("/login/?intent=inbox");
-  await page.getByRole("button",{name:/A01/}).click();
+  await chooseDemo(page, "A01");
   await expect(page).toHaveURL(/inbox\/$/);
   await expect(page.locator(".threadRow")).toHaveCount(0);
   for(const role of ["sent","received"]){
@@ -2798,7 +2803,7 @@ test("home support card is reachable on narrow and wide screens", async ({ page 
 
 test("numeric amount and order fields display Persian digits for Latin or Arabic input", async ({page}) => {
   await page.goto("/login/");
-  await page.getByRole("button",{name:/A02/}).click();
+  await chooseDemo(page, "A02");
   await expect(page).toHaveURL(/account\//);
   await page.goto("/edit/?id=L05");
   await page.getByRole("button",{name:"ادامه",exact:true}).click();
@@ -2856,7 +2861,7 @@ test("catalog toolbar keeps desktop controls on one row and mobile controls edge
 test("searchable picker pointer hover preserves manual scroll and keyboard navigation", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/login/?intent=publish");
-  await page.getByRole("button", { name: /A01/ }).click();
+  await chooseDemo(page, "A01");
   await page.locator("#leaf").click();
   const list = page.locator(".search-select-options");
   await expect(list).toBeVisible();
@@ -2883,7 +2888,7 @@ test("searchable picker pointer hover preserves manual scroll and keyboard navig
 test("six fixed photo slots and validated clickable wizard stages", async ({ page }) => {
   await page.setViewportSize({width: 1440, height: 900});
   await page.goto("/login/?intent=publish");
-  await page.getByRole("button", {name:/A03/}).click();
+  await chooseDemo(page, "A03");
   const stages=page.locator(".editor-step-link");
   await expect(page.locator(".photo-slot-empty")).toHaveCount(6);
   await expect(stages.nth(2)).toBeDisabled();
@@ -2992,7 +2997,7 @@ test("directory searches match categories and makers and align with their first 
       const grid=(await page.locator(route==="/categories/"?".category-directory-grid":".maker-spot-grid.expanded").boundingBox())!;
       expect(Math.abs(frame.x-grid.x)).toBeLessThanOrEqual(1);
       expect(Math.abs(frame.width-grid.width)).toBeLessThanOrEqual(1);
-      if(width>=768)expect(Math.abs(box.x-card.x)).toBeLessThanOrEqual(1);
+      if(width>=768){const edge=route==="/categories/"?(await page.locator(".category-card-photo").first().boundingBox())!:card;expect(Math.abs(box.x-edge.x)).toBeLessThanOrEqual(1);}
       else {expect(box.x).toBeGreaterThanOrEqual(card.x);expect(box.x+box.width).toBeLessThanOrEqual(card.x+card.width);}
 
       const actions=page.locator(".directory-actions > a");
@@ -3029,7 +3034,7 @@ test("sample product covers and all maker portraits are distinct and readable",a
 
 test("request receipt and photo capacity preserve clear responsive hierarchy",async({page})=>{
   await page.goto("/login/?intent=account");
-  await page.getByRole("button",{name:/A10/}).click();
+  await chooseDemo(page, "A10");
   await expect(page).toHaveURL(/\/account\/$/);
   await page.goto("/requests/?view=sent");
   await page.locator(".requests-row").first().click();
@@ -3073,7 +3078,7 @@ test("editorial hero and unified desktop search keep header navigation usable", 
 test("listing wizard is compact and exposes actionable validation", async ({ page }) => {
   await page.setViewportSize({width: 1440,height:900});
   await page.goto("/login/?intent=publish");
-  await page.getByRole("button", {name:/A01/}).click();
+  await chooseDemo(page, "A01");
   const editor=page.locator(".listing-editor");
   await expect(editor).toBeVisible();
   expect((await editor.boundingBox())!.width).toBeLessThanOrEqual(800);
@@ -3201,7 +3206,7 @@ test("editorial product cards share borderless photo-led design across destinati
     expect(await first.evaluate(el=>el.scrollWidth<=el.clientWidth+1)).toBe(true);
   }
 });
-test("product cards respond softly without underlining or shifting layout",async({page})=>{
+test("product cards respond softly without title underlining or shifting layout",async({page})=>{
   await page.setViewportSize({width:1440,height:900});
   for(const route of ["/","/browse/","/browse/?category=food","/maker/?id=M01"]){
     await page.goto(route);
@@ -3220,7 +3225,8 @@ test("product cards respond softly without underlining or shifting layout",async
     const hovered=await card.boundingBox();
     expect(Math.abs(hovered!.y-box!.y)).toBeLessThan(1);
     await card.locator(".card-maker").hover();
-    await expect(card.locator(".maker-name")).toHaveCSS("text-decoration-line","none");
+    await expect(card.locator(".maker-name")).toHaveCSS("text-decoration-line","underline");
+    await expect(title).toHaveCSS("text-decoration-line","none");
     await page.mouse.move(1,1);
     await expect(photo).toHaveCSS("transform","none");
     await page.emulateMedia({reducedMotion:"reduce"});
@@ -3335,7 +3341,7 @@ test("menu options have a distinct reversible hover cue without changing selecti
   await expect(selected).toHaveAttribute("aria-selected","true");
   await page.keyboard.press("Escape");
   await page.goto("/login/?intent=publish");
-  await page.getByRole("button",{name:/A01/}).click();
+  await chooseDemo(page, "A01");
   await page.locator("#leaf").click();
   const search=page.locator(".search-select-options").first();
   const candidate=search.locator('[aria-selected="false"]').nth(1);
@@ -3393,7 +3399,7 @@ test("public footer uses compact borderless navigation and clear responsive grou
 test("editorial polish: support uses the shared keyboard-operable choice", async ({page}) => {
   await page.setViewportSize({width:390,height:840});
   await page.goto("/login/");
-  await page.getByRole("button",{name:/A01/}).click();
+  await chooseDemo(page, "A01");
   await expect(page).toHaveURL(/account\/$/);
   await expect(page.getByRole("button",{name:"خروج"})).toBeVisible();
   await page.goto("/support/");
@@ -3413,7 +3419,7 @@ test("editorial polish: private choice controls and missing routes look consiste
   await expect(page.locator(".route-empty")).toBeVisible({timeout:1800});
   await expect(page.getByRole("link",{name:"همه محصولات"})).toBeVisible();
   await page.goto("/login/");
-  await page.getByRole("button",{name:/A01/}).click();
+  await chooseDemo(page, "A01");
   await expect(page).toHaveURL(/account\/$/);
   await expect(page.getByRole("button",{name:"خروج"})).toBeVisible();
   await page.goto("/request/?listing=L05");
@@ -3429,7 +3435,7 @@ test("editorial polish: all public directories and request cards use quiet surfa
   const card=page.locator(".category-directory-card").first();
   await expect(card).toHaveCSS("border-top-width","0px",{timeout:1800});
   await expect(card.locator(".category-directory-card-head img")).toBeVisible();
-  await page.goto("/login/"); await page.getByRole("button",{name:/A10/}).click();
+  await page.goto("/login/"); await chooseDemo(page, "A10");
   await expect(page).toHaveURL(/account\/$/);
   await expect(page.getByRole("button",{name:"خروج"})).toBeVisible();
   await page.goto("/requests/?view=sent");
@@ -3440,7 +3446,7 @@ test("editorial polish: all public directories and request cards use quiet surfa
 });
 test("editorial polish: editor choice changes dependent fields without a native menu",async({page})=>{
   await page.setViewportSize({width:320,height:840});
-  await page.goto("/login/");await page.getByRole("button",{name:/A02/}).click();
+  await page.goto("/login/");await chooseDemo(page, "A02");
   await expect(page).toHaveURL(/account\/$/);
   await expect(page.getByRole("button",{name:"خروج"})).toBeVisible();
   await page.goto("/edit/?id=L05");
@@ -3458,4 +3464,1059 @@ test("editorial polish: editor choice changes dependent fields without a native 
   await control.click();await page.getByRole("option",{name:"ثابت",exact:true}).click();
   await expect(page.locator("#amount")).toBeVisible();
   expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+});
+
+test("saved directory panel geometry", async ({page})=>{
+  const errors:string[]=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  for(const id of ["L05","L21","L36"]){
+    await page.goto("/listing/?id="+id);
+    await page.locator(".detail .save").click();
+    await expect(page.locator(".detail .save")).toHaveAttribute("aria-pressed","true");
+  }
+  await page.goto("/saved/");
+  await expect(page.locator(".saved-hub .products article")).toHaveCount(3);
+  const panel=page.locator(".saved-directory-header");
+  const grid=page.locator(".saved-hub .products");
+  await expect(panel.locator(".saved-controls")).toBeVisible();
+  await expect(panel.locator(".saved-results-head [role=status]")).toHaveCount(1);
+  await expect(panel).toHaveCSS("position","static");
+  for(const width of [1440,768,390,320]){
+    await page.setViewportSize({width,height:900});
+    await expect(panel).toBeVisible();
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+    const [a,b]=await Promise.all([panel.boundingBox(),grid.boundingBox()]);
+    expect(a).not.toBeNull();expect(b).not.toBeNull();
+    expect(Math.abs(a!.x-b!.x)).toBeLessThanOrEqual(1);
+    expect(Math.abs(a!.width-b!.width)).toBeLessThanOrEqual(1);
+    const layout=await panel.locator(".saved-controls").evaluate(el=>{
+      const rect=el.getBoundingClientRect();
+      const search=el.querySelector(".saved-search")!.getBoundingClientRect();
+      const category=el.querySelector("#saved-category")!.getBoundingClientRect();
+      return {width:rect.width,search:search.width,category:category.width};
+    });
+    if(width<768){
+      expect(Math.abs(layout.width-layout.search)).toBeLessThanOrEqual(1);
+      expect(Math.abs(layout.width-layout.category)).toBeLessThanOrEqual(1);
+    } else {
+      expect(layout.search).toBeGreaterThanOrEqual(layout.width*.22);
+      expect(layout.category).toBeGreaterThanOrEqual(layout.width*.2);
+    }
+  }
+  expect(errors).toEqual([]);
+});
+test("saved floating category menu does not move products", async ({ page }) => {
+  for (const id of ["L05", "L21", "L36"]) {
+    await page.goto("/listing/?id=" + id);
+    await page.locator(".detail .save").click();
+    await expect(page.locator(".detail .save")).toHaveAttribute("aria-pressed", "true");
+  }
+  await page.goto("/saved/");
+  const panel = page.locator(".saved-directory-header");
+  const products = page.locator(".saved-hub .products");
+  const trigger = page.locator("#saved-category");
+  const menu = panel.locator(".search-select-floating");
+  await expect(products.locator("article")).toHaveCount(3);
+  await expect(panel.locator(".saved-filter-options button")).toHaveCount(3);
+  for (const width of [1440, 768, 390, 320]) {
+    await page.setViewportSize({width, height: 844});
+    await trigger.scrollIntoViewIfNeeded();
+    const before = await Promise.all([panel.boundingBox(), products.boundingBox()]);
+    await trigger.click();
+    await expect(menu).toBeVisible();
+    await expect(menu.getByRole("combobox")).toBeFocused();
+    const after = await Promise.all([panel.boundingBox(), products.boundingBox()]);
+    expect(after).toEqual(before);
+    const box = await menu.boundingBox();
+    expect(box).not.toBeNull();
+    expect(box!.x).toBeGreaterThanOrEqual(0);
+    expect(box!.x + box!.width).toBeLessThanOrEqual(width + 1);
+    expect(box!.y).toBeGreaterThanOrEqual(0);
+    expect(box!.y + box!.height).toBeLessThanOrEqual(844);
+    const anchor = await trigger.boundingBox();
+    expect(Math.abs(box!.x - anchor!.x)).toBeLessThanOrEqual(1);
+    expect(Math.abs(box!.width - anchor!.width)).toBeLessThanOrEqual(1);
+    expect(Math.min(Math.abs(box!.y - anchor!.y - anchor!.height - 6), Math.abs(anchor!.y - box!.y - box!.height - 6))).toBeLessThanOrEqual(1);
+    expect(await menu.evaluate(el => {
+      const rect = el.getBoundingClientRect();
+      const front = document.elementFromPoint(rect.x + rect.width / 2, rect.y + rect.height / 2);
+      return Boolean(front && el.contains(front));
+    })).toBe(true);
+    await expect(menu.getByRole("option").first()).toBeVisible();
+    await menu.getByRole("combobox").press("Escape");
+    await expect(trigger).toBeFocused();
+    await expect(menu).toHaveCount(0);
+    await trigger.click();
+    await panel.locator("#saved-title").click();
+    await expect(menu).toHaveCount(0);
+  }
+  await trigger.click();
+  await menu.getByRole("combobox").press("ArrowDown");
+  await menu.getByRole("combobox").press("Enter");
+  await expect(trigger).toBeFocused();
+  await expect(trigger).not.toHaveAttribute("data-value", "");
+});
+
+test("editorial category images and clear subcategory links", async ({ page }) => {
+  await page.setViewportSize({width:1440,height:900});
+  await page.goto("/categories/");
+  const cards=page.locator(".category-directory-card");
+  await expect(cards).toHaveCount(9);
+  const first=cards.first();
+  const image=first.locator(".category-directory-card-head img");
+  const rect=(await image.boundingBox())!;
+  const card=(await first.boundingBox())!;
+  expect(rect.width).toBeGreaterThan(card.width*.85);
+  expect(rect.height).toBeGreaterThan(130);
+  await expect(first.locator(".category-child-link svg")).toHaveCount(0);
+  await expect(first.locator(".category-child-link")).toHaveCount(6);
+  await expect(first.locator(".category-directory-card-head")).toHaveAttribute("href","/browse/?category=food");
+  await expect(first.locator(".category-child-link").first()).toHaveAttribute("href","/browse/?category=food&leaf=food.meal");
+});
+test("mobile category disclosure keeps search matches available", async ({ page }) => {
+  for(const width of [320,390]){
+    await page.setViewportSize({width,height:840});
+    await page.goto("/categories/");
+    const first=page.locator(".category-directory-card").first();
+    const toggle=first.getByRole("button",{name:/زیردسته/});
+    await expect(toggle).toBeVisible();
+    await expect(toggle).toHaveAttribute("aria-expanded","false");
+    await expect(first.locator(".category-child-link").first()).toBeHidden();
+    await toggle.focus();
+    await toggle.press("Enter");
+    await expect(toggle).toHaveAttribute("aria-expanded","true");
+    await expect(first.locator(".category-child-link").first()).toBeVisible();
+    await toggle.press("Space");
+    await expect(first.locator(".category-child-link").first()).toBeHidden();
+    const search=page.getByRole("searchbox",{name:"جست‌وجوی دسته‌بندی‌ها"});
+    await search.fill("دفتر و کارت");
+    await expect(page.locator(".category-directory-card")).toHaveCount(1);
+    await expect(page.getByRole("link",{name:"دفتر و کارت",exact:true})).toBeVisible();
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+    await page.getByRole("link",{name:"دفتر و کارت",exact:true}).click();
+    await expect(page).toHaveURL(/category=art&leaf=art.stationery/);
+  }
+});
+
+test("saved and makers share the same borderless directory panel", async ({page}) => {
+  for (const id of ["L05","L21","L36"]) {
+    await page.goto("/listing/?id="+id);
+    await page.locator(".detail .save").click();
+    await expect(page.locator(".detail .save")).toHaveAttribute("aria-pressed","true");
+  }
+  for (const width of [1440,390]) {
+    await page.setViewportSize({width,height:900});
+    const metrics = async (selector:string) => page.locator(selector).evaluate(el => {
+      const s=getComputedStyle(el);
+      const title=getComputedStyle(el.querySelector("h1")!);
+      const b=el.getBoundingClientRect();
+      return {
+        border:[s.borderTopWidth,s.borderRightWidth,s.borderBottomWidth,s.borderLeftWidth],
+        shadow:s.boxShadow, radius:s.borderRadius, background:s.backgroundImage,
+        padding:s.padding, gap:s.gap, x:b.x, width:b.width,
+        titleSize:title.fontSize,titleLine:title.lineHeight,
+      };
+    });
+    await page.goto("/makers/");
+    await expect(page.locator(".maker-spot-grid article").first()).toBeVisible();
+    const reference=await metrics(".makers-directory-header");
+    expect(reference.border).toEqual(["0px","0px","0px","0px"]);
+    expect(reference.shadow).toBe("none");
+    await page.goto("/saved/");
+    await expect(page.locator(".saved-hub .products article")).toHaveCount(3);
+    const saved=await metrics(".saved-directory-header");
+    expect(saved).toEqual(reference);
+    await expect(page.locator(".saved-directory-header")).toHaveCSS("backdrop-filter","none");
+  }
+});
+
+
+test("directory category controls match maker action geometry and card media", async ({page})=>{
+  for(const width of [320,390,768,1440]){
+    await page.setViewportSize({width,height:900});
+    const measure = async (route:string) => {
+      await page.goto(route);
+      await expect(page.locator(".directory-actions > a")).toHaveCount(2);
+      return page.locator(".directory-actions > a").evaluateAll(els=>els.map(el=>{
+        const b=el.getBoundingClientRect(), s=getComputedStyle(el);
+        return {width:b.width,height:b.height,padding:s.padding,borderRadius:s.borderRadius};
+      }));
+    };
+    const makers = await measure("/makers/");
+    const categories = await measure("/categories/");
+    expect(categories).toHaveLength(2);
+    for(let i=0;i<2;i++){
+      expect(Math.abs(categories[i].width-makers[i].width)).toBeLessThanOrEqual(.5);
+      expect(Math.abs(categories[i].height-makers[i].height)).toBeLessThanOrEqual(.5);
+      expect(categories[i].padding).toBe(makers[i].padding);
+      expect(categories[i].borderRadius).toBe(makers[i].borderRadius);
+    }
+    const search=(await page.locator(".directory-search").boundingBox())!;
+    const card=page.locator(".category-directory-card").first();
+    const inner=width>=768
+      ? (await card.locator(".category-card-photo").boundingBox())!
+      : await card.evaluate(el=>{
+          const b=el.getBoundingClientRect(),s=getComputedStyle(el);
+          const left=parseFloat(s.paddingLeft)+parseFloat(s.borderLeftWidth);
+          const right=parseFloat(s.paddingRight)+parseFloat(s.borderRightWidth);
+          return {x:b.x+left,width:b.width-left-right};
+        });
+    expect(Math.abs(search.x-inner.x)).toBeLessThanOrEqual(1);
+    expect(Math.abs(search.x+search.width-inner.x-inner.width)).toBeLessThanOrEqual(1);
+  }
+});
+
+test("requests heading aligns chat action and panel without overflow", async ({page}) => {
+  await page.goto("/login/");
+  await chooseDemo(page,"A10");
+  await expect(page).toHaveURL(/account\/$/);
+  await page.goto("/requests/?view=sent");
+  await expect(page.locator(".requests-row")).toHaveCount(1);
+  const head=page.locator(".requests-heading");
+  const title=head.locator(":scope > div");
+  const chat=head.locator(".requests-chat-link");
+  const tabs=page.locator(".requests-role-tabs");
+  await expect(chat).toHaveClass(/section-link/);
+  await expect(chat).toHaveAttribute("href","/inbox/");
+  for(const width of [1440,768,390,320]) {
+    await page.setViewportSize({width,height:900});
+    const [a,b,c]=await Promise.all([title.boundingBox(),chat.boundingBox(),tabs.boundingBox()]);
+    expect(Math.abs(a!.x+a!.width-c!.x-c!.width)).toBeLessThanOrEqual(1);
+    expect(Math.abs(b!.x-c!.x)).toBeLessThanOrEqual(1);
+    if(width>560) expect(Math.abs(a!.y+a!.height/2-b!.y-b!.height/2)).toBeLessThanOrEqual(1);
+    else expect(b!.y).toBeGreaterThanOrEqual(a!.y+a!.height);
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+    await expect(chat).toHaveCSS("min-height","44px");
+  }
+  await chat.click();
+  await expect(page).toHaveURL(/inbox\/$/);
+});
+test("compact request cards preserve identity, status, price and responsive actions", async ({page}) => {
+  await page.goto("/login/");
+  await chooseDemo(page,"A10");
+  await expect(page).toHaveURL(/account\/$/);
+  for (const role of ["sent","received"]) {
+    await page.goto("/requests/?view="+role);
+    const row=page.locator(".requests-row");
+    await expect(row).toHaveCount(1);
+    await expect(row.locator(".requests-thumbnail img")).toBeVisible();
+    await expect.poll(()=>row.locator(".requests-thumbnail img").evaluate((el:HTMLImageElement)=>el.naturalWidth)).toBeGreaterThan(0);
+    await expect(row.locator(".requests-person-avatar")).toBeVisible();
+    await expect(row.locator(".requests-row-meta > span")).toHaveCount(2);
+    await expect(row.locator(".requests-row-status .state")).toHaveCSS("border-top-width","0px");
+    await expect(row.locator(".requests-card-total")).toBeVisible();
+    await expect(row.locator(".requests-card-cta")).toBeVisible();
+    await expect(row.locator("time")).toHaveAttribute("datetime",/\d{4}-\d{2}-\d{2}/);
+    await expect(row.locator("time")).toHaveText(/[\u06F0-\u06F9]/);
+    for(const width of [1440,768,390,320]){
+      await page.setViewportSize({width,height:900});
+      expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+      expect(await row.evaluate(el=>el.scrollWidth<=el.clientWidth+1)).toBeTruthy();
+      const [card,image,copy,status,cta]=await Promise.all([row.boundingBox(),row.locator(".requests-thumbnail").boundingBox(),row.locator(".requests-row-copy").boundingBox(),row.locator(".requests-row-status").boundingBox(),row.locator(".requests-card-cta").boundingBox()]);
+      expect(card!.width).toBeLessThanOrEqual(760);
+      expect(image!.width).toBe(width>560?96:72);
+      expect(cta!.width).toBeGreaterThanOrEqual(120);
+      if(width>560) expect(status!.x+status!.width).toBeLessThanOrEqual(copy!.x);
+      else expect(status!.y).toBeGreaterThanOrEqual(Math.max(copy!.y+copy!.height,image!.y+image!.height));
+    }
+    await row.click();
+    await expect(page.locator(".order")).toBeVisible();
+  }
+  await page.goto("/login/");
+  await chooseDemo(page,"A01");
+  await expect(page).toHaveURL(/account\/$/);
+  for(const role of ["sent","received"]){
+    await page.goto("/requests/?view="+role);
+    await expect(page.locator(".requests-empty")).toBeVisible();
+    await expect(page.locator(".requests-row")).toHaveCount(0);
+    for(const width of [1440,768,390,320]){
+      await page.setViewportSize({width,height:900});
+      expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+    }
+  }
+});
+
+test("conversation header groups real participant, account controls and product action",async({page})=>{
+  await page.goto("/login/?intent=inbox");
+  await chooseDemo(page,"A10");
+  await expect(page).toHaveURL(/inbox\/$/);
+  const thread=page.locator(".inbox-threads .threadRow").first();
+  await expect(thread).toBeVisible();
+  const person=(await thread.locator(".thread-top strong").textContent())!.trim();
+  await thread.click();
+  await expect(page).toHaveURL(/inbox\/\?thread=/);
+  const toolbar=page.locator(".conversation-toolbar");
+  const context=page.locator(".conversation-context");
+  for(const width of [1440,768,390,320]){
+    await page.setViewportSize({width,height:900});
+    await expect(toolbar.locator(".conversation-participant strong")).toHaveText(person);
+    await expect(toolbar.locator(".conversation-participant")).toContainText(/گفت‌وگوی (خرید|فروش)/);
+    await expect(toolbar.locator(".conversation-toolbar-actions").getByRole("button",{name:"بازگشت"})).toBeVisible();
+    const change=toolbar.locator(".conversation-toolbar-actions").getByRole("link",{name:/تغییر حساب/});
+    await expect(change).toBeVisible();
+    await expect(change).toHaveAttribute("href",/\/login\/\?intent=inbox&thread=/);
+    if(width<=480){
+      const back=(await toolbar.getByRole("button",{name:"بازگشت"}).boundingBox())!;
+      const switchBox=(await change.boundingBox())!;
+      expect(Math.abs(back.width-switchBox.width)).toBeLessThanOrEqual(1);
+      expect(Math.abs(back.height-switchBox.height)).toBeLessThanOrEqual(1);
+    }
+    await expect(context).toHaveCSS("border-top-width","0px");
+    await expect(context.locator(".conversation-product-link")).toHaveAttribute("href",/\/listing\/\?id=/);
+    await expect(context.locator(".conversation-order")).toBeVisible();
+    const cb=(await context.boundingBox())!, pb=(await context.locator(".conversation-product").boundingBox())!;
+    const cta=(await context.locator(".conversation-order").boundingBox())!;
+    expect(cta.height).toBeGreaterThanOrEqual(44);
+    expect(pb.x).toBeGreaterThanOrEqual(cb.x);
+    expect(cta.x).toBeGreaterThanOrEqual(cb.x);
+    expect(cta.x+cta.width).toBeLessThanOrEqual(cb.x+cb.width+1);
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+    if(width===1440){
+      const rail=page.locator(".inbox-rail-head");
+      const orders=rail.getByRole("link",{name:"درخواست‌های من"});
+      await expect(orders).toHaveAttribute("href","/requests/");
+      const railColors=await rail.evaluate(el=>({surface:getComputedStyle(el).backgroundColor,action:getComputedStyle(el.querySelector(".inbox-orders")!).backgroundColor}));
+      expect(railColors.action).not.toBe(railColors.surface);
+      expect(cb.width).toBeLessThan((await page.locator(".room").boundingBox())!.width);
+    }
+  }
+  const action=context.locator(".conversation-order");
+  const href=(await action.getAttribute("href"))!;
+  const threadURL=page.url();
+  const target=new URL(href,page.url());
+  await action.click();
+  await expect(page).toHaveURL(target.toString());
+  await page.setViewportSize({width:1440,height:900});
+  await page.goto(threadURL);
+  await page.locator(".inbox-rail-head").getByRole("link",{name:"درخواست‌های من"}).click();
+  await expect(page).toHaveURL(/requests\/$/);
+});
+
+
+test("owner listing actions and personalization remain compact and semantic", async ({ page }) => {
+  await page.goto("/login/?intent=request&id=L05");
+  await chooseDemo(page, "A02");
+  await expect(page.locator("#L05")).toBeVisible();
+  await page.goto("/listing/?id=L05");
+  const actions = page.locator(".detail-owner-actions");
+  const ownerAction = actions.locator("button");
+  const personalization = page.locator(".detail .product-personalization");
+  await expect(ownerAction).toBeVisible();
+  await expect(personalization).toHaveAttribute("data-available", "false");
+  for (const width of [1440, 768, 390, 320]) {
+    await page.setViewportSize({ width, height: 900 });
+    const action = (await ownerAction.boundingBox())!;
+    const actionRow = (await actions.boundingBox())!;
+    expect(action.height).toBeGreaterThanOrEqual(44);
+    expect(action.width).toBeLessThan(actionRow.width * 0.7);
+    expect(Math.abs(action.x + action.width - actionRow.x - actionRow.width)).toBeLessThanOrEqual(1);
+    const factBox = (await personalization.boundingBox())!;
+    const about = (await page.locator(".detail .product-description-about").boundingBox())!;
+    expect(factBox.width).toBeLessThan(about.width);
+    await expect(personalization).toHaveCSS("border-top-width", "0px");
+    const label = (await personalization.locator("strong").boundingBox())!;
+    const state = (await personalization.locator(".product-personalization-state").boundingBox())!;
+    expect(Math.abs(label.x - state.x - state.width)).toBeLessThanOrEqual(12);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+  }
+  await ownerAction.click();
+  await expect(page).toHaveURL(/\/mine\/#L05$/);
+  await page.goto("/listing/?id=L21");
+  await expect(page.locator(".detail-actions > .btn")).toHaveCount(2);
+  await expect(page.locator(".detail-owner-actions")).toHaveCount(0);
+  await expect(page.locator(".detail .product-personalization")).toHaveAttribute("data-available", "true");
+  await expect(page.locator(".detail .product-personalization > p")).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+});
+test("shared category menu options stay compact, aligned and keyboard accessible", async ({page}) => {
+  for (const width of [320,390,1440]){
+    await page.setViewportSize({width,height:900});
+    await page.goto("/browse/");
+    if(width<1024) await page.locator(".filter-bar button.section-link.narrow").click();
+    const filters=page.locator(".filters:visible");
+    const trigger=filters.locator(".search-select-trigger").first();
+    await trigger.click();
+    const list=filters.locator(".search-select-options");
+    const search=filters.locator(".search-select-search input");
+    await expect(list).toBeVisible();
+    await expect(search).toBeFocused();
+    const options=list.getByRole("option");
+    await expect(options).toHaveCount(10);
+    const rows=await options.evaluateAll(elements=>elements.map(el=>{
+      const r=el.getBoundingClientRect(), title=el.querySelector(".search-select-option-title")!.getBoundingClientRect();
+      const style=getComputedStyle(el);
+      return {x:r.x,y:r.y,width:r.width,height:r.height,titleRight:title.right,minHeight:style.minHeight,overflow:el.scrollWidth>el.clientWidth+1};
+    }));
+    expect(rows.every(r=>r.minHeight==="44px"&&!r.overflow&&r.height<85)).toBeTruthy();
+    expect(new Set(rows.map(r=>r.x)).size).toBe(1);
+    expect(new Set(rows.map(r=>r.width)).size).toBe(1);
+    expect(rows.every((r,i)=>i===0||r.y>=rows[i-1].y+rows[i-1].height)).toBeTruthy();
+    await expect(list).toHaveCSS("scrollbar-width","thin");
+    await expect(options.first()).toHaveAttribute("aria-selected","true");
+    await expect(options.first()).toHaveCSS("border-top-color","rgba(0, 0, 0, 0)");
+    for(let i=0;i<9;i++) await search.press("ArrowDown");
+    expect(await list.evaluate(el=>{
+      const active=el.querySelector("[data-active=true]")!.getBoundingClientRect();
+      const box=el.getBoundingClientRect();
+      return active.top>=box.top-1&&active.bottom<=box.bottom+1;
+    })).toBe(true);
+    await search.press("Escape");
+    await expect(trigger).toBeFocused();
+  }
+});
+
+
+test("shared account notice is viewport anchored, centered and dismissed",async({page})=>{
+  for(const [i,width] of [1440,768,390,320].entries()){
+    await page.setViewportSize({width,height:820});
+    await page.goto("/login/?intent="+(i%2?"inbox":"account"));
+    await chooseDemo(page,i%2?"A11":"A10");
+    await expect(page).toHaveURL(i%2?/inbox\/$/:/account\/$/);
+    const notice=page.locator(".notice");
+    await expect(notice).toContainText("حساب انتخاب شد");
+    await expect(notice).toBeVisible();
+    await expect(notice).toHaveCSS("position","fixed");
+    await expect(notice).toHaveCSS("pointer-events","none");
+    await expect(notice).toHaveAttribute("role","status");
+
+    const geo=await page.evaluate(()=>{
+      const n=document.querySelector(".notice")!.getBoundingClientRect();
+      const h=document.querySelector("header.market-header")?.getBoundingClientRect();
+      const heading=(document.querySelector(".room > .conversation-toolbar, main .account-heading, main .inbox-heading, main .requests-heading, main .saved-heading")??document.querySelector("main h1"))?.getBoundingClientRect();
+      const safeHeading=heading&&heading.height>0&&heading.top>=0&&heading.bottom<innerHeight*.45?heading.bottom:0;
+      return {x:n.x,w:n.width,top:n.top,header:h?.height?Math.max(0,h.bottom):safeHeading,scroll:document.documentElement.scrollWidth};
+    });
+    expect(Math.abs(geo.x+geo.w/2-width/2)).toBeLessThanOrEqual(1);
+    expect(geo.top).toBeGreaterThanOrEqual(geo.header+8);
+    expect(geo.top).toBeLessThanOrEqual(geo.header+24);
+    expect(geo.scroll).toBeLessThanOrEqual(width);
+    await expect(notice).toHaveAttribute("aria-atomic","true");
+    await expect(notice).toBeEmpty({timeout:5000});
+  }
+});
+
+
+test("request and support selectors open without moving neighboring form controls", async ({page}) => {
+  await page.goto("/login/");
+  await chooseDemo(page,"A01");
+  await expect(page).toHaveURL(/account\/$/);
+  for(const width of [1440,768,390,320]){
+    await page.setViewportSize({width,height:900});
+    for(const spec of [
+      {route:"/request/?listing=L05",scope:".request-workspace",trigger:".request-field-group .search-select-trigger",neighbor:"#quantity"},
+      {route:"/support/",scope:".support-compose",trigger:"#support-topic",neighbor:"#support-subject"}
+    ]){
+      await page.goto(spec.route);
+      const form=page.locator(spec.scope);
+      await expect(form).toBeVisible();
+      const triggers=form.locator(spec.trigger);
+      for(const trigger of await triggers.all()){
+        await trigger.scrollIntoViewIfNeeded();
+        const before=await Promise.all([form.boundingBox(),page.locator(spec.neighbor).boundingBox()]);
+        await trigger.click();
+        const menu=form.locator(".search-select-floating");
+        await expect(menu.getByRole("combobox")).toBeFocused();
+        const after=await Promise.all([form.boundingBox(),page.locator(spec.neighbor).boundingBox()]);
+        expect(after).toEqual(before);
+        const [anchor,box]=await Promise.all([trigger.boundingBox(),menu.boundingBox()]);
+        expect(Math.abs(box!.x-anchor!.x)).toBeLessThanOrEqual(1);
+        expect(Math.abs(box!.width-anchor!.width)).toBeLessThanOrEqual(1);
+        expect(box!.y).toBeGreaterThanOrEqual(0);
+        expect(box!.y+box!.height).toBeLessThanOrEqual(900);
+        const front=await menu.evaluate(el=>{
+          const box=el.getBoundingClientRect();
+          const top=document.elementFromPoint(box.x+box.width/2,box.y+Math.min(box.height/2,30));
+          return Boolean(top&&el.contains(top));
+        });
+        expect(front).toBe(true);
+        await menu.getByRole("combobox").press("Escape");
+        await expect(trigger).toBeFocused();
+        await expect(menu).toHaveCount(0);
+      }
+      expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+    }
+  }
+});
+
+async function assertEditorFloatingMenu(page: import("@playwright/test").Page, id: string) {
+  const trigger = page.locator("#" + id);
+  await trigger.evaluate(el => el.scrollIntoView({block:"center",behavior:"instant"}));
+  const geometry = () => page.locator(".listing-editor .editor-group, .listing-editor .field > input, .listing-editor .search-select-trigger, .listing-editor .listing-city-trigger").evaluateAll(els =>
+    els.map(el=>{const b=el.getBoundingClientRect();return [b.x+scrollX,b.y+scrollY,b.width,b.height];}));
+  const before=await geometry();
+  await trigger.click();
+  const menu=page.locator(".listing-editor .search-select-floating:visible");
+  await expect(menu).toBeVisible();
+  await expect(menu).toHaveCSS("position","fixed");
+  await expect(menu.getByRole("combobox")).toBeFocused();
+  const after=await geometry();
+  expect(after).toHaveLength(before.length);
+  for(let row=0;row<before.length;row++)for(let col=0;col<4;col++)expect(Math.abs(before[row][col]-after[row][col])).toBeLessThanOrEqual(1);
+  const a=(await trigger.boundingBox())!,b=(await menu.boundingBox())!;
+  expect(Math.abs(a.x-b.x)).toBeLessThanOrEqual(1);
+  expect(Math.abs(a.width-b.width)).toBeLessThanOrEqual(1);
+  expect(Math.min(Math.abs(b.y-a.y-a.height-6),Math.abs(a.y-b.y-b.height-6))).toBeLessThanOrEqual(1);
+  expect(b.y).toBeGreaterThanOrEqual(0);
+  expect(b.y+b.height).toBeLessThanOrEqual((page.viewportSize()!).height+1);
+  const selected=menu.getByRole("option").first();
+  await expect(selected).toBeVisible();
+  const options=await menu.getByRole("option").all();
+  if(options.length<=3){
+    expect(b.height).toBeLessThanOrEqual(240);
+    for(const o of options)expect((await o.boundingBox())!.height).toBeLessThanOrEqual(54);
+  }
+  expect(await menu.evaluate(el=>{
+    const b=el.getBoundingClientRect(), top=document.elementFromPoint(b.x+b.width/2,b.y+b.height/2);
+    return Boolean(top&&el.contains(top));
+  })).toBe(true);
+  await menu.getByRole("combobox").press("Escape");
+  await expect(trigger).toBeFocused();
+  await expect(menu).toHaveCount(0);
+}
+
+async function assertEditorFieldAlignment(page: import("@playwright/test").Page) {
+  for(const ids of [["supply","kind","amount"],["unit","prepUnit","prep"],["city","personal"]]){
+    const boxes=[];
+    for(const id of ids){const el=page.locator("#"+id);if(await el.count())boxes.push((await el.boundingBox())!);}
+    for(let idx=1;idx<boxes.length;idx++){
+      const [previous,current]=[boxes[idx-1],boxes[idx]];
+      if(Math.abs(previous.x-current.x)>4 && Math.abs(previous.y-current.y)<100){
+        expect(Math.abs(previous.y-current.y)).toBeLessThanOrEqual(1);
+        expect(Math.abs(previous.height-current.height)).toBeLessThanOrEqual(1);
+      }
+    }
+  }
+}
+
+test("editor aligned fields and all searchable choices open without moving siblings", async ({page})=>{
+  await page.setViewportSize({width:1440,height:900});
+  await page.goto("/login/?intent=publish");
+  await chooseDemo(page,"A01");
+  for(const width of [1440,768,390,320]){
+    await page.setViewportSize({width,height:900});
+    await assertEditorFloatingMenu(page,"leaf");
+  }
+  await chooseListingLeaf(page,"textile.bag");
+  await page.locator("#photos").setInputFiles("public/photos/1-sm.webp");
+  await expect(page.locator(".photo-slot-filled")).toHaveCount(1);
+  await page.locator(".editor-step-link").nth(1).click();
+  await expect(page.locator(".editor-progress")).toHaveAttribute("data-step","2");
+  for(const width of [1440,768,390,320]){
+    await page.setViewportSize({width,height:900});
+    await assertEditorFieldAlignment(page);
+    for(const id of await page.locator(".listing-editor .search-select-trigger").evaluateAll(els=>els.map(e=>e.id)))await assertEditorFloatingMenu(page,id);
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+  }
+});
+
+test("edit listing uses same aligned floating editor fields",async({page})=>{
+  await page.setViewportSize({width:1440,height:900});
+  await page.goto("/login/");
+  await chooseDemo(page,"A02");
+  await page.goto("/edit/?id=L05");
+  await page.locator(".editor-step-link").nth(1).click();
+  await expect(page.locator(".editor-progress")).toHaveAttribute("data-step","2");
+  for(const width of [1440,390]){
+    await page.setViewportSize({width,height:900});
+    await assertEditorFieldAlignment(page);
+    for(const id of ["supply","kind","unit","prepUnit","personal"])await assertEditorFloatingMenu(page,id);
+  }
+  await page.locator("#personal").click();
+  await page.locator(".search-select-floating [data-value=yes]").click();
+  await expect(page.locator("#personalization")).toBeVisible();
+  await expect(page.locator("#personal")).toHaveAttribute("data-value","yes");
+});
+
+test("wrapped picker labels and subtitles remain inside active and selected rows", async ({page})=>{
+  const verify = async (list: import("@playwright/test").Locator) => {
+    const rows=await list.getByRole("option").evaluateAll(options=>options.map(el=>{
+      const row=el.getBoundingClientRect();
+      const title=el.querySelector(".search-select-option-title")!;
+      const text=title.getBoundingClientRect();
+      const children=[...title.querySelectorAll("small"),...el.querySelectorAll("svg")].map(node=>node.getBoundingClientRect());
+      const walker=document.createTreeWalker(title,NodeFilter.SHOW_TEXT);
+      const glyphs:DOMRect[]=[];
+      let node;
+      while(node=walker.nextNode()){
+        const range=document.createRange();
+        range.selectNodeContents(node);
+        glyphs.push(...Array.from(range.getClientRects()));
+      }
+      const contains=(r:DOMRect)=>r.top>=row.top-1&&r.bottom<=row.bottom+1&&r.left>=row.left-1&&r.right<=row.right+1;
+      return {top:row.top,bottom:row.bottom,height:row.height,
+        detailed:!!title.querySelector("small"),
+        fits:contains(text)&&children.every(contains)&&glyphs.every(contains),
+        rowOverflow:el.scrollHeight>el.clientHeight+1||el.scrollWidth>el.clientWidth+1};
+    }));
+    expect(rows.every(r=>r.fits&&!r.rowOverflow)).toBeTruthy();
+    expect(rows.every((r,i)=>i===0||r.top>=rows[i-1].bottom-1)).toBeTruthy();
+    return rows;
+  };
+  for(const width of [1440,768,390,320]){
+    await page.setViewportSize({width,height:900});
+    await page.goto("/browse/");
+    if(width<1024) await page.locator(".filter-bar button.section-link.narrow").click();
+    const search=page.locator(".filters:visible .search-select-trigger").first();
+    await search.click();
+    const list=page.locator(".filters:visible .search-select-options");
+    const rows=await verify(list);
+    if(width===320) expect(rows.some(r=>r.height>44)).toBeTruthy();
+    await list.getByRole("option").nth(3).hover();
+    await verify(list);
+    await page.locator(".filters:visible .search-select-search input").press("Escape");
+  }
+  await page.goto("/login/?intent=publish");
+  await chooseDemo(page,"A01");
+  for(const width of [1440,768,390,320]){
+    await page.setViewportSize({width,height:900});
+    await page.goto("/publish/");
+    const trigger=page.locator("#leaf");
+    await trigger.click();
+    const list=page.locator(".search-select-options");
+    const detailed=await verify(list);
+    expect(detailed.some(r=>r.detailed&&r.height>44)).toBeTruthy();
+    const choice=list.getByRole("option").nth(1);
+    await choice.hover();
+    await verify(list);
+    await choice.click();
+    await trigger.click();
+    await expect(list.locator('[aria-selected="true"] small')).toHaveCount(1);
+    await list.locator('[aria-selected="true"]').hover();
+    await verify(list);
+    await page.locator(".search-select-search input").press("Escape");
+  }
+});
+
+test("compact inbox list retains role, search, unread and chat navigation",async({page})=>{
+  await page.goto("/login/?intent=inbox");
+  await chooseDemo(page,"A10");
+  await expect(page).toHaveURL(/inbox\/$/);
+  const hub=page.locator(".inbox-modern");
+  await expect(hub.locator(".inbox-account-avatar")).toBeVisible();
+  await expect(hub.locator(".threadRow")).toHaveCount(4);
+  const roles=hub.getByRole("group",{name:"نقش در گفتگو"});
+  await expect(roles.locator("button b")).toHaveCount(0);
+  for(const width of [320,390,768,1440]){
+    await page.setViewportSize({width,height:900});
+    const controls=(await hub.locator(".inbox-controls").boundingBox())!;
+    const row=(await hub.locator(".threadRow").first().boundingBox())!;
+    expect(controls.height).toBeLessThan(180);
+    if(width>=768)expect(row.height).toBeLessThan(115);
+    await expect(hub.getByRole("searchbox",{name:"جست‌وجوی گفتگوها"})).toBeVisible();
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+  }
+  await roles.getByRole("button",{name:"خرید",exact:true}).click();
+  await expect(hub.locator(".threadRow")).toHaveCount(2);
+  await roles.getByRole("button",{name:"فروش",exact:true}).click();
+  await expect(hub.locator(".threadRow")).toHaveCount(2);
+  await roles.getByRole("button",{name:"همه",exact:true}).click();
+  const filters=hub.getByRole("group",{name:"فیلتر گفتگوها"});
+  await filters.getByRole("button",{name:/خوانده‌نشده/}).click();
+  await expect(hub.locator(".threadRow:not(.unread)")).toHaveCount(0);
+  await filters.getByRole("button",{name:/همه وضعیت/}).click();
+  const search=hub.getByRole("searchbox",{name:"جست‌وجوی گفتگوها"});
+  await search.fill("کوکی پکان و دارچین");
+  await expect(hub.locator(".threadRow")).toHaveCount(1);
+  await hub.locator(".threadRow").click();
+  await expect(page.locator(".conversation-participant strong")).toHaveText("ترانه");
+});
+
+
+test("internal picker search never includes required markers or clipped trailing punctuation", async ({page})=>{
+  await page.goto("/login/");
+  await chooseDemo(page,"A02");
+  await page.goto("/edit/?id=L05");
+  const check=async (id:string)=>{
+    const trigger=page.locator("#"+id);
+    const root=trigger.locator("..");
+    const label=(await root.locator(".search-select-label").textContent())!.trim();
+    await trigger.scrollIntoViewIfNeeded();
+    await trigger.click();
+    const box=root.locator(".search-select-search");
+    const input=box.getByRole("combobox");
+    await expect(input).toBeFocused();
+    const placeholder=(await input.getAttribute("placeholder"))!;
+    const accessible=(await input.getAttribute("aria-label"))!;
+    expect(placeholder).not.toMatch(/[*＊✱✳⁎:：]/u);
+    expect(accessible).not.toMatch(/[*＊✱✳⁎:：]/u);
+    expect(accessible).toContain(label.replace(/[\s*＊✱✳⁎:：]+$/u,"").trim());
+    const width=(await trigger.boundingBox())!.width;
+    if(width<210) expect(placeholder).toBe("جست‌وجو");
+    else expect(placeholder).toBe(accessible);
+    expect(await box.evaluate(el=>{
+      const bounds=el.getBoundingClientRect();
+      const input=el.querySelector("input")!.getBoundingClientRect();
+      const icon=el.querySelector("svg")!.getBoundingClientRect();
+      return [input,icon].every(r=>r.left>=bounds.left-1&&r.right<=bounds.right+1&&r.top>=bounds.top-1&&r.bottom<=bounds.bottom+1);
+    })).toBe(true);
+    await input.press("Escape");
+    await expect(trigger).toBeFocused();
+  };
+  for(const width of [1440,768,390,320]){
+    await page.setViewportSize({width,height:900});
+    await check("leaf");
+  }
+  await page.locator(".editor-step-link").nth(1).click();
+  for(const width of [1440,768,390,320]){
+    await page.setViewportSize({width,height:900});
+    for(const id of ["kind","unit","supply","prepUnit"])await check(id);
+  }
+});
+
+test("account section actions use responsive shared pills and visibly react without layout shifts", async ({page}) => {
+  await page.setViewportSize({width:1440,height:900});
+  await page.goto("/login/?intent=account");
+  await chooseDemo(page,"A10");
+  await expect(page).toHaveURL(/account\/$/);
+  const controls=page.locator(".account-group-title > a");
+  await expect(controls).toHaveCount(2);
+  for (const width of [320,390,768,1440]) {
+    await page.setViewportSize({width,height:900});
+    for (const link of await controls.all()) {
+      await expect(link).toHaveClass(/section-link/);
+      expect((await link.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+      expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+    }
+  }
+  for (const link of await controls.all()) {
+    await link.scrollIntoViewIfNeeded();
+    await page.mouse.move(0,0);
+    const appearance=()=>link.evaluate(el=>({bg:getComputedStyle(el).backgroundColor,icon:getComputedStyle(el.querySelector('svg')!).transform,decoration:getComputedStyle(el).textDecorationLine,rect:el.getBoundingClientRect().toJSON()}));
+    const before=await appearance();
+    await link.hover();
+    await expect.poll(async()=> (await appearance()).bg).not.toBe(before.bg);
+    await expect.poll(async()=> (await appearance()).icon).not.toBe(before.icon);
+    const after=await appearance();
+    expect(after.decoration).toBe('none');
+    expect(after.rect.width).toBe(before.rect.width);
+    expect(after.rect.height).toBe(before.rect.height);
+  }
+  await controls.first().click();
+  await expect(page).toHaveURL(/requests\//);
+  await page.goto('/account/');
+  await page.locator('.account-group-title > a[href="/publish/"]').click();
+  await expect(page).toHaveURL(/publish\//);
+});
+
+
+
+
+test("reciprocal inbox and request actions share exact interaction tokens",async({page})=>{
+  await page.goto("/login/");
+  await chooseDemo(page,"A10");
+  await expect(page).toHaveURL(/account\/$/);
+  for(const width of [320,390,768,1440]){
+    await page.setViewportSize({width,height:900});
+    const read=async(route:string,selector:string)=>{
+      await page.goto(route);
+      const link=page.locator(selector).first();
+      await expect(link).toBeVisible();
+      await page.mouse.move(0,0);
+      const style=()=>link.evaluate(el=>{const s=getComputedStyle(el);return [s.backgroundColor,s.color,s.borderTopWidth,s.borderRadius,s.fontSize,s.fontWeight,s.transitionProperty,s.transitionDuration,s.textDecorationLine,s.boxShadow]});
+      const normal=await style();
+      await link.hover(); await page.waitForTimeout(270);
+      const hover=await style();
+      expect(hover[0]).not.toBe(normal[0]);
+      await page.mouse.move(0,0);
+      await page.waitForTimeout(270);
+      await page.keyboard.press("Tab");
+      await link.focus();
+      await expect(link).toBeFocused();
+      const focus=await link.evaluate(el=>{const s=getComputedStyle(el);return [s.outlineColor,s.outlineWidth,s.outlineOffset]});
+      expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+      return {normal,hover,focus};
+    };
+    const request=await read("/requests/",".requests-chat-link");
+    const inbox=await read("/inbox/",".inbox-heading-actions .inbox-orders");
+    expect(inbox).toEqual(request);
+    if(width===1440){
+      await page.locator(".inbox-threads .threadRow").first().click();
+      await expect(page).toHaveURL(/inbox\/\?thread=/);
+      const threadUrl=new URL(page.url());
+      const rail=await read(threadUrl.pathname+threadUrl.search,".inbox-rail-head .inbox-orders");
+      expect(rail).toEqual(request);
+      await page.goto("/inbox/");
+    }
+  }
+  await page.locator(".inbox-heading-actions .inbox-orders").click();
+  await expect(page).toHaveURL(/requests\/$/);
+  await page.locator(".requests-chat-link").click();
+  await expect(page).toHaveURL(/inbox\/$/);
+});
+
+
+
+test("product card seller and listing remain distinct clickable and keyboard targets",async({page})=>{
+  for(const width of [320,390,768,1440]){
+    await page.setViewportSize({width,height:900});
+    await page.goto("/browse/");
+    const card=page.locator(".products .market-product-card").first();
+    const product=card.locator(":scope > a:first-child");
+    const maker=card.locator("a.card-maker");
+    const name=maker.locator(".maker-name");
+    const title=product.locator("h3");
+    const makerHref=(await maker.getAttribute("href"))!;
+    const productHref=(await product.getAttribute("href"))!;
+    expect(makerHref).toMatch(/^\/maker\/\?id=M/);
+    expect(productHref).toMatch(/^\/listing\/\?id=L/);
+    await card.scrollIntoViewIfNeeded();
+    await page.mouse.move(1,1);
+    await expect(name).toHaveCSS("text-decoration-line","none");
+    const initial=await maker.boundingBox();
+    await name.hover();
+    await expect(name).toHaveCSS("text-decoration-line","underline");
+    await expect(name).toHaveCSS("text-underline-offset","3px");
+    await expect(title).toHaveCSS("text-decoration-line","none");
+    expect(await maker.boundingBox()).toEqual(initial);
+    await page.mouse.move(1,1);
+    await page.keyboard.press("Tab");
+    await maker.focus();
+    await expect(maker).toBeFocused();
+    await expect(name).toHaveCSS("text-decoration-line","underline");
+    await expect(maker).toHaveCSS("outline-width","2px");
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+    await page.keyboard.press("Enter");
+    await expect(page).toHaveURL(new URL(makerHref,page.url()).toString());
+    await page.goto("/browse/");
+    await page.locator(".products .market-product-card").first().locator(":scope > a:first-child").click();
+    await expect(page).toHaveURL(new URL(productHref,page.url()).toString());
+  }
+});
+test("listing offer and maker cards share one responsive row without losing their content",async({page})=>{
+  // Ready and custom supply, then authenticated owner.
+  const verify=async(id:string,owner=false)=>{
+    await page.goto("/listing/?id="+id);
+    const detail=page.locator(".detail");
+    await expect(detail.locator(".detail-offer-panel .price")).toBeVisible();
+    await expect(detail.locator(".detail-offer-panel .terms")).toBeVisible();
+    await expect(detail.locator(".detail-category-nav a")).toHaveCount(2);
+    const maker=detail.locator(".maker-link");
+    await expect(maker.locator(".detail-maker-identity strong")).toBeVisible();
+    await expect(maker.locator(".detail-maker-identity small")).toBeVisible();
+    await expect(maker.locator(".detail-maker-action")).toBeVisible();
+    await expect(maker.locator(".detail-maker-action")).toHaveText("دیدن فروشگاه");
+    await expect(maker.locator(".detail-maker-action svg")).toHaveCSS("border-radius","50%");
+    await expect(maker.locator(".detail-maker-action svg")).toHaveCSS("width","28px");
+    const makerHref=(await maker.getAttribute("href"))!;
+    expect(makerHref).toMatch(/^\/maker\/\?id=M/);
+    if(owner)await expect(detail.getByText("مدیریت آگهی",{exact:true})).toBeVisible();
+    else if(id==="L36")await expect(detail.locator(".detail-offer-panel .badge")).toBeVisible();
+    else await expect(detail.getByText("گفت‌وگو با سازنده",{exact:true})).toBeVisible();
+    for(const width of [320,390,768,1440]){
+      await page.setViewportSize({width,height:900});
+      const [grid,offer,seller]=await Promise.all([detail.locator(".detail-summary-grid").boundingBox(),detail.locator(".detail-offer-panel").boundingBox(),maker.boundingBox()]);
+      if(grid!.width>=552){
+        expect(Math.abs(offer!.y-seller!.y)).toBeLessThanOrEqual(1);
+        expect(Math.abs(offer!.height-seller!.height)).toBeLessThanOrEqual(1);
+        expect(Math.abs(offer!.x-seller!.x)).toBeGreaterThan(250);
+        const avatar=maker.locator(".detail-maker-group > img, .detail-maker-group > i");
+        const profile=maker.locator(".detail-maker-action");
+        const identity=maker.locator(".detail-maker-identity");
+        expect((await avatar.boundingBox())!.width).toBeGreaterThanOrEqual(60);
+        expect(await maker.locator(".detail-maker-identity strong").evaluate(el=>parseFloat(getComputedStyle(el).fontSize))).toBeGreaterThanOrEqual(17);
+        const [a,b]=await Promise.all([identity.boundingBox(),profile.boundingBox()]);
+        expect(b!.width).toBeLessThan(seller!.width-20);
+        expect(Math.abs(b!.x+b!.width/2-seller!.x-seller!.width/2)).toBeLessThanOrEqual(1);
+        expect(b!.y).toBeGreaterThanOrEqual(a!.y+a!.height);
+      }else{
+        expect(Math.abs(offer!.x-seller!.x)).toBeLessThanOrEqual(1);
+        expect(Math.abs(offer!.width-seller!.width)).toBeLessThanOrEqual(1);
+        expect(seller!.y).toBeGreaterThanOrEqual(offer!.y+offer!.height+11);
+      }
+      expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+      expect(await maker.evaluate(el=>el.scrollWidth<=el.clientWidth+1)).toBeTruthy();
+      expect(await detail.locator(".detail-offer-panel").evaluate(el=>el.scrollWidth<=el.clientWidth+1)).toBeTruthy();
+    }
+    await maker.click();
+    await expect(page).toHaveURL(new URL(makerHref,page.url()).toString());
+  };
+  await verify("L05");
+  await verify("L21");
+  await verify("L36");
+  await page.goto("/login/");
+  await chooseDemo(page,"A02");
+  await expect(page).toHaveURL(/account\/$/);
+  await verify("L05",true);
+});
+
+test("mine compact metrics and equal action pills preserve status and ownership controls",async({page})=>{
+  await page.goto('/login/?intent=mine');
+  await chooseDemo(page,'A10');
+  await expect(page).toHaveURL(/mine\/$/);
+  const tiles=page.locator('.mine-overview > div');
+  const rows=page.locator('.mine-entry[id]');
+  await expect(tiles).toHaveCount(4);
+  await expect(rows).toHaveCount(4);
+  for(const width of [320,390,768,1440]){
+    await page.setViewportSize({width,height:900});
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+    expect((await tiles.first().boundingBox())!.height).toBeLessThan(74);
+    const actions=rows.first().locator('.mine-action');
+    const a=(await actions.first().boundingBox())!, b=(await actions.nth(1).boundingBox())!;
+    expect(Math.abs(a.width-b.width)).toBeLessThanOrEqual(1);
+    expect(Math.abs(a.height-b.height)).toBeLessThanOrEqual(1);
+    expect(a.height).toBeGreaterThanOrEqual(44);
+    expect(await rows.first().locator('.mine-entry-main img').count()).toBe(1);
+  }
+  const initialActive=await tiles.nth(1).locator('strong').innerText();
+  const row=rows.filter({has:page.locator('.mine-danger')}).first();
+  const toggle=row.locator('button.mine-action');
+  await toggle.click();
+  await expect(row.locator('.mine-status')).toHaveClass(/mine-status-paused/);
+  await expect(tiles.nth(1).locator('strong')).not.toHaveText(initialActive);
+  await toggle.click();
+  await expect(row.locator('.mine-status')).toHaveClass(/mine-status-active/);
+  await expect(tiles.nth(1).locator('strong')).toHaveText(initialActive);
+  page.once('dialog',d=>d.dismiss());
+  await row.locator('.mine-danger').click();
+  await expect(rows).toHaveCount(4);
+  await expect(rows.first().locator('.mine-blocked-link')).toBeVisible();
+});
+test("draft continuation label stays on one line and remains accessible and clickable",async({page})=>{
+  await page.goto("/login/?intent=edit&id=L05");
+  await chooseDemo(page,"A02");
+  await page.getByRole("button",{name:"ادامه",exact:true}).click();
+  await expect(page.getByText("پیش‌نویس ذخیره شد",{exact:true})).toBeVisible();
+  await page.goto("/mine/");
+  const action=page.getByRole("link",{name:"ادامه پیش‌نویس",exact:true});
+  await expect(action).toHaveCount(1);
+  const label=action.locator(".mine-draft-label");
+  for(const width of [320,390,768,1440]){
+    await page.setViewportSize({width,height:900});
+    expect(await label.evaluate(el=>{const r=document.createRange();r.selectNodeContents(el);return r.getClientRects().length})).toBe(1);
+    expect(await action.evaluate(el=>el.scrollWidth<=el.clientWidth+1)).toBeTruthy();
+    expect((await action.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+  }
+  await page.setViewportSize({width:320,height:900});
+  await page.evaluate(()=>document.documentElement.style.fontSize="200%");
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+  expect(await action.evaluate(el=>el.scrollWidth<=el.clientWidth+1)).toBeTruthy();
+  await action.click();
+  await expect(page).toHaveURL(/edit\/\?id=L05$/);
+  await expect(page.locator("#title")).toHaveValue("شیرینی گردویی");
+});
+
+test("listing seller card uses localized hover and keyboard reaction without changing its surface or geometry",async({page})=>{
+  for (const width of [320,390,768,1440]){
+    await page.setViewportSize({width,height:900});
+    await page.goto("/listing/?id=L05");
+    const maker=page.locator(".detail .maker-link");
+    const offer=page.locator(".detail-offer-panel");
+    await maker.scrollIntoViewIfNeeded();
+    await page.mouse.move(1,1);
+    const states=()=>maker.evaluate(el=>{const a=getComputedStyle(el),n=getComputedStyle(el.querySelector(".detail-maker-identity strong")!),i=getComputedStyle(el.querySelector(".detail-maker-action svg")!);return {background:a.backgroundColor,shadow:a.boxShadow,name:n.color,icon:i.transform,outline:a.outlineWidth}});
+    const normal=await states(),rect=await maker.boundingBox(),offerRect=await offer.boundingBox();
+    await maker.hover();
+    await expect.poll(async()=>(await states()).name).not.toBe(normal.name);
+    await expect.poll(async()=>(await states()).icon).not.toBe(normal.icon);
+    const hovered=await states();
+    expect(hovered.background).toBe(normal.background);
+    expect(hovered.shadow).not.toBe(normal.shadow);
+    expect(await maker.boundingBox()).toEqual(rect);
+    expect(await offer.boundingBox()).toEqual(offerRect);
+    await page.mouse.move(1,1);
+    await page.keyboard.press("Tab");await maker.focus();
+    await expect(maker).toBeFocused();
+    await expect(maker).toHaveCSS("outline-width","2px");
+    expect((await states()).background).toBe(normal.background);
+    await page.keyboard.press("Enter");
+    await expect(page).toHaveURL(/maker\/\?id=M02$/);
+  }
+});
+
+test("profile compact photo panels preserve visible picker and upload controls",async({page})=>{
+  await page.goto('/login/?intent=profile');
+  await chooseDemo(page,'A10');
+  await expect(page).toHaveURL(/account\/profile\/$/);
+  const panels=page.locator('.profile-media');
+  await expect(panels).toHaveCount(2);
+  for(const width of [320,390,768,1440]){
+    await page.setViewportSize({width,height:900});
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+    for(const panel of await panels.all()){
+      expect((await panel.boundingBox())!.height).toBeLessThan(150);
+      const picker=panel.locator('.file-choice');
+      expect((await picker.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+      await expect(picker).toContainText('انتخاب عکس');
+      await expect(picker).toHaveCSS('position','relative');
+      await expect(panel.locator('input[type=file]')).toHaveAttribute('accept','image/png,image/jpeg,image/webp');
+    }
+  }
+  const first=panels.first();
+  const photo=first.locator('input[type=file]');
+  await photo.setInputFiles({name:'camera-profile.webp',mimeType:'image/webp',buffer:await readFile('public/photos/0-sm.webp')});
+  await expect(first.locator('.photoGrid img')).toBeVisible();
+  await expect(first.locator('.photoGrid .actions button')).toBeVisible();
+  await first.locator('.photoGrid .actions button').click();
+  await expect(first.locator('.photoGrid img')).toHaveCount(0);
+});
+test("profile display name shares the account row on desktop without collecting new fields",async({page})=>{
+  await page.goto('/login/?intent=profile');await chooseDemo(page,'A10');await expect(page).toHaveURL(/account\/profile\/$/);
+  const card=page.locator('.profile-account-card');
+  const media=card.locator('.profile-media'),fields=card.locator('.profile-fields');
+  await expect(card.locator('input:not([type=file])')).toHaveCount(1);
+  for(const width of [320,390,768,1440]){
+    await page.setViewportSize({width,height:900});
+    const m=(await media.boundingBox())!, f=(await fields.boundingBox())!;
+    if(width>=1024){expect(f.x+f.width).toBeLessThan(m.x);expect(Math.abs((f.y+f.height/2)-(m.y+m.height/2))).toBeLessThanOrEqual(2);}
+    else{expect(f.y).toBeGreaterThan(m.y+m.height);expect(Math.abs(f.width-m.width)).toBeLessThanOrEqual(1);}
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+  }
+});
+test("account recent request chips follow real semantic status changes without replacing the dashboard",async({page})=>{
+  await page.goto('/login/?intent=account');await chooseDemo(page,'A10');await expect(page).toHaveURL(/account\/$/);
+  const incoming=()=>page.locator('.dashboard-order').filter({hasText:'دریافتی از'}).first();
+  const chip=()=>incoming().locator('.state');
+  const signature=()=>chip().evaluate(e=>({background:getComputedStyle(e).backgroundColor,color:getComputedStyle(e).color,dot:getComputedStyle(e,'::before').backgroundColor,content:getComputedStyle(e,'::before').content,border:getComputedStyle(e).borderTopWidth}));
+  await expect(page.locator('.dashboard-metric')).toHaveCount(4);
+  await expect(chip()).toHaveClass(/pending/);
+  const pending=await signature();expect(pending.content).toBe('""');expect(pending.dot).toBe(pending.color);expect(pending.border).toBe('0px');
+  for(const width of [320,390,768,1440]){
+    await page.setViewportSize({width,height:900});await expect(chip()).toBeVisible();
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+  }
+  await incoming().click();await page.getByRole('button',{name:'هماهنگی بیشتر'}).click();
+  await page.getByLabel('پیام مرتبط با درخواست',{exact:true}).fill('زمان دیگری مناسب است؟');
+  await page.getByRole('dialog').getByText('ارسال').click();await expect(page.locator('.request-order-card .state.coordination')).toBeVisible();
+  await page.goto('/account/');await expect(chip()).toHaveClass(/coordination/);const coordination=await signature();expect(coordination.background).not.toBe(pending.background);expect(coordination.dot).toBe(coordination.color);
+  await incoming().click();await page.getByRole('button',{name:'پذیرش درخواست'}).click();await page.getByRole('dialog').getByText('تأیید').click();await expect(page.locator('.request-order-card .state.accepted')).toBeVisible();
+  await page.goto('/account/');await expect(chip()).toHaveClass(/accepted/);const accepted=await signature();expect(accepted.background).not.toBe(coordination.background);expect(accepted.dot).toBe(accepted.color);
+  await expect(page.locator('.dashboard-metric')).toHaveCount(4);
+});
+test("support FAQ uses native keyboard disclosure and restrained responsive rows",async({page})=>{
+  for(const width of [320,390,768,1440]){
+    await page.setViewportSize({width,height:900});
+    await page.goto("/support/");
+    const details=page.locator(".support-faq-list > details"),summary=details.first().locator("summary"),answer=details.first().locator("p"),link=details.first().locator("a");
+    await expect(details).toHaveCount(5);
+    await expect(summary).toBeVisible();
+    await expect(summary).toHaveCSS("border-top-width","0px");
+    expect((await summary.boundingBox())!.height).toBeGreaterThanOrEqual(48);
+    await summary.scrollIntoViewIfNeeded();await page.mouse.move(1,1);
+    const normal=await summary.evaluate(el=>getComputedStyle(el).backgroundColor);
+    await summary.hover();await expect.poll(()=>summary.evaluate(el=>getComputedStyle(el).backgroundColor)).not.toBe(normal);
+    await page.mouse.move(1,1);await page.keyboard.press("Tab");await summary.focus();
+    await expect(summary).toBeFocused();
+    await expect(summary).toHaveCSS("outline-width","2px");
+    await page.keyboard.press("Enter");
+    await expect(details.first()).toHaveAttribute("open","");
+    await expect(answer).toBeVisible();await expect(link).toBeVisible();
+    await expect.poll(()=>summary.evaluate(el=>getComputedStyle(el,"::after").rotate)).toBe("225deg");
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+    await page.keyboard.press("Enter");
+    await expect(details.first()).not.toHaveAttribute("open","");
+    await expect(answer).not.toBeVisible();
+    await expect.poll(()=>summary.evaluate(el=>getComputedStyle(el,"::after").rotate)).toBe("45deg");
+    await page.emulateMedia({reducedMotion:"reduce"});
+    await expect(summary).toHaveCSS("transition-duration","0s");
+    await page.emulateMedia({reducedMotion:"no-preference"});
+  }
+  await page.setViewportSize({width:390,height:900});
+  await page.goto("/support/");
+  const first=page.locator(".support-faq-list > details").first();
+  await first.locator("summary").click();
+  const target=(await first.locator("a").getAttribute("href"))!;
+  await first.locator("a").click();
+  await expect(page).toHaveURL(new URL(target,page.url()).toString());
 });

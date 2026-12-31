@@ -250,7 +250,7 @@ function Form({ l }: { l: Listing }) {
                   <SearchSelect label="روش تحویل" value={v.delivery}
                     options={Object.fromEntries(l.delivery.map(d=>[d,deliveries[d]]))}
                     allowEmpty={l.delivery.length > 1} emptyLabel="انتخاب کنید"
-                    triggerId="delivery" onChange={value=>change("delivery",value)}
+                    triggerId="delivery" floating onChange={value=>change("delivery",value)}
                     invalid={!!error("delivery")} describedBy={error("delivery") ? "delivery-error" : undefined}
                   />
                   {error("delivery")}
@@ -262,7 +262,7 @@ function Form({ l }: { l: Listing }) {
                         <SearchSelect label={labels[k]} value={options[k]}
                           options={Object.fromEntries(l.attrs[k]!.map(x=>[x,persianDigits(x)]))}
                           allowEmpty={l.attrs[k]!.length > 1} emptyLabel="انتخاب کنید"
-                          triggerId={k} onChange={value=>change(k,value)}
+                          triggerId={k} floating onChange={value=>change(k,value)}
                           invalid={!!error(k)} describedBy={error(k) ? k+"-error" : undefined}
                         />
                         {error(k)}

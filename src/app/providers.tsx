@@ -2,6 +2,7 @@
 import { createContext, useContext, useEffect, useState, useRef } from "react";
 import { usePathname } from "next/navigation";
 import { ActivityFeedback, LoadingCard } from "@/components/navigation-feedback";
+import { MarketNotice, type NoticeTone } from "@/components/market-notice";
 import { initialize } from "@/storage/market-db";
 import type {
   MarketState,
@@ -49,7 +50,17 @@ export function Provider({ children }: { children: React.ReactNode }) {
     [attempt, retry] = useState(0),
     [volatile, warn] = useState(false),
     [busy, lock] = useState(false),
-    [status, announce] = useState("");
+    [status, setStatus] = useState(""),
+    [noticeTone, setNoticeTone] = useState<NoticeTone>("success");
+  function announce(text: string, tone: NoticeTone = "success") {
+    setNoticeTone(tone);
+    setStatus(text);
+  }
+  useEffect(() => {
+    if (!status) return;
+    const timer = window.setTimeout(() => setStatus(""), noticeTone === "error" ? 6000 : 3000);
+    return () => window.clearTimeout(timer);
+  }, [status, noticeTone]);
   const store = useRef<MarketplaceStore | null>(null),
     channel = useRef<BroadcastChannel | null>(null),
     epoch = useRef(0),
@@ -194,6 +205,7 @@ export function Provider({ children }: { children: React.ReactNode }) {
             e instanceof Error && /[آ-ی]/.test(e.message)
               ? e.message
               : "ذخیره انجام نشد. عکس‌ها را کم‌حجم‌تر کنید یا فضای مرورگر را بررسی کنید",
+            "error",
           );
       }
       return false;
@@ -247,7 +259,7 @@ export function Provider({ children }: { children: React.ReactNode }) {
     set(undefined);
     store.current?.logout();
     remember();
-    announce("از حساب خارج شدید");
+    announce("از حساب خارج شدید", "info");
     void refresh();
   }
   if (!data)
@@ -346,11 +358,10 @@ export function Provider({ children }: { children: React.ReactNode }) {
               </button>
             </aside>
           ))}
-      <div role="status" className="notice">
-        {status}
-      </div>
+      <MarketNotice text={status} tone={noticeTone} />
       <ActivityFeedback active={busy && !error} label="در حال انجام عملیات…"/>
       {children}
     </Market.Provider>
   );
 }
+

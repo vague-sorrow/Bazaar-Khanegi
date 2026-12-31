@@ -1,16 +1,17 @@
 /* Requests workspace, scoped to this route. */
 .requests-hub {
-  width: min(100%, 1080px);
+  --requests-inset: clamp(12px, 2vw, 22px);
+  width: min(100%, 760px);
   min-width: 0;
   margin-inline: auto;
   padding-block: clamp(8px, 2vw, 24px);
 }
 .requests-heading {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
   gap: 14px;
+  padding-inline: var(--requests-inset);
   margin-bottom: 20px;
 }
 .requests-heading h1 {
@@ -24,23 +25,18 @@
   margin: 0;
 }
 .requests-heading .requests-chat-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 46px;
-  color: var(--brick);
-  font-weight: 650;
-  background: var(--sand);
-  border: 1px solid var(--line);
-  text-decoration: none;
+  justify-self: end;
 }
 .requests-panel {
   border: 1px solid var(--line);
   border-radius: 24px;
   background: var(--paper);
   box-shadow: var(--surface-shadow);
-  padding: clamp(12px, 3vw, 24px);
+  padding: var(--requests-inset);
   min-width: 0;
+}
+.requests-hub .requests-panel {
+  padding: var(--requests-inset);
 }
 .requests-role-tabs {
   display: grid;
@@ -230,6 +226,8 @@
 }
 @media (max-width: 560px) {
   .requests-heading {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
     margin-bottom: 15px;
   }
   .requests-panel {
@@ -308,7 +306,158 @@
 .requests-hub .requests-panel .requests-row-meta>span{flex:0 1 auto;}
 .requests-hub .requests-panel .requests-row-person>span{flex:0 1 auto;}
 .requests-hub .requests-panel .requests-row-status .requests-card-cta{background:var(--paper);color:var(--brick);border-radius:15px;min-height:40px;justify-content:center;line-height:1.5;}
-.requests-hub .requests-heading .requests-chat-link{border:0;border-radius:15px;background:var(--sand);}
 @media(max-width:560px){.requests-hub .requests-panel .requests-row-status{grid-template-columns:minmax(0,1fr) auto;}.requests-hub .requests-panel .requests-card-cta{padding-inline:8px;}}
 @media(forced-colors:active){.requests-hub .requests-panel .requests-row{border:1px solid CanvasText;}}
 
+
+/* Compact request history: a product identity group and a close-by summary. */
+.requests-hub .requests-panel .requests-row {
+  grid-template-columns: auto minmax(0, 1.1fr) minmax(0, .9fr) minmax(142px, .95fr);
+  padding: 15px;
+  gap: 16px;
+  align-items: center;
+  background: color-mix(in srgb, var(--paper) 78%, var(--sand));
+}
+.requests-hub .requests-panel .requests-thumbnail {
+  width: 96px;
+  height: 96px;
+  border-radius: 16px;
+  align-self: center;
+}
+.requests-hub .requests-row-copy {
+  gap: 6px;
+  align-content: center;
+}
+.requests-hub .requests-row-copy > strong {
+  font-size: 1.06rem;
+  line-height: 1.55;
+  font-weight: 720;
+}
+.requests-hub .requests-panel .requests-row-person {
+  gap: 6px;
+  min-width: 0;
+}
+.requests-person-avatar {
+  flex: none !important;
+  width: 24px;
+  height: 24px;
+  display: inline-grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--sand);
+  overflow: hidden;
+}
+.requests-person-avatar img {
+  border-radius: inherit;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.requests-hub .requests-panel .requests-row-meta {
+  gap: 5px 12px;
+}
+.requests-hub .requests-row-facts {
+  display: grid;
+  gap: 9px;
+  min-width: 0;
+  align-content: center;
+  color: var(--muted);
+  font-size: .82rem;
+}
+.requests-hub .requests-row-facts time {
+  display: flex;
+  gap: 5px;
+  color: var(--muted);
+  line-height: 1.7;
+  font-size: .76rem;
+  align-items: center;
+}
+.requests-hub .requests-row-facts time svg {color: var(--brick); flex: none;}
+.requests-hub .requests-panel .requests-row-status {
+  justify-items: start;
+  align-content: center;
+  align-self: stretch;
+  border-inline-start: 1px solid var(--line);
+  padding-inline-start: 16px;
+  gap: 8px;
+}
+.requests-hub .requests-panel .requests-row-status .state {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  gap: 6px;
+  border: 0;
+  border-radius: 999px;
+  padding: 5px 9px;
+  font-size: .75rem;
+  line-height: 1.5;
+  text-align: start;
+}
+.requests-hub .requests-panel .requests-row-status .state::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  flex: none;
+  border-radius: 50%;
+  background: currentColor;
+}
+.requests-hub .requests-card-total {
+  text-align: start;
+  justify-items: start;
+}
+.requests-hub .requests-card-total strong {
+  font-weight: 750;
+  font-size: 1rem;
+}
+.requests-hub .requests-panel .requests-row-status .requests-card-cta {
+  justify-self: stretch;
+  justify-content: center;
+  padding-inline: 10px;
+  min-height: 40px;
+  gap: 5px;
+  border-radius: var(--action-radius);
+  color: var(--brick);
+  background: var(--paper);
+  text-align: center;
+}
+@media(max-width:720px){
+  .requests-hub .requests-panel .requests-row {
+    grid-template-columns: auto minmax(0, 1fr);
+    padding: 12px;
+    gap: 8px 12px;
+  }
+  .requests-hub .requests-panel .requests-thumbnail {
+    width: 72px;
+    height: 72px;
+    align-self: start;
+    grid-row: 1 / 3;
+    border-radius: 14px;
+  }
+  .requests-hub .requests-row-facts { grid-column: 2; gap: 5px; }
+  .requests-hub .requests-row-copy > strong { font-size: 1rem; }
+  .requests-hub .requests-panel .requests-row-status {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    border-inline-start: 0;
+    border-top: 1px solid var(--line);
+    padding: 12px 0 0;
+    align-items: start;
+    gap: 9px 10px;
+  }
+  .requests-hub .requests-panel .requests-row-status .state { grid-row: 1; grid-column: 1; }
+  .requests-hub .requests-panel .requests-card-total {
+    grid-row: 1;
+    grid-column: 2;
+    justify-self: end;
+    justify-items: end;
+    text-align: end;
+  }
+  .requests-hub .requests-panel .requests-row-status .requests-card-cta {
+    grid-row: 2;
+    grid-column: 1 / -1;
+  }
+}
+@media(forced-colors:active) {
+  .requests-hub .requests-panel .requests-row-status .state { border: 1px solid CanvasText; }
+}

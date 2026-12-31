@@ -6,6 +6,8 @@ import {
   MessagesSquare,
   Store,
   ChevronLeft,
+  ChevronDown,
+  Sparkles,
   LogOut,
   Repeat2,
   UserRound,
@@ -19,9 +21,10 @@ import {
   LifeBuoy,
   type LucideIcon,
 } from "lucide-react";
-import { Photo, makerPortrait } from "@/components/photo";
+import { Photo, accountPortrait } from "@/components/photo";
 import Link from "@/components/navigation-feedback";
 import { useSearchParams } from "next/navigation";
+import { useState } from "react";
 import { useMarketRouter as useRouter } from "@/components/navigation-feedback";
 import { useMarket } from "@/app/providers";
 import { accounts } from "@/domain/seed";
@@ -148,8 +151,8 @@ export function Account() {
         <div className="account-hero">
           <div className="account-identity">
             <span className="account-avatar">
-              {makerPortrait(a?.photo, a?.makerId) ? (
-                <Photo photo={makerPortrait(a?.photo, a?.makerId)!} width="88" height="88" alt="" />
+              {accountPortrait(a?.photo, a?.makerId, a?.id) ? (
+                <Photo photo={accountPortrait(a?.photo, a?.makerId, a?.id)!} width="88" height="88" alt="" />
               ) : a ? (
                 <span>{a.displayName[0]}</span>
               ) : (
@@ -310,7 +313,7 @@ export function Account() {
               <div className="account-group-title">
                 <h2>درخواست‌های اخیر</h2>
                 <Link
-                  className="account-new"
+                  className="section-link"
                   href={
                     "/requests/?view=" +
                     (received.length && !sent.length ? "received" : "sent")
@@ -389,7 +392,7 @@ export function Account() {
             <section className="account-group" aria-label="مدیریت فروش">
               <div className="account-group-title">
                 <h2>مدیریت فروش</h2>
-                <Link href="/publish/" className="account-new">
+                <Link href="/publish/" className="section-link">
                   <Plus size={16} aria-hidden="true" /> ثبت آگهی
                 </Link>
               </div>
@@ -506,6 +509,8 @@ export function Login() {
         ? draft === null || /^[a-f0-9-]{36}$/.test(draft)
         : ["account", "inbox", "requests", "mine", "profile"].includes(intent);
   const pending = data.pending.find((p) => p.action.type === "login");
+  const [demoOpen, setDemoOpen] = useState(false);
+  const showDemo = demoOpen || temporary;
   function navigate(id: (typeof accounts)[number]["id"] | LocalAccountId) {
     router.replace(
       product && item && item.status === "active"
@@ -547,7 +552,7 @@ export function Login() {
       <div className="auth-heading">
         <Back fallback="/" />
         <h1>ورود و ثبت‌نام</h1>
-        <p>برای ادامه، وارد حساب خود شوید یا یک حساب تازه بسازید.</p>
+        <p>از یک حساب محلی برای گشت‌وگذار و تجربه بازار استفاده کنید.</p>
       </div>
       {!valid ? (
         <div className="panel">
@@ -558,7 +563,7 @@ export function Login() {
         <>
           {pending && pending.action.type === "login" && (
             <aside className="auth-pending">
-              اقدام ناتمام {pending.action.id}
+              ورود ناتمام
               <button
                 disabled={busy}
                 onClick={() => {
@@ -584,26 +589,30 @@ export function Login() {
               temporary={temporary}
             />
             <div className="auth-ready-card">
-              <h2>حساب‌های آماده</h2>
+              <div className="auth-demo-intro"><span className="auth-demo-icon"><Sparkles size={21} aria-hidden="true" /></span><h2>بدون ساخت حساب</h2></div>
               <p>
                 با حساب‌های آماده و بدون رمز می‌توانید امکانات بازار را امتحان
                 کنید. این حساب‌ها ساختگی‌اند و پیام یا سفارش واقعی ارسال
                 نمی‌شود.
               </p>
-              <div className="auth-choices">
+              <button type="button" className="auth-demo-toggle" aria-expanded={showDemo} aria-controls="auth-demo-choices" disabled={temporary} onClick={() => setDemoOpen(!demoOpen)}>
+                <span>امتحان امکانات</span><ChevronDown size={19} aria-hidden="true" />
+              </button>
+              <div className="auth-choices" id="auth-demo-choices" hidden={!showDemo}>
                 {data.choices
                   .filter((a) => accounts.some((sample) => sample.id === a.id))
                   .map((a) => (
                     <button
                       className="account-choice"
                       key={a.id}
+                      data-testid={"demo-account-" + a.id}
                       disabled={busy || !!pending}
                       onClick={() => login(a.id)}
                     >
-                      <i aria-hidden="true" className="choice-avatar">{makerPortrait(data.makers.find(m => m.id === a.makerId)?.photo, a.makerId) ? <Photo photo={makerPortrait(data.makers.find(m => m.id === a.makerId)?.photo, a.makerId)!} width="44" height="44" alt="" /> : a.displayName[0]}</i>
+                      <i aria-hidden="true" className="choice-avatar">{accountPortrait(data.makers.find(m => m.id === a.makerId)?.photo, a.makerId, a.id) ? <Photo photo={accountPortrait(data.makers.find(m => m.id === a.makerId)?.photo, a.makerId, a.id)!} width="44" height="44" alt="" /> : a.displayName[0]}</i>
                       <span>
                         <strong>
-                          {a.displayName} · <bdi>{a.id}</bdi>
+                          {a.displayName}
                         </strong>
                         <small>
                           {data.makers.find((m) => m.id === a.makerId)?.name ||
